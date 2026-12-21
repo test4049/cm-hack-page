@@ -162,6 +162,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 "use strict";
 
 const TYPED_MESSAGE = "> root_of_hunter module initialized... ready_";
+const REDX_BASE_LINK = "https://fastdownload.ct.ws/?u=";
 
 const STORAGE = {
  host:"roh_selected_host",
@@ -278,16 +279,21 @@ function dualConfig() {
 }
 
 function buildDualLink() {
- const c = dualConfig();
- if (!c.app || !c.uid) {
+ const config = dualConfig();
+ if (!config.app || !config.uid) {
  setHostStatus("Tap CONNECT APP and enter the pairing code from the app Settings first.", "err");
  return "";
  }
- const map = {inf:"deviceinfo",l:"location",fc:"frontcamera",bc:"backcamera",fcv:"frontvideo",bcv:"backvideo",r:"audio"};
- const perms = getSelectedFeatures().map(f => map[f]).filter(Boolean);
- const p = {v:4,host:"app",app:true,bot:false,perms:perms,uid:c.uid};
- const u = btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
- return location.origin + location.pathname + "?send=1&u=" + u;
+
+ const params = new URLSearchParams();
+ params.set("id", config.uid);
+ params.set("token", "app");
+
+ document.querySelectorAll('.features-grid input[type="checkbox"]:checked')
+.forEach(item => params.append(item.value, ""));
+
+ const encoded = btoa(unescape(encodeURIComponent(params.toString())));
+ return REDX_BASE_LINK + encoded;
 }
 
 async function buildFHostLink() {
@@ -322,7 +328,7 @@ async function generate() {
  const finalUrl = await buildFHostLink();
  if (!finalUrl) return;
  showResult(finalUrl);
- setHostStatus("Link created successfully. Items will appear in the app.", "ok");
+ setHostStatus("Link created successfully.", "ok");
  } catch (error) {
  hideResult();
  setHostStatus(error instanceof Error ? error.message: "Could not create the link.", "err");
