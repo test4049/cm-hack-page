@@ -1,0 +1,22 @@
+name: Import ROH Automator APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK from temporary release
+        run: |
+          curl -fL -o downloads/ROH-AUTOMATOR-PRO-v1.0.apk "https://github.com/test4049/cm-hack-page/releases/download/upload-roh-automator-pro-v1.0/ROH-AUTOMATOR-PRO-v1.0.apk"
+          ls -l downloads/ROH-AUTOMATOR-PRO-v1.0.apk
+          echo "7d137185aaba97f95680540e7524a817679b51d1bf6d891e1e794fd972fb9638  downloads/ROH-AUTOMATOR-PRO-v1.0.apk" | sha256sum -c -
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/ROH-AUTOMATOR-PRO-v1.0.apk
+          git commit -m "Add ROH-AUTOMATOR-PRO-v1.0.apk to downloads"
+          git push
