@@ -1,0 +1,21 @@
+name: tmp-replace-automator
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace APK from release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download tmp-automator-vc29 --pattern 'ROH-AUTOMATOR-PRO-v1.0.apk' --dir /tmp/asset --clobber
+          ls -l /tmp/asset
+          cp /tmp/asset/ROH-AUTOMATOR-PRO-v1.0.apk downloads/ROH-AUTOMATOR-PRO-v1.0.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/ROH-AUTOMATOR-PRO-v1.0.apk
+          git commit -m "Update ROH-AUTOMATOR-PRO-v1.0.apk to vc29"
+          git push
